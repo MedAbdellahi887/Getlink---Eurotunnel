@@ -1,0 +1,12 @@
+{
+  "name": "mission-sous-la-manche",
+  "private": true,
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev:api": "npm --prefix backend run dev",
+    "dev:web": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "start:web": "npm --prefix frontend run start",
+    "start:api": "npm --prefix backend start"
+  }
+}

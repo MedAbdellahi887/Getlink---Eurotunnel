@@ -1,0 +1,57 @@
+{
+  "config": {
+    "name": "Mission sous la Manche",
+    "totalDurationMin": 35,
+    "totalDurationSec": 2100,
+    "demoDurationSec": 80,
+    "languages": ["fr", "en"],
+    "defaultLanguage": "fr"
+  },
+  "events": [
+    {
+      "id": "disturbance",
+      "order": 1,
+      "atSec": 300,
+      "demoAtSec": 10,
+      "type": "disturbance",
+      "zone": "france",
+      "effects": { "shake": true, "notify": true }
+    },
+    {
+      "id": "tunnel-entry",
+      "order": 2,
+      "atSec": 600,
+      "demoAtSec": 24,
+      "type": "tunnel",
+      "zone": "tunnel",
+      "effects": { "theme": "dark", "notify": true }
+    },
+    {
+      "id": "uk-control",
+      "order": 3,
+      "atSec": 1200,
+      "demoAtSec": 38,
+      "type": "uk",
+      "zone": "uk",
+      "effects": { "language": "en", "notify": true }
+    },
+    {
+      "id": "back-to-france",
+      "order": 4,
+      "atSec": 1600,
+      "demoAtSec": 52,
+      "type": "france-return",
+      "zone": "france",
+      "effects": { "language": "fr", "notify": true }
+    },
+    {
+      "id": "family-break",
+      "order": 5,
+      "atSec": 1800,
+      "demoAtSec": 64,
+      "type": "family-break",
+      "zone": "france",
+      "effects": { "activities": ["quiz", "game", "family", "bilingual"], "notify": true }
+    }
+  ]
+}

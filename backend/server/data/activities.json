@@ -1,0 +1,34 @@
+{
+  "activities": [
+    { "id": "memory", "category": "play", "title": { "fr": "Memory", "en": "Memory" }, "difficulties": ["easy", "medium", "hard"], "offline": true },
+    { "id": "wordsearch", "category": "play", "title": { "fr": "Mots cachés", "en": "Word Search" }, "difficulties": ["easy", "medium", "hard"], "offline": true },
+    { "id": "puzzle", "category": "play", "title": { "fr": "Puzzle", "en": "Puzzle" }, "difficulties": ["easy", "medium", "hard"], "offline": true },
+    { "id": "guess", "category": "play", "title": { "fr": "Devine l'image", "en": "Guess the Image" }, "difficulties": ["easy", "medium", "hard"], "offline": true },
+    { "id": "quiz-france", "category": "quiz", "title": { "fr": "Histoire de France", "en": "History of France" }, "difficulties": ["easy", "medium", "hard"], "offline": true },
+    { "id": "quiz-uk", "category": "quiz", "title": { "fr": "Histoire du Royaume-Uni", "en": "History of the United Kingdom" }, "difficulties": ["easy", "medium", "hard"], "offline": true },
+    { "id": "quiz-shared", "category": "quiz", "title": { "fr": "Histoire commune", "en": "Shared History" }, "difficulties": ["easy", "medium", "hard"], "offline": true },
+    { "id": "treasure-hunt", "category": "family", "title": { "fr": "Chasse au trésor de la navette", "en": "Shuttle Treasure Hunt" }, "difficulties": ["easy"], "offline": true }
+  ],
+  "treasureHunt": [
+    {
+      "id": "th1",
+      "clue": { "fr": "Trouvez quelque chose de bleu dans la navette.", "en": "Find something blue in the shuttle." }
+    },
+    {
+      "id": "th2",
+      "clue": { "fr": "Comptez les fenêtres visibles depuis votre place.", "en": "Count the windows you can see from your seat." }
+    },
+    {
+      "id": "th3",
+      "clue": { "fr": "Dites « bonjour » en français et « hello » en anglais à un membre de la famille.", "en": "Say \"bonjour\" in French and \"hello\" in English to a family member." }
+    },
+    {
+      "id": "th4",
+      "clue": { "fr": "Repérez un objet qui commence par la lettre T comme Tunnel.", "en": "Spot an object starting with the letter T, as in Tunnel." }
+    },
+    {
+      "id": "th5",
+      "clue": { "fr": "Imitez le bruit d'un train en silence pendant dix secondes.", "en": "Mime the sound of a train, silently, for ten seconds." }
+    }
+  ]
+}

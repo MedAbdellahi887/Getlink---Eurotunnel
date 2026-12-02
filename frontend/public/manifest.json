@@ -1,0 +1,10 @@
+{
+  "name": "Mission sous la Manche",
+  "short_name": "Mission Manche",
+  "description": "Compagnon numérique de traversée Eurotunnel, utilisable hors ligne.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1f3a",
+  "theme_color": "#0b1f3a",
+  "icons": [{ "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
