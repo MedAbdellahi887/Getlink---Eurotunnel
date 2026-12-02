@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import GameShell from './GameShell';
 import { shuffle } from '../utils/format';
+import { sfx } from '../audio/sound';
 
 // Mots cachés : génération de grille écrite pour ce projet (placement aléatoire avec essais).
 const WORDS = {
@@ -67,14 +68,16 @@ function Board({ level, onWin }) {
   };
 
   const tap = (r, c) => {
-    if (!start) { setStart({ r, c }); return; }
+    if (!start) { setStart({ r, c }); sfx.tick(); return; }
     const cells = lineCells(start, { r, c });
     setStart(null);
-    if (!cells) return;
+    if (!cells) { sfx.miss(); return; }
     const str = cells.map((p) => data.grid[p.r][p.c]).join('');
     const rev = [...str].reverse().join('');
     const hit = data.placed.find((p) => !found.includes(p.word) && (p.word === str || p.word === rev));
+    if (!hit) sfx.miss();
     if (hit) {
+      sfx.match();
       const nf = [...found, hit.word];
       setFound(nf);
       setFoundCells((s) => new Set([...s, ...cells.map((p) => `${p.r}-${p.c}`)]));
@@ -96,7 +99,7 @@ function Board({ level, onWin }) {
       <div className="ws-grid" style={{ gridTemplateColumns: `repeat(${cfg.size}, 1fr)` }}>
         {data.grid.map((row, r) => row.map((ch, c) => {
           const cls = foundCells.has(`${r}-${c}`) ? 'found' : start && start.r === r && start.c === c ? 'sel' : '';
-          return <button key={`${r}-${c}`} className={`ws-cell ${cls}`} style={{ border: 0 }} onClick={() => tap(r, c)} aria-label={ch}>{ch}</button>;
+          return <button key={`${r}-${c}`} data-silent className={`ws-cell ${cls}`} style={{ border: 0 }} onClick={() => tap(r, c)} aria-label={ch}>{ch}</button>;
         }))}
       </div>
       <h3 style={{ marginTop: 16 }}>{t('games.words')} ({found.length}/{data.placed.length})</h3>
@@ -110,7 +113,7 @@ function Board({ level, onWin }) {
 export default function WordSearch() {
   const { t } = useTranslation();
   return (
-    <GameShell activity="wordsearch" title={t('games.wordsearch')} icon="🔤">
+    <GameShell activity="wordsearch" title={t('games.wordsearch')}>
       {(level, onWin, round) => <Board key={`${level}-${round}`} level={level} onWin={onWin} />}
     </GameShell>
   );

@@ -6,9 +6,13 @@ import WordSearch from '../games/WordSearch';
 import PuzzleGame from '../games/PuzzleGame';
 import GuessGame from '../games/GuessGame';
 import { getBestScore } from '../offline/scores';
+import { motion } from 'framer-motion';
+import { Gamepad2, Grid3x3, Image as ImageIcon, LayoutGrid, Puzzle, Trophy } from 'lucide-react';
+import { Reveal, Stagger, staggerItem } from '../effects/Reveal';
 
 const GAMES = [
-  { id: 'memory', icon: '🃏' }, { id: 'wordsearch', icon: '🔤' }, { id: 'puzzle', icon: '🧩' }, { id: 'guess', icon: '🖼' },
+  { id: 'memory', Icon: LayoutGrid, tone: 'blue' }, { id: 'wordsearch', Icon: Grid3x3, tone: 'teal' },
+  { id: 'puzzle', Icon: Puzzle, tone: 'red' }, { id: 'guess', Icon: ImageIcon, tone: 'gold' },
 ];
 
 function Hub() {
@@ -19,18 +23,25 @@ function Hub() {
   }, []);
   return (
     <div className="container page">
-      <h1>🎮 {t('games.title')}</h1>
-      <p className="muted">{t('games.lead')}</p>
-      <div className="grid cols-2">
-        {GAMES.map((g) => (
-          <Link key={g.id} to={`/play/${g.id}`} className="card" style={{ textDecoration: 'none', color: 'inherit' }}>
-            <div style={{ fontSize: '2.4rem' }} aria-hidden="true">{g.icon}</div>
-            <h2>{t(`games.${g.id}`)}</h2>
-            <p className="muted">{t(`games.${g.id}D`)}</p>
-            {best[g.id] > 0 && <span className="chip">🏆 {best[g.id]}</span>}
-          </Link>
+      <Reveal className="page-head">
+        <span className="page-ico" aria-hidden="true"><Gamepad2 size={26} /></span>
+        <div>
+          <h1>{t('games.title')}</h1>
+          <p className="muted">{t('games.lead')}</p>
+        </div>
+      </Reveal>
+      <Stagger className="grid cols-2">
+        {GAMES.map(({ id, Icon, tone }) => (
+          <motion.div key={id} variants={staggerItem}>
+            <Link to={`/play/${id}`} className={`card feature tilt tone-${tone}`}>
+              <span className="feature-ico" aria-hidden="true"><Icon size={26} /></span>
+              <h2>{t(`games.${id}`)}</h2>
+              <p className="muted">{t(`games.${id}D`)}</p>
+              {best[id] > 0 && <span className="chip"><Trophy size={14} aria-hidden="true" /> {best[id]}</span>}
+            </Link>
+          </motion.div>
         ))}
-      </div>
+      </Stagger>
     </div>
   );
 }

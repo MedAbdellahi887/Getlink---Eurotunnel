@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import GameShell from './GameShell';
 import { SCENES, norm, sceneUrl } from './scenes';
 import { shuffle } from '../utils/format';
+import { sfx } from '../audio/sound';
+import { Lightbulb, Star } from 'lucide-react';
 
 const GRID = 6; // 36 tuiles à dévoiler
 const ROUNDS = 3;
@@ -43,7 +45,8 @@ function Board({ level, onWin }) {
   const submit = (e) => {
     e.preventDefault();
     const ok = scene.name[lang].some((n) => norm(n) === norm(answer)) || Object.values(scene.name).flat().some((n) => norm(n) === norm(answer));
-    if (!ok) { setMsg(t('games.wrong')); return; }
+    if (!ok) { setMsg(t('games.wrong')); sfx.wrong(); return; }
+    sfx.correct();
     // Plus la réponse est rapide (peu de tuiles ouvertes), plus le score est élevé.
     const speed = Math.round(((GRID * GRID - opened) / (GRID * GRID)) * 100);
     nextRound(Math.max(20, 40 + speed - (hint ? 20 : 0)));
@@ -61,7 +64,7 @@ function Board({ level, onWin }) {
   return (
     <>
       <div className="row" style={{ marginBottom: 12 }}>
-        <span className="chip">{t('games.round', { n: round + 1, total: ROUNDS })}</span><span className="chip">⭐ {total}</span>
+        <span className="chip">{t('games.round', { n: round + 1, total: ROUNDS })}</span><span className="chip"><Star size={14} aria-hidden="true" /> {total}</span>
       </div>
       <div className="reveal">
         <img src={sceneUrl(scene)} alt={over ? scene.label[lang] : ''} style={{ display: 'block', width: '100%' }} />
@@ -75,12 +78,12 @@ function Board({ level, onWin }) {
         <form onSubmit={submit} className="row" style={{ marginTop: 12 }}>
           <input className="field-input" value={answer} onChange={(e) => setAnswer(e.target.value)} placeholder={t('games.answerPlaceholder')} aria-label={t('games.answerPlaceholder')} autoComplete="off" />
           <button className="btn" type="submit">{t('games.submit')}</button>
-          <button className="btn secondary" type="button" onClick={() => setHint(true)}>💡 {t('games.hint')}</button>
+          <button className="btn secondary" type="button" onClick={() => setHint(true)}><Lightbulb size={16} aria-hidden="true" /> {t('games.hint')}</button>
           <button className="btn secondary" type="button" onClick={() => setOpened((o) => Math.min(GRID * GRID, o + 4))}>{t('games.reveal')}</button>
           <button className="btn secondary" type="button" onClick={giveUp}>{t('games.skip')}</button>
         </form>
       )}
-      {hint && !over && <p className="explain">💡 {scene.hint[lang]}</p>}
+      {hint && !over && <p className="explain"><Lightbulb size={16} aria-hidden="true" /> {scene.hint[lang]}</p>}
       {msg && !over && <p role="status" style={{ color: 'var(--danger)' }}>{msg}</p>}
     </>
   );
@@ -89,7 +92,7 @@ function Board({ level, onWin }) {
 export default function GuessGame() {
   const { t } = useTranslation();
   return (
-    <GameShell activity="guess" title={t('games.guess')} icon="🖼">
+    <GameShell activity="guess" title={t('games.guess')}>
       {(level, onWin, round) => <Board key={`${level}-${round}`} level={level} onWin={onWin} />}
     </GameShell>
   );

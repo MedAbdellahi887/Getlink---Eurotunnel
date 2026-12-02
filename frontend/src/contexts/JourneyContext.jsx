@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useSettings } from './SettingsContext';
 import { DEMO_SEC, DEMO_STEPS, EVENTS, TOTAL_SEC } from '../data/journey';
 import { ls } from '../utils/storage';
+import { sfx } from '../audio/sound';
 
 const Ctx = createContext(null);
 export const useJourney = () => useContext(Ctx);
@@ -51,6 +52,7 @@ export function JourneyProvider({ children }) {
     (id, { announce = true } = {}) => {
       const { autoTheme: aT, autoLang: aL } = settingsRef.current;
       const key = `journey.events.${id}.msg`;
+      sfx.event(id);
       if (id === 'disturbance') {
         setShaking(true);
         setTimeout(() => setShaking(false), 900);
@@ -123,7 +125,7 @@ export function JourneyProvider({ children }) {
   }, [state.status, fire, navigate]);
 
   useEffect(() => {
-    if (state.status === 'finished') pushToast(t('journey.finished'), 'done');
+    if (state.status === 'finished') { pushToast(t('journey.finished'), 'done'); sfx.win(); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.status === 'finished']);
 

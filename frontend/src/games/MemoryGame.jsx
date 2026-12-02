@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import GameShell from './GameShell';
 import { shuffle } from '../utils/format';
+import { sfx } from '../audio/sound';
 
 // Concept classique du jeu de paires, réimplémenté de zéro (aucun code tiers repris).
 const SYMBOLS = ['🗼', '🎡', '🏰', '🇫🇷', '🇬🇧', '🚆', '🚢', '✈️', '🥐', '☕', '🚌', '🚇', '👑', '🥖', '🌉', '🎭'];
@@ -34,26 +35,27 @@ function Board({ level, onWin }) {
   const flip = (card) => {
     if (lock.current || open.includes(card.id) || matched.includes(card.id)) return;
     setRunning(true);
+    sfx.flip();
     const next = [...open, card.id];
     setOpen(next);
     if (next.length === 2) {
       setMoves((m) => m + 1);
       const [a, b] = next.map((id) => deck.find((c) => c.id === id));
-      if (a.s === b.s) { setMatched((m) => [...m, a.id, b.id]); setOpen([]); }
-      else { lock.current = true; setTimeout(() => { setOpen([]); lock.current = false; }, 800); }
+      if (a.s === b.s) { setMatched((m) => [...m, a.id, b.id]); setOpen([]); setTimeout(() => sfx.match(), 250); }
+      else { lock.current = true; setTimeout(() => sfx.miss(), 450); setTimeout(() => { setOpen([]); lock.current = false; }, 800); }
     }
   };
 
   return (
     <>
       <div className="row" style={{ marginBottom: 12 }}>
-        <span className="chip">{t('games.moves')} : {moves}</span><span className="chip">⏱ {secs} s</span>
+        <span className="chip">{t('games.moves')} : {moves}</span><span className="chip">{secs} s</span>
       </div>
       <div className="memory" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)`, maxWidth: cols * 110 }}>
         {deck.map((c) => {
           const flipped = open.includes(c.id), ok = matched.includes(c.id);
           return (
-            <button key={c.id} className={`mcard ${flipped ? 'flipped' : ''} ${ok ? 'matched' : ''}`} onClick={() => flip(c)} aria-label={flipped || ok ? c.s : '?'} aria-pressed={flipped || ok}>
+            <button key={c.id} data-silent className={`mcard ${flipped ? 'flipped' : ''} ${ok ? 'matched' : ''}`} onClick={() => flip(c)} aria-label={flipped || ok ? c.s : '?'} aria-pressed={flipped || ok}>
               <span className="inner"><span className="face front">?</span><span className="face back">{c.s}</span></span>
             </button>
           );
@@ -66,7 +68,7 @@ function Board({ level, onWin }) {
 export default function MemoryGame() {
   const { t } = useTranslation();
   return (
-    <GameShell activity="memory" title={t('games.memory')} icon="🃏">
+    <GameShell activity="memory" title={t('games.memory')}>
       {(level, onWin, round) => <Board key={`${level}-${round}`} level={level} onWin={onWin} />}
     </GameShell>
   );

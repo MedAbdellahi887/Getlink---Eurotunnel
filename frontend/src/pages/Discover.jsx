@@ -4,6 +4,9 @@ import { useTranslation } from 'react-i18next';
 import { DOCS, publishedDocs } from '../data/docs';
 import { SCENES, sceneUrl } from '../games/scenes';
 import { contentPut, kvGet, kvSet } from '../offline/db';
+import { motion } from 'framer-motion';
+import { ArrowLeft, BookOpen, Clock, Info, MapPin } from 'lucide-react';
+import { Reveal, Stagger, staggerItem } from '../effects/Reveal';
 
 export default function Discover() {
   return (
@@ -27,24 +30,32 @@ function Library() {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="container page">
-      <h1>📖 {t('discover.title')}</h1>
-      <p className="muted">{t('discover.lead')}</p>
+      <Reveal className="page-head">
+        <span className="page-ico" aria-hidden="true"><BookOpen size={26} /></span>
+        <div>
+          <h1>{t('discover.title')}</h1>
+          <p className="muted">{t('discover.lead')}</p>
+        </div>
+      </Reveal>
       {docs.length === 0 && <p>{t('discover.empty')}</p>}
-      <div className="grid cols-3">
+      <Stagger className="grid cols-3">
         {docs.map((d) => (
-          <Link key={d.id} to={`/discover/${d.id}`} className="card doc-card" style={{ textDecoration: 'none', color: 'inherit' }}>
-            <img className="cover" alt="" src={sceneUrl(sceneOf(d.scene))} />
+          <motion.div key={d.id} variants={staggerItem}>
+          <Link to={`/discover/${d.id}`} className="card doc-card tilt">
+            <div className="cover-wrap"><img className="cover" alt="" src={sceneUrl(sceneOf(d.scene))} /></div>
             <div className="body">
               <h2 style={{ fontSize: '1.2rem', margin: 0 }}>{d.title[lang]}</h2>
               <p className="muted" style={{ margin: 0 }}>{d.intro[lang]}</p>
               <div className="row" style={{ marginTop: 'auto' }}>
-                <span className="chip">{t('discover.minutes', { n: d.minutes })}</span>
-                {progress[d.id] > 0.02 && <span className="chip">📍 {Math.round(progress[d.id] * 100)}%</span>}
+                <span className="chip"><Clock size={14} aria-hidden="true" /> {t('discover.minutes', { n: d.minutes })}</span>
+                {progress[d.id] > 0.02 && <span className="chip"><MapPin size={14} aria-hidden="true" /> {Math.round(progress[d.id] * 100)}%</span>}
               </div>
+              {progress[d.id] > 0.02 && <div className="meter"><i style={{ width: `${Math.round(progress[d.id] * 100)}%` }} /></div>}
             </div>
           </Link>
+          </motion.div>
         ))}
-      </div>
+      </Stagger>
     </div>
   );
 }
@@ -84,17 +95,17 @@ function Reader() {
 
   return (
     <>
-      <div className="readbar" style={{ width: `${pct * 100}%` }} role="progressbar" aria-label={t('discover.progress')} aria-valuenow={Math.round(pct * 100)} aria-valuemin={0} aria-valuemax={100} />
+      <div className="readbar" style={{ transform: `scaleX(${pct})` }} role="progressbar" aria-label={t('discover.progress')} aria-valuenow={Math.round(pct * 100)} aria-valuemin={0} aria-valuemax={100} />
       <article className="container page">
         <div className="article">
-          <Link to="/discover" onClick={(e) => { e.preventDefault(); navigate('/discover'); }}>← {t('discover.back')}</Link>
+          <Link to="/discover" className="back-link" onClick={(e) => { e.preventDefault(); navigate('/discover'); }}><ArrowLeft size={16} aria-hidden="true" /> {t('discover.back')}</Link>
           <h1 style={{ marginTop: 12 }}>{doc.title[lang]}</h1>
           <p className="muted" style={{ fontSize: '1.15rem' }}>{doc.intro[lang]}</p>
           <figure>
             <img src={sceneUrl(sceneOf(doc.scene))} alt="" style={{ width: '100%', borderRadius: 14 }} />
             <figcaption>{t('discover.illustrations')}</figcaption>
           </figure>
-          {saved > 0.05 && pct < 0.05 && <button className="btn secondary small" onClick={resume}>📍 {t('discover.resume')} ({Math.round(saved * 100)}%)</button>}
+          {saved > 0.05 && pct < 0.05 && <button className="btn secondary small" onClick={resume}><MapPin size={14} aria-hidden="true" /> {t('discover.resume')} ({Math.round(saved * 100)}%)</button>}
           {doc.sections.length > 1 && (
             <nav className="toc" aria-label={t('discover.toc')} style={{ margin: '16px 0' }}>
               <strong>{t('discover.toc')}</strong>
@@ -111,7 +122,7 @@ function Reader() {
                   <figcaption>{s.figure.caption[lang]}</figcaption>
                 </figure>
               )}
-              {s.note && <p className="explain">ℹ️ {s.note[lang]}</p>}
+              {s.note && <p className="explain"><Info size={16} aria-hidden="true" /> {s.note[lang]}</p>}
             </section>
           ))}
           <h2>{t('discover.conclusion')}</h2>
