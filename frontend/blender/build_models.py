@@ -319,6 +319,22 @@ def build_loco():
         sphere(f'Headlight{s}', 0.085, (-0.16, 0.94, s * 0.46), m['lamp'], scale=(0.6, 1, 1))
         box(f'HeadlightBezel{s}', (0.06, 0.2, 0.3), (-0.2, 0.94, s * 0.46), m['dark'], 0.02)
     box('Coupler', (0.25, 0.16, 0.22), (0.02, 0.7, 0), m['dark'], 0.03)
+    # Grille d'aération sous les phares (lamelles horizontales).
+    for i in range(4):
+        box(f'Grille{i}', (0.05, 0.035, 0.5), (-0.12, 0.72 + i * 0.06, 0), m['dark'], 0.0)
+    for s in (-1, 1):
+        # Porte de cabine : joint sombre, petite vitre, poignée et marchepied.
+        box(f'CabDoorL{s}', (0.02, 1.25, 0.012), (-2.85, 1.55, s * 0.858), m['dark'], 0.0)
+        box(f'CabDoorR{s}', (0.02, 1.25, 0.012), (-3.5, 1.55, s * 0.858), m['dark'], 0.0)
+        box(f'CabDoorT{s}', (0.67, 0.02, 0.012), (-3.175, 2.17, s * 0.858), m['dark'], 0.0)
+        box(f'CabDoorWin{s}', (0.4, 0.42, 0.03), (-3.175, 1.86, s * 0.85), m['glass'], 0.04)
+        box(f'CabHandle{s}', (0.04, 0.3, 0.03), (-2.95, 1.3, s * 0.875), m['steel'], 0.01)
+        box(f'CabStep{s}', (0.5, 0.04, 0.16), (-3.175, 0.66, s * 0.86), m['steel'], 0.01)
+        # Rétroviseur caméra sur le flanc du nez.
+        box(f'Mirror{s}', (0.16, 0.08, 0.05), (-1.95, 1.72, s * 0.9), m['dark'], 0.02)
+        # Grilles latérales du compartiment moteur.
+        for i in range(8):
+            box(f'SideVent{s}_{i}', (0.035, 0.42, 0.012), (-4.0 - i * 0.12, 2.05, s * 0.856), m['dark'], 0.0)
     # Essuie-glaces.
     for s in (-1, 1):
         box(f'Wiper{s}', (0.03, 0.5, 0.03), (-1.0, 1.95, s * 0.25), m['dark'], 0.0)
@@ -364,17 +380,28 @@ def build_car():
     loft('CarBody', [section(d) for d in ds], SIDE, mats, lambda c, n, lo, hi: stripe_class(order, lo, hi, 0))
 
     # Fenêtres : petites baies arrondies, lumineuses la nuit / dans le tunnel.
-    n = 7
+    n = 6
     for s in (-1, 1):
         for i in range(n):
-            x = -0.75 - i * (L - 1.5) / (n - 1)
+            x = -1.25 - i * (L - 2.5) / (n - 1)
             box(f'Win{s}_{i}', (0.62, 0.42, 0.06), (x, 2.05, s * 0.835), m['windows'], 0.06, 3)
             box(f'WinFrame{s}_{i}', (0.7, 0.5, 0.04), (x, 2.05, s * 0.825), m['dark'], 0.06, 2)
         # Rainures de panneaux, entre les fenêtres et sous la ligne des vitres.
         for i in range(n - 1):
-            x = -0.75 - (i + 0.5) * (L - 1.5) / (n - 1)
+            x = -1.25 - (i + 0.5) * (L - 2.5) / (n - 1)
             box(f'Panel{s}_{i}', (0.02, 0.5, 0.012), (x, 1.5, s * 0.852), seam, 0.0)
         box(f'Skirt{s}', (L - 1.2, 0.2, 0.04), (-L / 2, 0.6, s * 0.84), m['dark'], 0.01)
+        # Portes coulissantes aux deux extrémités (entre la dernière fenêtre et le soufflet).
+        for dx in (-0.5, -L + 0.5):
+            for e in (-0.32, 0.32):
+                box(f'DoorEdge{s}_{dx}_{e}', (0.02, 1.6, 0.012), (dx + e, 1.45, s * 0.858), m['dark'], 0.0)
+            box(f'DoorTop{s}_{dx}', (0.66, 0.02, 0.012), (dx, 2.25, s * 0.858), m['dark'], 0.0)
+            box(f'DoorMid{s}_{dx}', (0.012, 1.58, 0.012), (dx, 1.45, s * 0.86), m['dark'], 0.0)
+            box(f'DoorWin{s}_{dx}', (0.22, 0.5, 0.03), (dx - 0.15, 1.85, s * 0.85), m['windows'], 0.04)
+            box(f'DoorWin2{s}_{dx}', (0.22, 0.5, 0.03), (dx + 0.15, 1.85, s * 0.85), m['windows'], 0.04)
+            box(f'DoorStep{s}_{dx}', (0.66, 0.04, 0.14), (dx, 0.66, s * 0.86), m['steel'], 0.01)
+        # Gouttière de toit.
+        cylinder(f'Gutter{s}', 0.018, L - 0.3, (-L / 2, 2.52, s * 0.8), 'x', m['steel'], segs=6)
     bogie('B1', -1.3, m)
     bogie('B2', -L + 1.3, m)
     box('Tank', (2.4, 0.3, 1.1), (-L / 2, 0.4, 0), m['dark'], 0.06)
@@ -468,6 +495,21 @@ def build_ferry():
     box('Yard', (0.05, 0.04, 0.7), (1.0, 4.05, 0), steel, 0.0)
     box('Radar', (0.4, 0.05, 0.08), (0.8, 3.45, 0), dark, 0.01)
 
+    # Hublots de la coque (anneau clair + verre sombre) sur deux rangées.
+    for s in (-1, 1):
+        for row, (y, n0) in enumerate(((0.45, 18), (0.62, 16))):
+            for i in range(n0):
+                x = -3.0 + row * 0.2 + i * 0.32
+                if x > 2.55:
+                    continue
+                cylinder(f'PortRim{s}_{row}_{i}', 0.065, 0.03, (x, y, s * 0.8), 'z', steel, segs=12)
+                cylinder(f'PortGlass{s}_{row}_{i}', 0.045, 0.034, (x, y, s * 0.8), 'z', win, segs=12)
+        # Ancre et écubier à la proue.
+        cylinder(f'Hawse{s}', 0.1, 0.04, (3.05, 0.95, s * 0.36), 'z', dark, segs=14)
+        box(f'Anchor{s}', (0.08, 0.32, 0.05), (3.0, 0.74, s * 0.39), dark, 0.01)
+        box(f'AnchorFluke{s}', (0.26, 0.06, 0.05), (3.0, 0.6, s * 0.39), dark, 0.01)
+    # Porte arrière du garage à voitures.
+    box('SternDoor', (0.05, 0.62, 1.1), (-3.62, 0.62, 0), dark, 0.02)
     # Rambardes le long du pont.
     for s in (-1, 1):
         cylinder(f'Rail{s}', 0.015, 6.4, (-0.3, 1.5, s * 0.78), 'x', steel, segs=6)
@@ -527,11 +569,16 @@ def build_lighthouse():
 COAST, FRONT_Z, BACK_Z, BOTTOM, W = 38.0, 2.52, -57.5, -8.0, 120.0
 
 
-def chalk_color(h, x, z, seed):
-    """Craie blanche à strates, plus verte/grise sous la ligne d'eau, lits de silex sombres."""
+def chalk_color(h, x, z, seed, recess=0.0):
+    """Craie blanche à strates, plus verte/grise sous la ligne d'eau, lits de silex sombres.
+    recess : recul de la paroi à cet endroit ; les creux reçoivent moins de lumière (occlusion peinte)."""
     base = Vector(srgb('#eeeae0'))
     strata = fbm(h * 0.9 + seed, x * 0.02, z * 0.02, 3)
     c = base * (0.9 + 0.12 * strata)
+    c = c * (1.0 - 0.32 * smoothstep(0.2, 1.6, recess))  # creux et ravines dans l'ombre
+    c = c.lerp(Vector(srgb('#c9b99a')), 0.25 * smoothstep(0.6, 1.0, fbm(x * 0.3, h * 0.4, z * 0.3 + seed, 2)))  # coulures ocre
+    if -0.7 < h < 0.6:
+        c = c.lerp(Vector(srgb('#55604a')), 0.55 * (1 - abs(h + 0.05) / 0.65))  # bande humide et algues
     flint = math.sin(h * 3.1 + fbm(x * 0.05, z * 0.05, seed) * 4)
     if flint > 0.96:
         c = c * 0.55
@@ -598,7 +645,7 @@ def build_cliff(side, top_y, seed, filename):
             dd = d(v, s)
             row.append(bm.verts.new(T(X(dd), BOTTOM + (h(dd, v) - BOTTOM) * s, v)))
         sea.append(row)
-    faces(sea, lambda x, y, z: chalk_color(y, x, z, seed), flip=side > 0)
+    faces(sea, lambda x, y, z: chalk_color(y, x, z, seed, abs(x) - COAST - d(z, 0.5) + 0.6), flip=side > 0)
 
     # 2. Dessus herbeux.
     top = []

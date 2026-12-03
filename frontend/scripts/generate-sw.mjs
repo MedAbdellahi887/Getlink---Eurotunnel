@@ -1,5 +1,5 @@
 // Génère dist/sw.js après `vite build` : précache de TOUS les fichiers produits (pages, JS, CSS, icônes).
-import { readdirSync, statSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 
@@ -13,7 +13,10 @@ const walk = (dir) =>
 const files = walk(dist)
   .map((p) => '/' + path.relative(dist, p).split(path.sep).join('/'))
   .filter((p) => p !== '/sw.js');
-const version = createHash('sha1').update(files.join('|') + files.map((f) => statSync(path.join(dist, f)).size).join(',')).digest('hex').slice(0, 10);
+// Version = empreinte du CONTENU de chaque fichier : un modèle .glb modifié (même nom) change la version.
+const hash = createHash('sha1');
+files.forEach((f) => { hash.update(f); hash.update(readFileSync(path.join(dist, f))); });
+const version = hash.digest('hex').slice(0, 10);
 
 const sw = `/* Généré automatiquement par scripts/generate-sw.mjs — ne pas modifier à la main. */
 const CACHE = 'msm-${version}';
@@ -23,7 +26,7 @@ const MATCH = { ignoreVary: true };
 const PRECACHE = ${JSON.stringify(['/', ...files], null, 1)};
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
@@ -40,7 +43,9 @@ self.addEventListener('fetch', (event) => {
 
   // Navigation (SPA) : réseau si possible, sinon l'application en cache.
   if (req.mode === 'navigate') {
-    event.respondWith(fetch(req).catch(() => caches.match('/index.html', MATCH).then((r) => r || caches.match('/', MATCH))));
+    // Le Musée du Futur (/musee/) est une seconde page de l'application, avec son propre index.
+    const page = url.pathname.startsWith('/musee') ? '/musee/index.html' : '/index.html';
+    event.respondWith(fetch(req).catch(() => caches.match(page, MATCH).then((r) => r || caches.match('/', MATCH))));
     return;
   }
   // Ressources : cache d'abord, puis réseau (et mise en cache au passage).

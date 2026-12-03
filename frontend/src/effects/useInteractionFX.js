@@ -2,11 +2,11 @@ import { useEffect } from 'react';
 import { sfx, unlock } from '../audio/sound';
 
 const CLICKABLE = 'button, a[href], [role="button"], .opt, input[type="checkbox"]';
-const SURFACE = '.card, .cat-card, .fx-glow';
+const SURFACE = '.card, .cat-card';
 
 /**
  * Effets d'interface globaux, posés une seule fois par délégation d'événements :
- * déverrouillage audio, sons de clic / survol, onde sur les boutons, halo et inclinaison des cartes.
+ * déverrouillage audio, sons de clic / survol, onde sur les boutons, halo des cartes sous le pointeur.
  */
 export function useInteractionFX() {
   useEffect(() => {
@@ -41,7 +41,7 @@ export function useInteractionFX() {
       lastEl = el;
     };
 
-    // Halo qui suit le pointeur + inclinaison 3D légère sur les cartes (rAF pour rester fluide).
+    // Halo qui suit le pointeur sur les cartes (rAF pour rester fluide).
     let raf = 0, pending = null;
     const onMove = (e) => {
       if (!fine?.matches) return;
@@ -56,15 +56,7 @@ export function useInteractionFX() {
         const x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
         card.style.setProperty('--mx', `${x * 100}%`);
         card.style.setProperty('--my', `${y * 100}%`);
-        if (card.classList.contains('tilt') && !reduced?.matches) {
-          card.style.setProperty('--rx', `${(0.5 - y) * 7}deg`);
-          card.style.setProperty('--ry', `${(x - 0.5) * 9}deg`);
-        }
       });
-    };
-    const onOut = (e) => {
-      const card = e.target.closest?.('.tilt');
-      if (card && !card.contains(e.relatedTarget)) { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); }
     };
 
     document.addEventListener('pointerdown', onDown, { passive: true });
@@ -72,14 +64,12 @@ export function useInteractionFX() {
     document.addEventListener('keydown', onKey);
     document.addEventListener('pointerover', onOver, { passive: true });
     document.addEventListener('pointermove', onMove, { passive: true });
-    document.addEventListener('pointerout', onOut, { passive: true });
     return () => {
       document.removeEventListener('pointerdown', onDown);
       document.removeEventListener('click', onClick, true);
       document.removeEventListener('keydown', onKey);
       document.removeEventListener('pointerover', onOver);
       document.removeEventListener('pointermove', onMove);
-      document.removeEventListener('pointerout', onOut);
       cancelAnimationFrame(raf);
     };
   }, []);

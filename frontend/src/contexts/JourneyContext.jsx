@@ -24,7 +24,10 @@ export function JourneyProvider({ children }) {
     const saved = ls.getJson(KEY);
     if (!saved) return initialState;
     // Une traversée en cours est rechargée en pause : rien n'avance pendant que la page est fermée.
-    return { ...initialState, ...saved, status: saved.status === 'running' ? 'paused' : saved.status };
+    // Sauf au retour du Musée du Futur (/musee/), qui a continué à compter le temps (`handoffAt`).
+    const fromMuseum = saved.status === 'running' && saved.handoffAt && Date.now() - saved.handoffAt < 20000;
+    const { handoffAt, ...rest } = saved; // eslint-disable-line no-unused-vars
+    return { ...initialState, ...rest, status: saved.status === 'running' && !fromMuseum ? 'paused' : saved.status };
   });
   const [toasts, setToasts] = useState([]);
   const [shaking, setShaking] = useState(false);

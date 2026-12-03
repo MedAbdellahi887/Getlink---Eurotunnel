@@ -1,0 +1,99 @@
+# Musée du Futur 2046 — Nuit de l'Info 2026
+
+Un musée 3D immersif en plein écran (React, TypeScript, Vite, React Three Fiber). Le visiteur part de
+2026, maintient « Partir » pour ouvrir la Porte chronologique, traverse le voyage temporel jusqu'en 2046,
+rencontre ARIA et explore six ailes couvrant chacune 2006–2046.
+
+```bash
+npm install
+npm run dev      # développement
+npm run build    # build de production
+```
+
+## Le parcours
+
+1. **Terminal de départ (2026)** : pendant que le visiteur lit l'accueil, le musée se prépare en arrière-plan
+   (état réel affiché : « Préparation du musée · X % », puis « Musée prêt »). La porte ne s'ouvre qu'une fois
+   le musée prêt.
+2. **Voyage temporel** : animation cinématique GSAP + tunnel 3D, sans aucun chargement pendant le trajet.
+3. **Galerie d'arrivée et ARIA** : accueil en français (avec les défis Nuit de l'Info 2018 et 2020), puis
+   visite guidée ou exploration libre.
+4. **Grande Rotonde** : l'Hélice du progrès et six portails.
+5. **Six ailes**, même chronologie : à gauche l'histoire vérifiée (2006–2016, 2016–2026), à droite les
+   projections (2026–2036) et scénarios (2036–2046), toujours étiquetés.
+6. **Navette (T)**, **Passeport (P)**, **Terminer la visite** : bilan d'ARIA puis retour en 2026.
+
+## La Traversée : le voyage en train qui ouvre le musée
+
+L'écran d'accueil est désormais **La Traversée** (`src/traversee/`), branchée dans `src/App.tsx` à l'étape
+`welcome`. Un clic sur **« Commencer la traversée »** : le train quitte le quai, la Porte chronologique
+(blanche et or) approche puis éclaire la voiture, le train entre dans le tunnel du temps, et la question
+**« Quel temps voulez-vous découvrir ? »** propose **Voir le passé** ou **Voir le futur**. Chaque route fait
+défiler ses scènes par la grande baie, puis l'arrivée propose : **Entrer au Musée du Futur** (ARIA, les six
+ailes), l'autre route, ou **Rejouer la traversée**.
+
+- **Contenu modifiable** : `src/data/traversee/scenes.ts` (textes de l'interface, les deux routes, chaque
+  scène : identifiant, fiche du musée qui fait foi, date, titre, narration, description visuelle, objet 3D).
+  En développement, une alerte signale toute scène dont la fiche n'existe plus.
+- **Étiquettes** : « Fait historique vérifié » (2006 à 2026), « Projection scientifique » (2026 à 2036),
+  « Souvenir du futur » (scénarios imaginés 2036 à 2046).
+- **États** : `opening → departure → crossing → tunnel → choice → simulation → arrival` (`src/traversee/journey.ts`),
+  une seule horloge : pause, passer, scène suivante ou précédente, rejouer sans transitions qui se chevauchent.
+- **Accessibilité** : clavier (flèches dans le choix et entre les scènes, P pour la pause), focus déplacé sur
+  la question puis sur chaque titre, son coupé par défaut, mouvement réduit (paliers et fondus, caméra fixe),
+  tout le texte reste lisible si la 3D ne se charge pas.
+- **3D** : voiture, Porte, tunnel et décors procéduraux (aucun fichier externe), objets des fiches réutilisés
+  depuis `museum/rooms/visuals.tsx`, nombre de lumières fixe (pas de recompilation de shaders). Le musée
+  continue de se préparer en arrière-plan pendant le voyage.
+- **Tests** : `?test=1` expose l'état du voyage dans `window.__traversee`.
+
+L'ancien écran `src/components/stages/WelcomeScreen.tsx` n'est plus utilisé (conservé pour référence).
+
+## Contenu : 104 fiches en français
+
+`src/data/exhibitions/*.ts` reprend les 88 fiches du guide éditorial du projet, plus 16 fiches nouvelles
+(surtout prospectives, pour équilibrer les quatre périodes). Chaque fiche affiche son **niveau de certitude**
+(Fait historique vérifié · Technologie existante · Recherche en cours · Projection scientifique · Scénario
+imaginé pour 2046) et se lit en six onglets : Aperçu, Fonctionnement, Impact, Limites, Perspectives, Sources.
+
+Les défis **Nuit de l'Info** sont des innovations à part entière, intégrées aux salles :
+
+| Défi | Fiche | Salle |
+|---|---|---|
+| 2018 — l'assistance numérique d'un explorateur en conditions extrêmes | T-07 · Le cockpit numérique de l'explorateur | II Technologie et IA |
+| 2018 | E-07 · Du désert du Namib à la base lunaire | IV Espace et exploration |
+| 2020 — suivre l'activité des surfeurs et leur exposition à leur milieu | C-07 · Les surfeurs, sentinelles de la qualité de l'eau | III Environnement et climat |
+| 2020 | H-07 · Le littoral habité | VI Énergie et vie du futur |
+
+Règles respectées : l'INSAF est citée sans nom d'équipe, classement ni prix ; SurfClean (BigEight) est
+présenté comme un projet réalisé pendant l'édition 2020 et récompensé dans des défis partenaires, jamais
+comme vainqueur général. Les interprétations du musée sont signalées « Lecture du musée ».
+
+## Performances : causes identifiées et corrections
+
+| Symptôme | Cause réelle | Correction |
+|---|---|---|
+| Blocage au début du voyage 2026 → 2046 | Tout le musée (2e contexte WebGL, textures procédurales dont un sol 2048² calculé pixel par pixel, centaines d'étiquettes, compilation synchrone de tous les shaders) était créé à 0,7 s du voyage, sur le fil principal | Préparation pendant l'écran d'accueil : bruit calculé dans un Web Worker, bâtiment monté par étapes en temps libre, textures envoyées au GPU par tranches de 8 ms, shaders compilés en parallèle (`compileAsync`, y compris la variante post-traitement), canvas caché en `frameloop="never"` (`src/museum/preload/`) |
+| Saccades pendant le voyage | 3 `setState` React par image dans la timeline GSAP | Compteur et barre écrits directement dans le DOM |
+| Saccades en passant d'une zone à l'autre | ~24 lumières ponctuelles dans des groupes affichés/masqués : chaque changement du nombre de lumières visibles recompilait tous les shaders | Pool fixe de 6 lumières réelles réattribuées aux sources utiles avec fondu (`scene/LightRig.tsx`) |
+| Saccades à l'approche d'une aile | Expositions montées/démontées à la volée (textures + matériaux) | Expositions montées une fois pendant la préparation, puis seulement masquées |
+| Recompilation au changement de qualité | Le gouverneur coupait ombres et post-traitement | Ombres et post-traitement fixés pour la visite ; le gouverneur ne baisse que la résolution, les reflets et le MSAA |
+| Vitesse irrégulière, latence | Pas de temps brut (gigue rAF, GC), amortissement du regard à 90 ms, `JSON.stringify` à chaque image, `getBoundingClientRect` à chaque mouvement de souris | Pas de temps lissé, regard à ~60 ms, accélération plus franche, comparaisons sans allocation, rectangle en cache |
+| Re-rendu de toute la scène 3D | Le contexte React (étape, passeport) re-rendait tout le bâtiment | `MuseumScene` et `RoomWing` mémoïsés |
+
+Ombres rafraîchies 7 à 8 fois par seconde (scène statique), polices Google limitées à celles utilisées.
+
+## Paramètres d'URL (développement)
+
+- `?quality=low|medium|high` fixe la qualité · `?journey=free` saute l'introduction d'ARIA
+- `?pose=x,z,lacetDeg,tangageDeg` place la caméra · `?test=1` expose `window.__museumTest` aux tests automatisés
+
+## Commandes
+
+Glisser pour regarder · Z Q S D (ou W A S D sur clavier QWERTY) ou flèches pour marcher · Maj pour accélérer ·
+molette pour avancer · clic au sol pour s'y rendre · Entrée pour interagir · Échap pour revenir.
+Tactile : joystick et toucher. Les animations réduites sont respectées.
+
+Fichiers obsolètes pouvant être supprimés : `src/components/stages/ArrivalPreview.tsx`,
+`src/components/common/{EraBadge,HoloPanel,TopChronoBar}.tsx`, `src/components/three/RetroPortalScene.tsx`,
+`src/museum/rooms/medicine/{MedicineWing.tsx,PeriodBay.tsx,Vitrine.tsx,exhibitSlots.ts,materials.ts}`.

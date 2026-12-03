@@ -1,7 +1,6 @@
-// Scène 3D procédurale (aucun modèle externe → fonctionne hors ligne) :
-// coupe de la Manche avec mer animée, faune, ferry, falaises, et la navette dans le tunnel.
+// Scène 3D : coupe de la Manche avec mer animée, faune et tunnel (générés en code),
+// navette, ferry, phare et falaises modélisés dans Blender (public/models/*.glb, précachés hors ligne).
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
@@ -35,10 +34,10 @@ function canvasTex(w, h, draw, { repeat, srgb = true } = {}) {
   return t;
 }
 
-function strataTexture(repeat, white = false) {
+function strataTexture(repeat) {
   return canvasTex(512, 256, (g, w, h) => {
-    // Couches de craie bleue / marne : bandes horizontales irrégulières.
-    const bands = white ? ['#f1efe6', '#e7e3d6', '#f6f4ec', '#dcd7c6'] : ['#b9ad8f', '#a89c7c', '#c4b998', '#8f8468', '#b3a785', '#9c9073'];
+    // Couches de craie bleue / marne : bandes horizontales irrégulières, grains et silex.
+    const bands = ['#b9ad8f', '#a89c7c', '#c4b998', '#8f8468', '#b3a785', '#9c9073'];
     let y = 0;
     while (y < h) {
       const bh = 8 + Math.random() * 34;
@@ -47,10 +46,10 @@ function strataTexture(repeat, white = false) {
       y += bh;
     }
     for (let i = 0; i < 2600; i++) {
-      g.fillStyle = `rgba(${white ? '120,110,90' : '60,50,35'},${Math.random() * 0.18})`;
+      g.fillStyle = `rgba(60,50,35,${Math.random() * 0.18})`;
       g.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 3, 1 + Math.random() * 2);
     }
-    if (!white) for (let i = 0; i < 40; i++) { // silex
+    for (let i = 0; i < 40; i++) {
       g.fillStyle = 'rgba(40,40,48,0.55)';
       g.beginPath(); g.ellipse(Math.random() * w, Math.random() * h, 2 + Math.random() * 4, 1.5 + Math.random() * 2, 0, 0, Math.PI * 2); g.fill();
     }
@@ -117,15 +116,14 @@ function shaftTexture() {
 function signTexture(text) {
   return canvasTex(512, 64, (g, w, h) => {
     g.clearRect(0, 0, w, h);
-    g.font = '700 38px Outfit, system-ui, sans-serif';
+    g.font = '600 38px "Sora Variable", Sora, system-ui, sans-serif';
     g.fillStyle = '#1d4ea2'; g.textBaseline = 'middle';
     g.fillText(text, 12, h / 2 + 2);
   });
 }
 
 /* ---------- houle ---------- */
-const ripples = [];
-function waveH(x, z, t) {
+function waveH(x, z, t, ripples = []) {
   let h = 0.34 * Math.sin(x * 0.17 + t * 1.05)
     + 0.22 * Math.sin(x * 0.07 - z * 0.21 + t * 0.72)
     + 0.13 * Math.sin((x + z) * 0.42 + t * 1.85)
@@ -140,167 +138,21 @@ function waveH(x, z, t) {
   return h;
 }
 
-/* ---------- navette ---------- */
-function buildTrain(envIntensity) {
-  const g = new THREE.Group();
-  const W = 1.7, H = 2.1;
-  const mats = {
-    body: new THREE.MeshPhysicalMaterial({ color: 0xe9edf3, metalness: 0.55, roughness: 0.26, clearcoat: 0.7, clearcoatRoughness: 0.18, envMapIntensity: envIntensity }),
-    dark: new THREE.MeshStandardMaterial({ color: 0x1b2130, metalness: 0.6, roughness: 0.55 }),
-    steel: new THREE.MeshStandardMaterial({ color: 0x9aa3ae, metalness: 0.95, roughness: 0.3 }),
-    red: new THREE.MeshStandardMaterial({ color: 0xc8102e, metalness: 0.3, roughness: 0.35 }),
-    blue: new THREE.MeshStandardMaterial({ color: 0x1d4ea2, metalness: 0.3, roughness: 0.35 }),
-    glass: new THREE.MeshPhysicalMaterial({ color: 0x0a1424, metalness: 0.9, roughness: 0.04, clearcoat: 1, envMapIntensity: envIntensity * 1.5 }),
-    windows: new THREE.MeshStandardMaterial({ color: 0x2b1d08, emissive: 0xffc56e, emissiveIntensity: 1.4, roughness: 0.4 }),
-    lamp: new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff4d6, emissiveIntensity: 4 }),
-    tail: new THREE.MeshStandardMaterial({ color: 0x400000, emissive: 0xff2030, emissiveIntensity: 3 }),
-  };
-  const wheels = [];
-  const sign = signTexture('MISSION · MANCHE');
-  const signMat = new THREE.MeshBasicMaterial({ map: sign, transparent: true, depthWrite: false });
-  const bodyY = 0.55 + H / 2;
-
-  const addBogies = (parent, L) => {
-    [-1, 1].forEach((s) => {
-      const bx = s * (L / 2 - 1.25);
-      const frame = new THREE.Mesh(new THREE.BoxGeometry(2, 0.28, W - 0.3), mats.dark);
-      frame.position.set(bx, 0.42, 0);
-      parent.add(frame);
-      [-0.62, 0.62].forEach((dx) => [-0.66, 0.66].forEach((dz) => {
-        const w = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.13, 20), mats.steel);
-        w.rotation.x = Math.PI / 2;
-        w.position.set(bx + dx, 0.32, dz);
-        parent.add(w); wheels.push(w);
-      }));
-    });
-  };
-
-  const addSides = (parent, L, x0 = 0) => {
-    const stripeR = new THREE.Mesh(new THREE.BoxGeometry(L - 0.3, 0.13, W + 0.02), mats.red);
-    stripeR.position.set(x0, 0.95, 0); parent.add(stripeR);
-    const stripeB = new THREE.Mesh(new THREE.BoxGeometry(L - 0.3, 0.09, W + 0.02), mats.blue);
-    stripeB.position.set(x0, 1.12, 0); parent.add(stripeB);
-    const under = new THREE.Mesh(new THREE.BoxGeometry(L - 0.5, 0.32, W - 0.25), mats.dark);
-    under.position.set(x0, 0.6, 0); parent.add(under);
-  };
-
-  const carriage = (L) => {
-    const c = new THREE.Group();
-    const body = new THREE.Mesh(new RoundedBoxGeometry(L, H, W, 3, 0.2), mats.body);
-    body.position.y = bodyY; c.add(body);
-    const band = new THREE.Mesh(new THREE.BoxGeometry(L - 0.9, 0.46, W + 0.015), mats.windows);
-    band.position.y = bodyY + 0.42; c.add(band);
-    // Montants entre les fenêtres.
-    const n = Math.floor((L - 0.9) / 0.85);
-    const pil = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.5, W + 0.03), mats.body, n + 1);
-    const m = new THREE.Matrix4();
-    for (let i = 0; i <= n; i++) { m.makeTranslation(-(L - 0.9) / 2 + (i * (L - 0.9)) / n, bodyY + 0.42, 0); pil.setMatrixAt(i, m); }
-    c.add(pil);
-    const roof = new THREE.Mesh(new THREE.BoxGeometry(L * 0.5, 0.14, 0.9), mats.dark);
-    roof.position.y = bodyY + H / 2 + 0.05; c.add(roof);
-    const s = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 0.4), signMat);
-    s.position.set(-L / 2 + 2.1, 1.42, W / 2 + 0.02); c.add(s);
-    addSides(c, L);
-    addBogies(c, L);
-    return c;
-  };
-
-  const loco = (front) => {
-    const c = new THREE.Group();
-    const L = 5;
-    const body = new THREE.Mesh(new RoundedBoxGeometry(L, H, W, 3, 0.2), mats.body);
-    body.position.y = bodyY; c.add(body);
-    // Nez profilé : profil latéral extrudé sur la largeur.
-    const p = new THREE.Shape();
-    p.moveTo(0, 0); p.lineTo(1.0, 0);
-    p.quadraticCurveTo(1.75, 0.05, 1.75, 0.65);
-    p.lineTo(1.05, H * 0.93);
-    p.quadraticCurveTo(0.55, H, 0, H);
-    p.closePath();
-    const ng = new THREE.ExtrudeGeometry(p, { depth: W - 0.16, bevelEnabled: true, bevelSize: 0.08, bevelThickness: 0.08, bevelSegments: 3, curveSegments: 10 });
-    ng.translate(L / 2 - 0.1, 0.55, -(W - 0.16) / 2);
-    c.add(new THREE.Mesh(ng, mats.body));
-    // Pare-brise posé sur la pente du nez.
-    const a = new THREE.Vector2(1.75, 0.65), b = new THREE.Vector2(1.05, H * 0.93);
-    const dir = b.clone().sub(a);
-    const ws = new THREE.Mesh(new THREE.BoxGeometry(dir.length() * 0.72, 0.05, W * 0.86), mats.glass);
-    const mid = a.clone().add(dir.clone().multiplyScalar(0.56));
-    const nrm = new THREE.Vector2(-dir.y, dir.x).normalize().multiplyScalar(-0.05);
-    ws.position.set(L / 2 - 0.1 + mid.x + nrm.x, 0.55 + mid.y + nrm.y, 0);
-    ws.rotation.z = Math.atan2(dir.y, dir.x);
-    c.add(ws);
-    const side = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.42, W + 0.015), mats.glass);
-    side.position.set(L / 2 - 0.9, bodyY + 0.42, 0); c.add(side);
-    // Phares (avant) ou feux rouges (arrière, une fois retournée).
-    [-0.52, 0.52].forEach((z) => {
-      const l = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 10), front ? mats.lamp : mats.tail);
-      l.position.set(L / 2 + 1.58, 0.95, z); c.add(l);
-    });
-    addSides(c, L + 1.4, 0.7);
-    addBogies(c, L);
-    // Pantographe.
-    const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.1), mats.steel);
-    arm.position.set(-0.6, bodyY + H / 2 + 0.45, 0); arm.rotation.z = 0.9; c.add(arm);
-    const arm2 = arm.clone(); arm2.position.x = -0.1; arm2.rotation.z = -0.9; c.add(arm2);
-    const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.04, 1.2), mats.steel);
-    shoe.position.set(-0.35, bodyY + H / 2 + 0.85, 0); c.add(shoe);
-    if (!front) c.rotation.y = Math.PI;
-    return c;
-  };
-
-  // Assemblage de l'avant (x = 0) vers l'arrière (x négatif).
-  const GAP = 0.32;
-  let x = 0;
-  const head = loco(true); head.position.x = x - 2.5; g.add(head); x -= 5 + GAP;
-  for (let i = 0; i < 4; i++) {
-    const L = 7;
-    const c = carriage(L); c.position.x = x - L / 2; g.add(c);
-    const bell = new THREE.Mesh(new THREE.BoxGeometry(GAP + 0.1, H - 0.5, W - 0.3), mats.dark);
-    bell.position.set(x + GAP / 2, bodyY, 0); g.add(bell);
-    x -= L + GAP;
-  }
-  const rear = loco(false); rear.position.x = x - 2.5; g.add(rear); x -= 5;
-  const length = -x + 1.7; // l'avant dépasse de ~1,7 (nez)
-
-  // Lumières embarquées : phare (éclaire le tunnel devant) et éclairage intérieur.
+/* ---------- navette : coque vide, remplie par les modèles Blender (loco.glb, car.glb) ---------- */
+function trainShell() {
+  const group = new THREE.Group();
+  // Phare (éclaire le tunnel devant) et éclairage intérieur des voitures.
   const spot = new THREE.SpotLight(0xfff1d0, 60, 34, 0.55, 0.6, 1.4);
-  spot.position.set(1.5, 1.0, 0);
-  const tgt = new THREE.Object3D(); tgt.position.set(14, 0.6, 0);
-  g.add(spot, tgt); spot.target = tgt;
+  spot.position.set(0.1, 1.0, 0);
+  spot.target.position.set(14, 0.6, 0);
   const inner = new THREE.PointLight(0xffc977, 10, 16, 1.6);
-  inner.position.set(-length / 2, 2.6, 1.2);
-  g.add(inner);
-
-  const spin = (dx) => wheels.forEach((w) => { w.rotation.y -= dx / 0.32; });
-  return { group: g, wheels, mats, spot, inner, length, spin };
-}
-
-/* ---------- ferry ---------- */
-function buildFerry() {
-  const g = new THREE.Group();
-  const hullShape = new THREE.Shape();
-  hullShape.moveTo(-3.2, 1.1); hullShape.lineTo(3.6, 1.1);
-  hullShape.quadraticCurveTo(3.1, -0.1, 2.3, -0.45);
-  hullShape.lineTo(-3.0, -0.45); hullShape.lineTo(-3.2, 1.1);
-  const hg = new THREE.ExtrudeGeometry(hullShape, { depth: 1.5, bevelEnabled: true, bevelSize: 0.06, bevelThickness: 0.06, bevelSegments: 2 });
-  hg.translate(0, 0, -0.75);
-  const hull = new THREE.Mesh(hg, new THREE.MeshStandardMaterial({ color: 0x14305a, roughness: 0.5, metalness: 0.2 }));
-  g.add(hull);
-  const stripe = new THREE.Mesh(new THREE.BoxGeometry(6.4, 0.14, 1.66), new THREE.MeshStandardMaterial({ color: 0xc8102e }));
-  stripe.position.set(0.2, 0.85, 0); g.add(stripe);
-  const white = new THREE.MeshStandardMaterial({ color: 0xf4f6fa, roughness: 0.35 });
-  const d1 = new THREE.Mesh(new RoundedBoxGeometry(4.4, 0.9, 1.45, 2, 0.12), white); d1.position.set(-0.2, 1.6, 0); g.add(d1);
-  const d2 = new THREE.Mesh(new RoundedBoxGeometry(3, 0.7, 1.3, 2, 0.12), white); d2.position.set(-0.4, 2.35, 0); g.add(d2);
-  const win = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.22, 1.47), new THREE.MeshStandardMaterial({ color: 0x0a1424, emissive: 0xffd28a, emissiveIntensity: 0.5 }));
-  win.position.set(-0.2, 1.7, 0); g.add(win);
-  const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.22, 1.32), new THREE.MeshPhysicalMaterial({ color: 0x0a1424, metalness: 0.8, roughness: 0.1 }));
-  bridge.position.set(0.95, 2.45, 0); g.add(bridge);
-  const funnel = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.34, 1, 16), new THREE.MeshStandardMaterial({ color: 0xc8102e, roughness: 0.4 }));
-  funnel.position.set(-1.3, 3.1, 0); g.add(funnel);
-  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.18, 16), new THREE.MeshStandardMaterial({ color: 0x111111 }));
-  cap.position.set(-1.3, 3.65, 0); g.add(cap);
-  g.scale.setScalar(0.85);
-  return g;
+  group.add(spot, spot.target, inner);
+  return {
+    group, spot, inner, length: 40,
+    // Matériaux remplacés par ceux du modèle au chargement (mêmes noms que dans Blender).
+    mats: { windows: new THREE.MeshStandardMaterial({ emissive: 0xffc56e }), lamp: new THREE.MeshStandardMaterial({ emissive: 0xfff4d6 }) },
+    spin: () => {},
+  };
 }
 
 /* ---------- poisson (géométrie fusionnée) ---------- */
@@ -330,17 +182,25 @@ export class ChannelScene {
     this.reduced = !!opts.reducedMotion;
     this.onTrainClick = opts.onTrainClick;
     this.onHover = opts.onHover;
+    this.onReady = opts.onReady;
+    this.onProgress = opts.onProgress;
     this.sfx = opts.sfx || {};
     this.night = !!opts.night;
     this.disposed = false;
 
     const w = container.clientWidth || 600, h = container.clientHeight || 400;
     const mobile = w < 700;
+    // Ombres et maillage de mer complet seulement sur les machines qui suivent.
+    this.lowPower = mobile || (navigator.hardwareConcurrency || 8) <= 4;
     const renderer = new THREE.WebGLRenderer({ antialias: !mobile, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 1.75));
     renderer.setSize(w, h);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.05;
+    if (!this.lowPower) {
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFShadowMap;
+    }
     renderer.domElement.className = 'scene3d-canvas';
     container.appendChild(renderer.domElement);
     this.renderer = renderer;
@@ -348,9 +208,10 @@ export class ChannelScene {
     const scene = new THREE.Scene();
     this.scene = scene;
     const pmrem = new THREE.PMREMGenerator(renderer);
+    // Reflets des objets : studio neutre. La mer, elle, reflète le vrai ciel (voir updateSkyEnv).
     this.envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environment = this.envTex;
-    pmrem.dispose();
+    this.pmrem = pmrem;
 
     this.camera = new THREE.PerspectiveCamera(38, w / h, 0.1, 600);
     this.cam = { yaw: 0, pitch: 0.07, dist: this.mode === 'hero' ? 46 : 30, tx: 0, ty: -6, userYaw: 0, userPitch: 0, px: 0, py: 0 };
@@ -363,6 +224,7 @@ export class ChannelScene {
     this.shakeT = 0;
     this.hornFlash = 0;
     this.hoverTarget = null;
+    this.ripples = []; // ondes de clic propres à cette scène
 
     this.buildSky();
     this.buildLights();
@@ -371,12 +233,13 @@ export class ChannelScene {
     this.buildSea();
     this.buildLife();
     this.buildCoasts();
-    const t = buildTrain(1.2);
+    const t = trainShell();
     this.train = t;
     t.group.position.set(this.trainX, RAIL_Y, 0);
     scene.add(t.group);
 
-    this.ferry = buildFerry();
+    this.ferry = new THREE.Group(); // rempli par ferry.glb
+    this.ferry.scale.setScalar(0.85);
     this.ferry.position.set(-10, 0, -7);
     scene.add(this.ferry);
     this.ferryBoost = 0;
@@ -396,8 +259,16 @@ export class ChannelScene {
     this.clock = new THREE.Clock();
     this.visible = true;
     this.renderFrames = 2;
-    this.start();
-    this.loadModels();
+    // Les shaders sont compilés en arrière-plan (compileAsync) avant la première image :
+    // sinon la première image bloque la page plus d'une seconde, en plein changement de page.
+    this.compiled = false;
+    this.renderer.compileAsync(this.scene, this.camera).catch(() => {}).then(() => {
+      if (this.disposed) return;
+      this.compiled = true;
+      this.onProgress?.(0.15);
+      this.start();
+      this.loadModels();
+    });
   }
 
   /* ----- construction ----- */
@@ -416,6 +287,8 @@ export class ChannelScene {
     });
     this.sky = new THREE.Mesh(new THREE.SphereGeometry(400, 32, 16), mat);
     this.scene.add(this.sky);
+    this.skyScene = new THREE.Scene();
+    this.skyScene.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), mat));
     this.scene.fog = new THREE.Fog(0xc6def0, 110, 320);
 
     // Étoiles (visibles de nuit).
@@ -444,13 +317,23 @@ export class ChannelScene {
   buildLights() {
     this.hemi = new THREE.HemisphereLight(0xcfe6ff, 0x3a3326, 0.9);
     this.sun = new THREE.DirectionalLight(0xfff1d6, 2.6);
-    this.sun.position.set(30, 40, 25);
+    this.sun.position.set(60, 80, 50);
     this.scene.add(this.hemi, this.sun);
+    if (!this.lowPower) {
+      const sh = this.sun.shadow;
+      this.sun.castShadow = true;
+      sh.mapSize.set(2048, 2048);
+      Object.assign(sh.camera, { left: -80, right: 80, top: 45, bottom: -45, near: 10, far: 260 });
+      sh.camera.updateProjectionMatrix();
+      sh.bias = -0.0004;
+      sh.normalBias = 0.04;
+      sh.radius = 3;
+    }
   }
 
   buildGround() {
-    const chalk = (w, h, d, x, y, z, white = false) => {
-      const tex = strataTexture([Math.max(1, Math.round(w / 14)), Math.max(1, h / 6)], white);
+    const chalk = (w, h, d, x, y, z) => {
+      const tex = strataTexture([Math.max(1, Math.round(w / 14)), Math.max(1, h / 6)]);
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.95 }));
       m.position.set(x, y, z);
       this.scene.add(m);
@@ -537,7 +420,7 @@ export class ChannelScene {
 
   buildSea() {
     // Surface : grille déformée chaque image (houle + ondes de clic) avec écume sur les crêtes.
-    const geo = new THREE.PlaneGeometry(COAST * 2 + 12, 72, 160, 90);
+    const geo = new THREE.PlaneGeometry(COAST * 2 + 12, 72, this.lowPower ? 110 : 160, this.lowPower ? 60 : 90);
     geo.rotateX(-Math.PI / 2);
     geo.translate(0, 0, FRONT_Z - 36);
     const n = geo.attributes.position.count;
@@ -545,6 +428,7 @@ export class ChannelScene {
     this.seaBase = Float32Array.from(geo.attributes.position.array);
     this.seaMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.1, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.08, transparent: true, opacity: 0.94, envMapIntensity: 1.3 });
     this.sea = new THREE.Mesh(geo, this.seaMat);
+    this.sea.receiveShadow = true;
     this.scene.add(this.sea);
     this.seaDeep = new THREE.Color(0x0e4f80);
     this.seaFoam = new THREE.Color(0xe9f6ff);
@@ -662,22 +546,11 @@ export class ChannelScene {
 
   buildCoasts() {
     this.cliffMats = [];
-    this.landMeshes = [];
     this.treeSpots = [];
-    const land = (side) => {
-      const x0 = side * COAST, w = 120, cx = x0 + side * (w / 2);
-      const topY = side < 0 ? 2.2 : 4.2; // falaises de Douvres plus hautes
-      const cliffMat = new THREE.MeshStandardMaterial({ map: strataTexture([4, 2], true), roughness: 0.9 });
-      this.cliffMats.push(cliffMat);
-      const cliff = new THREE.Mesh(new THREE.BoxGeometry(w, topY - SEABED + 4, 60), cliffMat);
-      cliff.position.set(cx, (topY + SEABED - 4) / 2, FRONT_Z - 30);
-      this.scene.add(cliff); this.landMeshes.push(cliff);
-      const grass = new THREE.Mesh(new RoundedBoxGeometry(w + 0.6, 0.5, 60.6, 2, 0.2), new THREE.MeshStandardMaterial({ color: side < 0 ? 0x5f8f3e : 0x6a9a45, roughness: 0.95 }));
-      grass.position.set(cx - side * 0.3, topY + 0.15, FRONT_Z - 30);
-      this.scene.add(grass); this.landMeshes.push(grass);
-      return topY;
-    };
-    const frY = land(-1), ukY = land(1);
+    const frY = 2.2, ukY = 4.2; // hauteurs approximatives, corrigées par lancer de rayon sur le relief
+    this.coastProps = new THREE.Group();
+    this.coastProps.visible = false; // affichés une fois posés sur les falaises sculptées
+    this.scene.add(this.coastProps);
 
     // Arbres (France).
     const trunk = new THREE.CylinderGeometry(0.08, 0.12, 0.7, 6); trunk.translate(0, 0.35, 0);
@@ -692,22 +565,18 @@ export class ChannelScene {
       this.treeSpots.push({ x, z, k });
       tm.setMatrixAt(i, m); cm.setMatrixAt(i, m);
     }
-    this.scene.add(tm, cm);
+    tm.castShadow = cm.castShadow = true;
+    this.coastProps.add(tm, cm);
     this.trees = [tm, cm];
 
     // Phare sur la falaise anglaise, faisceau tournant.
     const lh = new THREE.Group();
-    const stripes = canvasTex(64, 256, (g, w, h) => { for (let i = 0; i < 6; i++) { g.fillStyle = i % 2 ? '#c8102e' : '#ffffff'; g.fillRect(0, (i * h) / 6, w, h / 6 + 1); } });
-    const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.7, 4, 20), new THREE.MeshStandardMaterial({ map: stripes, roughness: 0.6 }));
-    tower.position.y = 2; lh.add(tower);
-    this.beaconMat = new THREE.MeshStandardMaterial({ color: 0x332200, emissive: 0xffe9a8, emissiveIntensity: 5 });
-    const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.4, 16, 12), this.beaconMat); lamp.position.y = 4.3; lh.add(lamp);
-    const roof = new THREE.Mesh(new THREE.ConeGeometry(0.6, 0.6, 16), new THREE.MeshStandardMaterial({ color: 0x1b2130 })); roof.position.y = 4.9; lh.add(roof);
+    this.beaconMat = new THREE.MeshStandardMaterial({ emissive: 0xffe9a8 });
     const beamG = new THREE.ConeGeometry(2.2, 26, 24, 1, true); beamG.translate(0, -13, 0); beamG.rotateZ(Math.PI / 2);
     this.beam = new THREE.Mesh(beamG, new THREE.MeshBasicMaterial({ color: 0xfff2c0, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
     this.beam.position.y = 4.3; lh.add(this.beam);
     lh.position.set(COAST + 9, ukY + 0.4, FRONT_Z - 6);
-    this.scene.add(lh);
+    this.coastProps.add(lh);
     this.lighthouse = lh;
 
     // Drapeaux ondulants.
@@ -715,35 +584,46 @@ export class ChannelScene {
     this.poles = [];
     [['fr', -(COAST + 6), frY], ['uk', COAST + 5.5, ukY]].forEach(([k, x, y]) => {
       const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 3.4), new THREE.MeshStandardMaterial({ color: 0xdddddd, metalness: 0.8, roughness: 0.3 }));
-      pole.position.set(x, y + 1.9, FRONT_Z - 1.2); this.scene.add(pole); this.poles.push(pole);
+      pole.position.set(x, y + 1.9, FRONT_Z - 1.2); this.coastProps.add(pole); this.poles.push(pole);
       const fgeo = new THREE.PlaneGeometry(1.7, 1.05, 16, 6); fgeo.translate(0.85, 0, 0);
       const f = new THREE.Mesh(fgeo, new THREE.MeshStandardMaterial({ map: flagTexture(k), side: THREE.DoubleSide, roughness: 0.8 }));
       f.position.set(x + 0.05, y + 3.05, FRONT_Z - 1.2);
       f.userData.base = Float32Array.from(fgeo.attributes.position.array);
-      this.scene.add(f); this.flags.push(f);
+      this.coastProps.add(f); this.flags.push(f);
     });
   }
 
 
-  /* ----- modèles Blender (.glb) : remplacent les versions procédurales une fois chargés ----- */
+  /* ----- modèles Blender (.glb), chargés en arrière-plan puis posés dans la scène ----- */
   async loadModels() {
     const loader = new GLTFLoader();
     const names = ['loco', 'car', 'ferry', 'lighthouse', 'cliff_fr', 'cliff_uk'];
-    const res = await Promise.all(names.map((n) => loader.loadAsync(`/models/${n}.glb`).then((g) => g.scene).catch(() => null)));
+    let got = 0;
+    const res = await Promise.all(names.map((n) => loader.loadAsync(`/models/${n}.glb`).then((g) => g.scene).catch(() => null)
+      .then((m) => { got += 1; this.onProgress?.(0.15 + 0.73 * (got / names.length), got, names.length); return m; })));
     if (this.disposed) { res.forEach((r) => r && disposeTree(r)); return; }
     const [loco, car, ferry, lighthouse, cfr, cuk] = res;
+    // Même principe pour les modèles : on suspend le rendu, on les ajoute, on compile en arrière-plan.
+    this.compiled = false;
+    this.start();
     if (cfr && cuk) this.useCliffs(cfr, cuk);
     if (ferry) this.useFerry(ferry);
     if (lighthouse) this.useLighthouse(lighthouse);
     if (loco && car) this.useTrain(loco, car);
+    this.onProgress?.(0.9);
+    await this.renderer.compileAsync(this.scene, this.camera).catch(() => {});
+    if (this.disposed) return;
+    this.compiled = true;
+    this.modelsReady = true;
+    this.onProgress?.(1);
     this.kick(10);
+    // Deux images plus tard, la scène complète est à l'écran : on peut la révéler.
+    requestAnimationFrame(() => requestAnimationFrame(() => !this.disposed && this.onReady?.()));
   }
 
   useCliffs(cfr, cuk) {
-    this.landMeshes.forEach((m) => { this.scene.remove(m); m.geometry.dispose(); m.material.map?.dispose(); m.material.dispose(); });
-    this.cliffMats = [];
     [cfr, cuk].forEach((c) => {
-      c.traverse((o) => { if (o.isMesh) { this.cliffMats.push(o.material); o.material.roughness = 0.92; } });
+      c.traverse((o) => { if (o.isMesh) { this.cliffMats.push(o.material); o.material.roughness = 0.92; o.castShadow = o.receiveShadow = true; } });
       this.scene.add(c);
     });
     this.cliffs = [cfr, cuk];
@@ -768,20 +648,19 @@ export class ChannelScene {
       this.flags[i].position.y = y + 2.85;
     });
     this.lighthouse.position.y = ground(this.lighthouse.position.x, this.lighthouse.position.z, this.lighthouse.position.y) - 0.1;
+    this.coastProps.visible = true;
   }
 
   useFerry(model) {
     const f = this.ferry;
-    [...f.children].forEach((c) => { f.remove(c); disposeTree(c); });
     [...model.children].forEach((c) => f.add(c));
-    f.traverse((o) => { if (o.material?.name === 'FerryWindows') this.ferryWindows = o.material; });
+    f.traverse((o) => { if (o.isMesh) o.castShadow = true; if (o.material?.name === 'FerryWindows') this.ferryWindows = o.material; });
   }
 
   useLighthouse(model) {
     const lh = this.lighthouse;
-    [...lh.children].forEach((c) => { if (c !== this.beam) { lh.remove(c); disposeTree(c); } });
     [...model.children].forEach((c) => lh.add(c));
-    lh.traverse((o) => { if (o.material?.name === 'Beacon') this.beaconMat = o.material; });
+    lh.traverse((o) => { if (o.isMesh && o.material?.name !== 'LhGlass') o.castShadow = true; if (o.material?.name === 'Beacon') this.beaconMat = o.material; });
     this.beam.position.y = 4.42;
   }
 
@@ -808,30 +687,29 @@ export class ChannelScene {
       g.add(o);
       return o;
     };
-    add(loco, 0);
+    const bodies = [add(loco, 0)];
     let x = -LOCO - GAP;
     for (let i = 0; i < 4; i++) {
       const c = add(car, x);
+      bodies.push(c);
       const s = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.32), sign);
       s.position.set(-2.4, 1.42, 0.86); c.add(s);
       const b = new THREE.Mesh(new THREE.BoxGeometry(GAP + 0.12, 1.6, 1.4), bellowsMat);
       b.position.set(x + GAP / 2, 1.6, 0); g.add(b);
       x -= CAR + GAP;
     }
-    add(loco, x - LOCO, true);
+    bodies.push(add(loco, x - LOCO, true));
     const length = -(x - LOCO);
-    // Lumières embarquées reprises de la version procédurale.
+    // Les lumières embarquées passent de la coque vide au train chargé.
     const { spot, inner } = old;
-    spot.position.set(0.1, 1.0, 0); spot.target.position.set(14, 0.6, 0);
     inner.position.set(-length / 2, 2.6, 1.2);
     g.add(spot, spot.target, inner);
     g.position.copy(old.group.position);
     this.scene.remove(old.group);
-    disposeTree(old.group);
     this.scene.add(g);
     if (mats.Body) mats.Body.envMapIntensity = 1.2;
     this.train = {
-      group: g, spot, inner, length,
+      group: g, spot, inner, length, bodies,
       mats: { windows: mats.Windows || old.mats.windows, lamp: mats.Lamp || old.mats.lamp },
       spin: (dx) => wheels.forEach(({ n, sign: sg }) => { n.rotation.z -= (sg * dx) / 0.32; }),
     };
@@ -845,6 +723,16 @@ export class ChannelScene {
   }
 
   setNight(night) { this.applyNight(night); this.kick(); }
+
+  updateSkyEnv(dim) {
+    if (this.skyEnv && Math.abs(dim - this.skyEnvDim) < 0.08) return;
+    this.skyEnvDim = dim;
+    const old = this.skyEnv;
+    this.skyEnv = this.pmrem.fromScene(this.skyScene, 0, 0.1, 100);
+    this.seaMat.envMap = this.skyEnv.texture;
+    this.seaMat.needsUpdate = !old;
+    old?.dispose();
+  }
 
   updateAtmosphere(dt) {
     this.nightK = damp(this.nightK ?? 0, this.nightTarget, 1.5, dt || 1);
@@ -867,6 +755,7 @@ export class ChannelScene {
     if (this.ferryWindows) this.ferryWindows.emissiveIntensity = lerp(0.05, 2.2, dim);
     this.shafts.forEach((s) => { s.material.opacity = (0.32 + 0.12 * Math.sin(this.time * 0.6 + s.userData.ph)) * (1 - dim * 0.8); });
     this.renderer.toneMappingExposure = lerp(0.92, 1.1, dim);
+    this.updateSkyEnv(dim);
   }
 
   /* ----- interactions ----- */
@@ -959,7 +848,7 @@ export class ChannelScene {
       this.burst(hit.point, 12);
     } else if (kind === 'sea') {
       this.sfx.splash?.();
-      if (!this.reduced) { ripples.push({ x: hit.point.x, z: hit.point.z, t: this.time }); if (ripples.length > 4) ripples.shift(); }
+      if (!this.reduced) { this.ripples.push({ x: hit.point.x, z: hit.point.z, t: this.time }); if (this.ripples.length > 4) this.ripples.shift(); }
       this.burst(new THREE.Vector3(hit.point.x, -0.4, clamp(hit.point.z, -9, 1.5)), 18);
     } else if (kind === 'water') {
       this.sfx.bloop?.();
@@ -991,7 +880,43 @@ export class ChannelScene {
   /* ----- API utilisée par React ----- */
   setJourney(j) { this.journey = j; this.kick(); }
   setZone(zone) { this.zone = zone; this.kick(); }
-  shake() { this.shakeT = 1; this.kick(60); }
+  shake(strength = 1) { this.shakeT = Math.max(this.shakeT, strength); this.kick(90); }
+
+  /** Secousse de l'appareil : caméra qui tremble, poissons affolés, vagues et bulles. */
+  quake(strength = 1) {
+    this.shake(0.6 + strength * 0.8);
+    if (this.reduced) return;
+    this.schools.forEach((sc) => { sc.scatter = 1; });
+    this.fishData.forEach((f) => { f.vx = (Math.random() - 0.5) * 12; f.vy = (Math.random() - 0.3) * 6; f.vz = (Math.random() - 0.5) * 7; });
+    this.ripples.length = 0;
+    [-18, 0, 18].forEach((x) => this.ripples.push({ x: x + (Math.random() - 0.5) * 8, z: -4 + Math.random() * 4, t: this.time }));
+    this.ferryBoost = 1;
+    this.burst(new THREE.Vector3(this.trainX - 10, -3, 0.5), 30);
+  }
+
+  /** Page quittée : la scène est mise de côté au lieu d'être détruite (boucle arrêtée, toile détachée).
+   *  Au retour, attach() la rebranche instantanément : rien n'est reconstruit, aucune saccade. */
+  park() {
+    this.parked = true;
+    this.start();
+    this.ro.disconnect();
+    this.io.disconnect();
+    this.setHover(null);
+    this.renderer.domElement.remove();
+  }
+
+  attach(container, opts = {}) {
+    this.container = container;
+    ['onTrainClick', 'onHover', 'onReady', 'onProgress'].forEach((k) => { if (opts[k]) this[k] = opts[k]; });
+    container.appendChild(this.renderer.domElement);
+    this.parked = false;
+    this.visible = true;
+    this.ro.observe(container);
+    this.io.observe(container);
+    this.resize();
+    this.kick(10);
+    if (this.modelsReady) requestAnimationFrame(() => !this.disposed && this.onReady?.());
+  }
 
   kick(frames = 30) { this.renderFrames = Math.max(this.renderFrames, frames); this.start(); }
 
@@ -1009,7 +934,7 @@ export class ChannelScene {
   }
 
   start() {
-    const run = this.visible && !document.hidden && !this.disposed;
+    const run = this.visible && !document.hidden && !this.disposed && !this.parked && this.compiled;
     if (run && !this.running) { this.clock.getDelta(); this.renderer.setAnimationLoop(this.tick); this.running = true; }
     if (!run && this.running) { this.renderer.setAnimationLoop(null); this.running = false; }
   }
@@ -1062,7 +987,9 @@ export class ChannelScene {
     const dx = this.trainX - prevX;
     tr.group.position.x = this.trainX;
     // Roulis léger et roues qui tournent selon la distance parcourue.
-    tr.group.position.y = RAIL_Y + Math.sin(this.time * 9) * 0.012 * Math.min(1, Math.abs(dx) * 20);
+    const moving = Math.min(1, Math.abs(dx) * 20);
+    tr.group.position.y = RAIL_Y + Math.sin(this.time * 9) * 0.012 * moving;
+    if (tr.bodies && !this.reduced) tr.bodies.forEach((b, i) => { b.rotation.x = Math.sin(this.time * 1.9 + i * 1.3) * 0.012 * moving; });
     tr.spin(dx);
     tr.spot.intensity = 60 + this.hornFlash * 140;
     this.train.mats.lamp.emissiveIntensity = 4 + this.hornFlash * 8;
@@ -1072,13 +999,13 @@ export class ChannelScene {
   updateSea(t) {
     if (this.reduced && t === this.lastSeaT) return;
     this.lastSeaT = t;
-    for (let i = ripples.length - 1; i >= 0; i--) if (t - ripples[i].t > 5) ripples.splice(i, 1);
+    for (let i = this.ripples.length - 1; i >= 0; i--) if (t - this.ripples[i].t > 5) this.ripples.splice(i, 1);
     const geo = this.sea.geometry;
     const p = geo.attributes.position.array, col = geo.attributes.color.array, base = this.seaBase;
     const deep = this.seaDeep, foam = this.seaFoam;
     for (let i = 0; i < p.length; i += 3) {
       const x = base[i], z = base[i + 2];
-      const h = waveH(x, z, t);
+      const h = waveH(x, z, t, this.ripples);
       p[i + 1] = h;
       const k = clamp((h - 0.32) * 2.2, 0, 1) * 0.85;
       const d = clamp(-z / 70, 0, 1) * 0.25; // plus clair vers l'horizon
@@ -1088,7 +1015,7 @@ export class ChannelScene {
     geo.attributes.color.needsUpdate = true;
     geo.computeVertexNormals();
     const fp = this.front.geometry.attributes.position;
-    for (let i = 0; i <= 150; i++) fp.setY(i, -SEABED / 2 + waveH(fp.getX(i), FRONT_Z, t));
+    for (let i = 0; i <= 150; i++) fp.setY(i, -SEABED / 2 + waveH(fp.getX(i), FRONT_Z, t, this.ripples));
     fp.needsUpdate = true;
   }
 
@@ -1100,9 +1027,9 @@ export class ChannelScene {
     f.position.x += (0.9 + this.ferryBoost * 3) * dt;
     if (f.position.x > COAST - 4) f.position.x = -COAST + 4;
     const fx = f.position.x, fz = f.position.z;
-    f.position.y = waveH(fx, fz, t) - 0.05;
-    f.rotation.z = Math.atan2(waveH(fx + 1.5, fz, t) - waveH(fx - 1.5, fz, t), 3) * 0.8;
-    f.rotation.x = Math.atan2(waveH(fx, fz + 1, t) - waveH(fx, fz - 1, t), 2) * 0.6;
+    f.position.y = waveH(fx, fz, t, this.ripples) - 0.05;
+    f.rotation.z = Math.atan2(waveH(fx + 1.5, fz, t, this.ripples) - waveH(fx - 1.5, fz, t, this.ripples), 3) * 0.8;
+    f.rotation.x = Math.atan2(waveH(fx, fz + 1, t, this.ripples) - waveH(fx, fz - 1, t, this.ripples), 2) * 0.6;
     if (dt > 0 && Math.random() < dt * 2.2) this.puff();
     for (let i = this.smoke.length - 1; i >= 0; i--) {
       const s = this.smoke[i], u = s.userData;
@@ -1141,7 +1068,7 @@ export class ChannelScene {
     for (let i = 0; i < bp.count; i++) {
       let y = bp.getY(i) + this.bubbleSpeed[i] * dt;
       let x = bp.getX(i) + Math.sin(t * 2 + i) * 0.004;
-      if (y > waveH(x, bp.getZ(i), t) - 0.15) { y = SEABED + 0.2; x = -COAST + Math.random() * COAST * 2; this.bubbleSpeed[i] = 0.4 + Math.random() * 0.9; }
+      if (y > waveH(x, bp.getZ(i), t, this.ripples) - 0.15) { y = SEABED + 0.2; x = -COAST + Math.random() * COAST * 2; this.bubbleSpeed[i] = 0.4 + Math.random() * 0.9; }
       bp.setXY(i, x, y);
     }
     bp.needsUpdate = true;
@@ -1198,10 +1125,11 @@ export class ChannelScene {
     this.camera.position.set(c.tx + Math.sin(c.yaw) * c.dist * cp, c.ty + Math.sin(c.pitch) * c.dist, Math.cos(c.yaw) * c.dist * cp);
     if (this.shakeT > 0 && !this.reduced) {
       this.shakeT = Math.max(0, this.shakeT - dt * 1.1);
-      const a = this.shakeT * 0.35;
+      const a = this.shakeT * this.shakeT * 0.9;
       this.camera.position.x += (Math.random() - 0.5) * a; this.camera.position.y += (Math.random() - 0.5) * a;
     }
     this.camera.lookAt(c.tx, c.ty, 0);
+    if (this.shakeT > 0 && !this.reduced) this.camera.rotateZ((Math.random() - 0.5) * this.shakeT * 0.03);
   }
 
   dispose() {
@@ -1220,18 +1148,27 @@ export class ChannelScene {
       ms.forEach((mt) => { Object.values(mt).forEach((v) => v?.isTexture && v.dispose()); mt.dispose(); });
     });
     this.envTex.dispose();
+    this.skyEnv?.dispose();
+    this.skyScene.children[0].geometry.dispose();
+    this.pmrem.dispose();
     this.composer.dispose?.();
     this.renderer.dispose();
+    this.renderer.forceContextLoss(); // rend le contexte WebGL au navigateur dès qu'on quitte la page
     el.remove();
-    ripples.length = 0;
   }
 }
 
+/** Test fait une seule fois ; le contexte de test est libéré tout de suite (sinon chaque page en laisse un
+ *  de plus, le navigateur atteint sa limite et la scène bascule en mode secours). */
+let webglOk = null;
 export function webglAvailable() {
+  if (webglOk !== null) return webglOk;
   try {
-    const c = document.createElement('canvas');
-    return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')));
+    const gl = window.WebGLRenderingContext && (document.createElement('canvas').getContext('webgl2') || document.createElement('canvas').getContext('webgl'));
+    webglOk = !!gl;
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
   } catch {
-    return false;
+    webglOk = false;
   }
+  return webglOk;
 }

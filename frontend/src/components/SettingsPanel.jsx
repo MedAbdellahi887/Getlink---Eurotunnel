@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Moon, Settings2, Sun, Volume2, VolumeX } from 'lucide-react';
 import { useSettings } from '../contexts/SettingsContext';
 import { sfx, unlock } from '../audio/sound';
+import { motionNeedsPermission, quake, requestMotionPermission } from '../effects/useShake';
 
 export default function SettingsPanel() {
   const { t } = useTranslation();
@@ -65,6 +66,20 @@ export default function SettingsPanel() {
             </div>
             <label className="check"><input type="checkbox" checked={s.autoTheme} onChange={(e) => s.setAutoTheme(e.target.checked)} /> {t('settings.autoTheme')}</label>
             <label className="check"><input type="checkbox" checked={s.autoLang} onChange={(e) => s.setAutoLang(e.target.checked)} /> {t('settings.autoLang')}</label>
+            <label className="check">
+              <input
+                type="checkbox" checked={s.shakeOn}
+                onChange={async (e) => {
+                  const on = e.target.checked;
+                  if (on && motionNeedsPermission() && (await requestMotionPermission()) !== 'granted') return;
+                  s.setShakeOn(on);
+                  if (on) quake(0.6); // aperçu immédiat
+                }}
+              /> {t('settings.shake')}
+            </label>
+            {s.shakeOn && motionNeedsPermission() && (
+              <button className="btn secondary small" onClick={() => requestMotionPermission().then((r) => r === 'granted' && quake(0.6))}>{t('settings.shakeAllow')}</button>
+            )}
             <hr className="sep" />
             <label className="check"><input type="checkbox" checked={s.soundOn} onChange={(e) => { unlock(); s.setSoundOn(e.target.checked); }} /> {t('settings.sound')}</label>
             <label className="check"><input type="checkbox" checked={s.ambientOn} disabled={!s.soundOn} onChange={(e) => s.setAmbientOn(e.target.checked)} /> {t('settings.ambient')}</label>

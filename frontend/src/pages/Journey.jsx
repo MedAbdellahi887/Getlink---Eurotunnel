@@ -1,7 +1,8 @@
-import { lazy, Suspense, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { SceneLoaderFrame } from '../three/SceneLoader';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Activity, Clapperboard, Flag, Pause, Play, RotateCcw, TrainFront, Users } from 'lucide-react';
+import { Activity, ArrowRight, Check, Clapperboard, Flag, Pause, Play, RotateCcw, TrainFront, Users } from 'lucide-react';
 import { useJourney } from '../contexts/JourneyContext';
 import { useSettings } from '../contexts/SettingsContext';
 import { useConn } from '../contexts/ConnectionContext';
@@ -11,6 +12,83 @@ import { Reveal } from '../effects/Reveal';
 
 const Scene3D = lazy(() => import('../three/Scene3D'));
 const EV_ICON = { disturbance: Activity, tunnel: TrainFront, uk: Flag, 'france-return': Flag, 'family-break': Users };
+
+/* ---------- Avant le départ : carte d'embarquement ----------
+   Données réelles (LeShuttle) : 35 min en moyenne (35 min 17 s mesurées), 58,44 km de quai à quai,
+   140 km/h au maximum, jusqu'à 4 départs par heure. Les horloges suivent l'heure réelle de Paris et de Londres. */
+const CROSSING_MIN = 35;
+const FACTS = [['time', 35, 0], ['distance', 58.4, 1], ['speed', 140, 0], ['departures', 4, 0]];
+
+function useNow(every = 15000) {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => { const id = setInterval(() => setNow(new Date()), every); return () => clearInterval(id); }, [every]);
+  return now;
+}
+
+function BoardingPass({ onStart, onDemo }) {
+  const { t, i18n } = useTranslation();
+  const now = useNow();
+  const lang = i18n.language;
+  const clock = (d, timeZone) => d.toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit', timeZone });
+  const eta = clock(new Date(now.getTime() + CROSSING_MIN * 60000), 'Europe/London');
+  const checks = t('journey.board.checks', { returnObjects: true });
+  const [done, setDone] = useState(() => new Set());
+  const toggle = (i) => setDone((o) => { const n = new Set(o); n.has(i) ? n.delete(i) : n.add(i); return n; });
+  const allDone = done.size === checks.length;
+
+  return (
+    <section className="board card" aria-labelledby="board-title">
+      <span className="eyebrow">{t('journey.board.kicker')}</span>
+      <h2 id="board-title" className="sr-only">{t('journey.board.title')}</h2>
+      <div className="board-route">
+        <div className="board-end">
+          <span className="board-label">{t('journey.board.from')} · FR</span>
+          <strong>Coquelles</strong>
+          <span className="board-clock mono">{clock(now, 'Europe/Paris')}</span>
+          <span className="board-label">{t('journey.board.paris')}</span>
+        </div>
+        <div className="board-line" aria-hidden="true">
+          <span className="board-dur mono">{CROSSING_MIN} min</span>
+          <span className="board-rail"><i /><TrainFront size={16} /></span>
+        </div>
+        <div className="board-end end">
+          <span className="board-label">{t('journey.board.to')} · UK</span>
+          <strong>Folkestone</strong>
+          <span className="board-clock mono">{clock(now, 'Europe/London')}</span>
+          <span className="board-label">{t('journey.board.london')}</span>
+        </div>
+      </div>
+      <p className="board-eta">{t('journey.board.eta', { time: eta })}</p>
+
+      <ul className="board-facts">
+        {FACTS.map(([k, n, d]) => (
+          <li key={k}><strong className="mono">{n.toLocaleString(lang, { minimumFractionDigits: d, maximumFractionDigits: d })}</strong><span>{t(`journey.board.facts.${k}`)}</span></li>
+        ))}
+      </ul>
+
+      <div className="board-checks">
+        <h3>{allDone ? t('journey.board.checkDone') : t('journey.board.checkTitle')} <span className="muted mono">{done.size}/{checks.length}</span></h3>
+        <ul>
+          {checks.map((c, i) => (
+            <li key={c}>
+              <label className={`board-check${done.has(i) ? ' on' : ''}`}>
+                <input type="checkbox" checked={done.has(i)} onChange={() => toggle(i)} />
+                <span className="box" aria-hidden="true"><Check size={14} strokeWidth={3} /></span>
+                <span>{c}</span>
+              </label>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="row board-actions">
+        <button className="btn big" onClick={onStart}><Play size={18} aria-hidden="true" /> {t('journey.board.start')}</button>
+        <button className="btn secondary big" onClick={onDemo}><Clapperboard size={18} aria-hidden="true" /> {t('journey.board.demo')}</button>
+      </div>
+      <p className="board-source">{t('journey.board.source')}</p>
+    </section>
+  );
+}
 
 export default function Journey() {
   const { t } = useTranslation();
@@ -36,8 +114,10 @@ export default function Journey() {
         <h1>{t('journey.title')}</h1>
       </Reveal>
 
+      <div className={j.status === 'idle' ? 'board-wrap' : undefined}>
+      {j.status === 'idle' && <BoardingPass onStart={() => j.start('real')} onDemo={() => j.start('demo')} />}
       <div className="journey-stage">
-        <Suspense fallback={<div className="scene3d journey loading" />}>
+        <Suspense fallback={<SceneLoaderFrame className="journey" />}>
           <Scene3D mode="journey" journey={journey3d} zone={j.zone} shakeKey={j.shaking ? 1 : 0} />
         </Suspense>
         <div className="journey-hud">
@@ -55,6 +135,22 @@ export default function Journey() {
         </div>
       </div>
 
+      </div>
+
+      {/* Pendant la traversée : la porte vers le Musée du Futur (défi principal), page /musee/ du même site */}
+      {(j.status === 'running' || j.status === 'paused') && (
+        <a className="time-portal" href="/musee/">
+          <span className="time-portal-rings" aria-hidden="true"><i /><i /><i /><i /></span>
+          <span className="time-portal-text">
+            <span className="time-portal-kicker">{t('journey.portal.kicker')}</span>
+            <span className="time-portal-title">{t('journey.portal.title')}</span>
+            <span className="time-portal-lead">{t('journey.portal.lead')}</span>
+          </span>
+          <span className="time-portal-cta">{t('journey.portal.cta')} <ArrowRight size={18} aria-hidden="true" /></span>
+        </a>
+      )}
+
+      {j.status !== 'idle' && (<>
       <div className="sim-top">
         <div className="card stat"><div className="label">{t('journey.total')}</div><div className="value">35:00</div></div>
         <div className="card stat"><div className="label">{t('journey.elapsed')}</div><div className="value">{fmtClock(j.virtualElapsed)}</div></div>
@@ -82,6 +178,7 @@ export default function Journey() {
         </div>
         {j.status === 'finished' && <p className="finished-msg"><strong>{t('journey.finished')}</strong></p>}
       </div>
+      </>)}
 
       <div className="card">
         <h2>{t('journey.trigger')}</h2>

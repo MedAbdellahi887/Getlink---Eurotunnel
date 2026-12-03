@@ -43,12 +43,3 @@ export async function contentPut(key, data) {
     /* ignore */
   }
 }
-
-export async function contentGet(key) {
-  try {
-    const r = await (await getDb()).get('content', key);
-    return r ? r.data : null;
-  } catch {
-    return null;
-  }
-}

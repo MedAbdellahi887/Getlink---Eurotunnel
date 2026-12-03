@@ -13,6 +13,7 @@ export function SettingsProvider({ children }) {
   const [autoLang, setAutoLangState] = useState(() => ls.get('msm.autoLang', '1') === '1');
   const [soundOn, setSoundOnState] = useState(() => ls.get('msm.sound', '1') === '1');
   const [ambientOn, setAmbientOnState] = useState(() => ls.get('msm.ambient', '1') === '1');
+  const [shakeOn, setShakeOnState] = useState(() => ls.get('msm.shake', '1') === '1');
   const [volume, setVolumeState] = useState(() => Number(ls.get('msm.volume', '0.7')) || 0.7);
   const [themeOverride, setThemeOverride] = useState(null); // 'dark' pendant le tunnel
   const [systemDark, setSystemDark] = useState(
@@ -68,11 +69,12 @@ export function SettingsProvider({ children }) {
 
   const setSoundOn = useCallback((v) => { setSoundOnState(v); ls.set('msm.sound', v ? '1' : '0'); }, []);
   const setAmbientOn = useCallback((v) => { setAmbientOnState(v); ls.set('msm.ambient', v ? '1' : '0'); }, []);
+  const setShakeOn = useCallback((v) => { setShakeOnState(v); ls.set('msm.shake', v ? '1' : '0'); }, []);
   const setVolume = useCallback((v) => { setVolumeState(v); ls.set('msm.volume', String(v)); }, []);
 
   const value = useMemo(
-    () => ({ soundOn, setSoundOn, ambientOn, setAmbientOn, volume, setVolume, theme, setTheme, effectiveTheme, themeOverride, setThemeOverride, autoTheme, setAutoTheme, autoLang, setAutoLang, lang: i18n.language, setLang, setLangAuto }),
-    [soundOn, setSoundOn, ambientOn, setAmbientOn, volume, setVolume, theme, setTheme, effectiveTheme, themeOverride, autoTheme, setAutoTheme, autoLang, setAutoLang, i18n.language, setLang, setLangAuto]
+    () => ({ shakeOn, setShakeOn, soundOn, setSoundOn, ambientOn, setAmbientOn, volume, setVolume, theme, setTheme, effectiveTheme, themeOverride, setThemeOverride, autoTheme, setAutoTheme, autoLang, setAutoLang, lang: i18n.language, setLang, setLangAuto }),
+    [shakeOn, setShakeOn, soundOn, setSoundOn, ambientOn, setAmbientOn, volume, setVolume, theme, setTheme, effectiveTheme, themeOverride, autoTheme, setAutoTheme, autoLang, setAutoLang, i18n.language, setLang, setLangAuto]
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

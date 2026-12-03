@@ -7,7 +7,7 @@ import PuzzleGame from '../games/PuzzleGame';
 import GuessGame from '../games/GuessGame';
 import { getBestScore } from '../offline/scores';
 import { motion } from 'framer-motion';
-import { Gamepad2, Grid3x3, Image as ImageIcon, LayoutGrid, Puzzle, Trophy } from 'lucide-react';
+import { ArrowLeft, Gamepad2, Grid3x3, Image as ImageIcon, LayoutGrid, Puzzle, Trophy } from 'lucide-react';
 import { Reveal, Stagger, staggerItem } from '../effects/Reveal';
 
 const GAMES = [
@@ -23,6 +23,7 @@ function Hub() {
   }, []);
   return (
     <div className="container page">
+      <Link to="/explore" className="back-link"><ArrowLeft size={16} aria-hidden="true" /> {t('explore.back')}</Link>
       <Reveal className="page-head">
         <span className="page-ico" aria-hidden="true"><Gamepad2 size={26} /></span>
         <div>

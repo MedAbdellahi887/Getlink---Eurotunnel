@@ -1,9 +1,9 @@
 import { lazy, Suspense, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { SceneLoaderFrame } from '../three/SceneLoader';
 import { useInView, useMotionValueEvent, useScroll } from 'framer-motion';
 import { ArrowRight, Clapperboard, TrainFront, Wifi, WifiOff } from 'lucide-react';
-import TunnelIllustration from '../components/TunnelIllustration';
 import { useJourney } from '../contexts/JourneyContext';
 import { useConn } from '../contexts/ConnectionContext';
 
@@ -87,7 +87,7 @@ function Chapters() {
             </ol>
           </div>
           <div className="chapters-frame">
-            <Suspense fallback={<div className="scene3d journey loading" />}>
+            <Suspense fallback={<SceneLoaderFrame className="journey" />}>
               <Scene3D mode="journey" framing="story" journey={journey} zone={STEP_ZONE[step]} />
             </Suspense>
             <span className="frame-label mono" aria-live="polite">
@@ -127,12 +127,14 @@ export default function Home() {
   const demo = () => { start('demo'); navigate('/journey'); };
 
   const fmt = (n, d) => n.toLocaleString(i18n.language, { minimumFractionDigits: d, maximumFractionDigits: d });
-  const stats = [[50.5, 1, 'length'], [75, 0, 'depth'], [35, 0, 'minutes'], [160, 0, 'speed']];
+  // Chiffres vérifiés : LeShuttle / Eurotunnel (tunnel, vitesse, départs) et Getlink, résultats annuels 2025 (trafic).
+  const stats = [[50.5, 1, 'length'], [38, 0, 'undersea'], [35, 0, 'minutes'], [140, 0, 'speed']];
+  const traffic = [[2234093, 0, 'cars'], [1163124, 0, 'trucks'], [11814753, 0, 'eurostar'], [4, 0, 'departures']];
 
   return (
     <>
       <section className="hero-3d" aria-labelledby="hero-title">
-        <Suspense fallback={<div className="scene3d hero loading"><div className="scene3d-fallback"><TunnelIllustration label={t('home.illustration')} /></div></div>}>
+        <Suspense fallback={<SceneLoaderFrame className="hero" />}>
           <Scene3D mode="hero" />
         </Suspense>
         <div className="hero-scrim" aria-hidden="true" />
@@ -168,6 +170,16 @@ export default function Home() {
               </div>
             ))}
           </div>
+          <h3 className="figures-sub">{t('home.trafficTitle')}</h3>
+          <div className="figures-grid traffic">
+            {traffic.map(([n, d, k]) => (
+              <div key={k} className="figure">
+                <Odometer value={fmt(n, d)} />
+                <span className="label">{t(`home.traffic.${k}`)}</span>
+              </div>
+            ))}
+          </div>
+          <p className="figures-source">{t('home.sources')}</p>
         </div>
       </section>
 
@@ -206,6 +218,7 @@ export default function Home() {
           <h2 id="close-title">{t('home.ctaTitle')}</h2>
           <p>{t('home.ctaText')}</p>
           <button className="btn big" onClick={begin}><TrainFront size={20} aria-hidden="true" /> {t('home.start')}</button>
+          <p><a className="link-arrow" href="/musee/">{t('home.musee')} <ArrowRight size={16} aria-hidden="true" /></a></p>
         </div>
       </section>
     </>

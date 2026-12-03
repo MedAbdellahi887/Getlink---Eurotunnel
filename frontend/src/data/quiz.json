@@ -1,1682 +1,2885 @@
 [
- {
-  "id": "france-01",
-  "category": "france",
-  "difficulty": "easy",
-  "question": {
-   "fr": "En quelle année la prise de la Bastille a-t-elle eu lieu ?",
-   "en": "In which year did the storming of the Bastille take place?"
+  {
+    "id": "shared-11",
+    "category": "tunnel",
+    "difficulty": "easy",
+    "question": {
+      "fr": "En quelle année le tunnel sous la Manche est-il inauguré officiellement ?",
+      "en": "In which year was the Channel Tunnel officially opened?"
+    },
+    "options": {
+      "fr": [
+        "1994",
+        "1986",
+        "1989",
+        "2000"
+      ],
+      "en": [
+        "1994",
+        "1986",
+        "1989",
+        "2000"
+      ]
+    },
+    "answer": 0,
+    "explanation": {
+      "fr": "La reine Élisabeth II et le président François Mitterrand l’inaugurent le 6 mai 1994.",
+      "en": "Queen Elizabeth II and President François Mitterrand opened it on 6 May 1994."
+    },
+    "type": "mcq"
   },
-  "options": {
-   "fr": [
-    "1804",
-    "1815",
-    "1789",
-    "1792"
-   ],
-   "en": [
-    "1804",
-    "1815",
-    "1789",
-    "1792"
-   ]
+  {
+    "id": "shared-12",
+    "category": "tunnel",
+    "difficulty": "medium",
+    "question": {
+      "fr": "Quelle est la longueur approximative du tunnel sous la Manche ?",
+      "en": "What is the approximate length of the Channel Tunnel?"
+    },
+    "options": {
+      "fr": [
+        "15 km",
+        "100 km",
+        "250 km",
+        "50 km"
+      ],
+      "en": [
+        "15 km",
+        "100 km",
+        "250 km",
+        "50 km"
+      ]
+    },
+    "answer": 3,
+    "explanation": {
+      "fr": "Le tunnel mesure environ 50 km, dont près de 38 km sous la mer.",
+      "en": "The tunnel is about 50 km long, with nearly 38 km under the sea."
+    },
+    "type": "mcq"
   },
-  "answer": 2,
-  "explanation": {
-   "fr": "Le 14 juillet 1789, des Parisiens prennent la forteresse de la Bastille : l’événement devient le symbole de la Révolution française.",
-   "en": "On 14 July 1789, Parisians stormed the Bastille fortress, which became the symbol of the French Revolution."
+  {
+    "id": "shared-13",
+    "category": "tunnel",
+    "difficulty": "hard",
+    "question": {
+      "fr": "Quel traité de 1986 autorise la construction d’une liaison fixe sous la Manche ?",
+      "en": "Which 1986 treaty authorised building a fixed link under the Channel?"
+    },
+    "options": {
+      "fr": [
+        "Le traité de Rome",
+        "Le traité de Maastricht",
+        "Le traité de Cantorbéry",
+        "Le traité de Versailles"
+      ],
+      "en": [
+        "The Treaty of Rome",
+        "The Maastricht Treaty",
+        "The Treaty of Canterbury",
+        "The Treaty of Versailles"
+      ]
+    },
+    "answer": 2,
+    "explanation": {
+      "fr": "Signé à Cantorbéry par la France et le Royaume-Uni, il lance le projet.",
+      "en": "Signed in Canterbury by France and the UK, it launched the project."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "shared-14",
+    "category": "tunnel",
+    "difficulty": "hard",
+    "question": {
+      "fr": "Quel dirigeant français a examiné en 1802 un projet de tunnel sous la Manche ?",
+      "en": "Which French leader examined a Channel tunnel proposal in 1802?"
+    },
+    "options": {
+      "fr": [
+        "Robespierre",
+        "Napoléon Bonaparte",
+        "Louis XIV",
+        "Charles de Gaulle"
+      ],
+      "en": [
+        "Robespierre",
+        "Napoleon Bonaparte",
+        "Louis XIV",
+        "Charles de Gaulle"
+      ]
+    },
+    "answer": 1,
+    "explanation": {
+      "fr": "L’ingénieur Albert Mathieu-Favier lui soumet une idée de tunnel ; elle reste sans suite.",
+      "en": "Engineer Albert Mathieu-Favier put a tunnel idea to him; it went nowhere."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "shared-16",
+    "category": "tunnel",
+    "difficulty": "hard",
+    "question": {
+      "fr": "Quelle est approximativement la largeur du Pas de Calais, à son point le plus étroit ?",
+      "en": "Roughly how wide is the Strait of Dover at its narrowest point?"
+    },
+    "options": {
+      "fr": [
+        "12 km",
+        "80 km",
+        "150 km",
+        "34 km"
+      ],
+      "en": [
+        "12 km",
+        "80 km",
+        "150 km",
+        "34 km"
+      ]
+    },
+    "answer": 3,
+    "explanation": {
+      "fr": "Entre Douvres et le cap Gris-Nez, la distance est d’environ 34 km.",
+      "en": "Between Dover and Cap Gris-Nez the distance is about 34 km."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "tunnel-01",
+    "category": "tunnel",
+    "difficulty": "easy",
+    "type": "estimate",
+    "question": {
+      "fr": "Sur ses 50 km, combien de kilomètres le tunnel passe-t-il sous la mer ?",
+      "en": "Of its 50 km, how many kilometres of the tunnel run under the sea?"
+    },
+    "estimate": {
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "answer": 38,
+      "tolerance": 3,
+      "unit": {
+        "fr": "km",
+        "en": "km"
+      }
+    },
+    "explanation": {
+      "fr": "Environ 38 km sont sous la mer : c’est la plus longue section sous-marine de tous les tunnels du monde.",
+      "en": "About 38 km lie under the sea: the longest undersea section of any tunnel in the world."
+    }
+  },
+  {
+    "id": "tunnel-02",
+    "category": "tunnel",
+    "difficulty": "easy",
+    "type": "mcq",
+    "question": {
+      "fr": "Combien de tunnels parallèles forment le tunnel sous la Manche ?",
+      "en": "How many parallel tunnels make up the Channel Tunnel?"
+    },
+    "options": {
+      "fr": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "en": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    "answer": 2,
+    "explanation": {
+      "fr": "Trois : deux tunnels ferroviaires, un dans chaque sens, et un tunnel de service au milieu.",
+      "en": "Three: two rail tunnels, one for each direction, and a service tunnel in the middle."
+    }
+  },
+  {
+    "id": "tunnel-03",
+    "category": "tunnel",
+    "difficulty": "easy",
+    "type": "tf",
+    "question": {
+      "fr": "La traversée en navette LeShuttle dure environ 35 minutes.",
+      "en": "The LeShuttle crossing takes about 35 minutes."
+    },
+    "answer": true,
+    "explanation": {
+      "fr": "Vrai : 35 minutes de quai à quai. La moyenne mesurée entre fin 2024 et fin 2025 est de 35 min 17 s.",
+      "en": "True: 35 minutes from platform to platform. The measured average from late 2024 to late 2025 was 35 min 17 s."
+    }
+  },
+  {
+    "id": "tunnel-04",
+    "category": "tunnel",
+    "difficulty": "easy",
+    "type": "tf",
+    "question": {
+      "fr": "Dans le tunnel, les voitures roulent par leurs propres moyens.",
+      "en": "In the tunnel, cars drive through under their own power."
+    },
+    "answer": false,
+    "explanation": {
+      "fr": "Faux : les voitures montent dans une navette, LeShuttle, et c’est le train qui traverse. Les passagers restent avec leur véhicule.",
+      "en": "False: cars drive onto a shuttle, LeShuttle, and the train does the crossing. Passengers stay with their vehicle."
+    }
+  },
+  {
+    "id": "tunnel-05",
+    "category": "tunnel",
+    "difficulty": "medium",
+    "type": "mcq",
+    "question": {
+      "fr": "Où se trouve le terminal français du tunnel ?",
+      "en": "Where is the French terminal of the tunnel?"
+    },
+    "options": {
+      "fr": [
+        "Boulogne-sur-Mer",
+        "Coquelles",
+        "Dunkerque",
+        "Le Havre"
+      ],
+      "en": [
+        "Boulogne-sur-Mer",
+        "Coquelles",
+        "Dunkirk",
+        "Le Havre"
+      ]
+    },
+    "answer": 1,
+    "explanation": {
+      "fr": "À Coquelles, tout près de Calais.",
+      "en": "In Coquelles, right next to Calais."
+    }
+  },
+  {
+    "id": "tunnel-06",
+    "category": "tunnel",
+    "difficulty": "medium",
+    "type": "mcq",
+    "question": {
+      "fr": "Où se trouve le terminal britannique du tunnel ?",
+      "en": "Where is the British terminal of the tunnel?"
+    },
+    "options": {
+      "fr": [
+        "Douvres",
+        "Folkestone",
+        "Brighton",
+        "Canterbury"
+      ],
+      "en": [
+        "Dover",
+        "Folkestone",
+        "Brighton",
+        "Canterbury"
+      ]
+    },
+    "answer": 1,
+    "explanation": {
+      "fr": "À Folkestone, dans le Kent. Douvres est le port des ferries, à une dizaine de kilomètres.",
+      "en": "In Folkestone, Kent. Dover is the ferry port, about ten kilometres away."
+    }
+  },
+  {
+    "id": "tunnel-07",
+    "category": "tunnel",
+    "difficulty": "medium",
+    "type": "estimate",
+    "question": {
+      "fr": "À quelle vitesse maximale roule la navette LeShuttle dans le tunnel ?",
+      "en": "What is the top speed of the LeShuttle train in the tunnel?"
+    },
+    "estimate": {
+      "min": 40,
+      "max": 320,
+      "step": 10,
+      "answer": 140,
+      "tolerance": 10,
+      "unit": {
+        "fr": "km/h",
+        "en": "km/h"
+      }
+    },
+    "explanation": {
+      "fr": "140 km/h au maximum, selon LeShuttle.",
+      "en": "140 km/h at most, according to LeShuttle."
+    }
+  },
+  {
+    "id": "tunnel-08",
+    "category": "tunnel",
+    "difficulty": "medium",
+    "type": "mcq",
+    "question": {
+      "fr": "À quelle vitesse les trains Eurostar traversent-ils le tunnel ?",
+      "en": "How fast do Eurostar trains travel through the tunnel?"
+    },
+    "options": {
+      "fr": [
+        "100 km/h",
+        "160 km/h",
+        "250 km/h",
+        "320 km/h"
+      ],
+      "en": [
+        "100 km/h",
+        "160 km/h",
+        "250 km/h",
+        "320 km/h"
+      ]
+    },
+    "answer": 1,
+    "explanation": {
+      "fr": "160 km/h : c’est la limite dans le tunnel, même pour un train capable de 300 km/h.",
+      "en": "160 km/h: that is the limit in the tunnel, even for a train that can reach 300 km/h."
+    }
+  },
+  {
+    "id": "tunnel-09",
+    "category": "tunnel",
+    "difficulty": "hard",
+    "type": "mcq",
+    "question": {
+      "fr": "Combien de tunneliers ont creusé le tunnel ?",
+      "en": "How many tunnel boring machines dug the tunnel?"
+    },
+    "options": {
+      "fr": [
+        "3",
+        "7",
+        "11",
+        "20"
+      ],
+      "en": [
+        "3",
+        "7",
+        "11",
+        "20"
+      ]
+    },
+    "answer": 2,
+    "explanation": {
+      "fr": "Onze : cinq côté français et six côté anglais. L’un d’eux a été enterré sous la mer à la fin du chantier.",
+      "en": "Eleven: five on the French side and six on the English side. One of them was buried under the sea when the work ended."
+    }
+  },
+  {
+    "id": "tunnel-10",
+    "category": "tunnel",
+    "difficulty": "medium",
+    "type": "order",
+    "question": {
+      "fr": "Remettez l’histoire du tunnel dans l’ordre.",
+      "en": "Put the history of the tunnel in order."
+    },
+    "items": {
+      "fr": [
+        "Projet présenté à Napoléon",
+        "Traité de Cantorbéry",
+        "Jonction des tunnels de service",
+        "Inauguration du tunnel"
+      ],
+      "en": [
+        "Project shown to Napoleon",
+        "Treaty of Canterbury",
+        "Service tunnels meet",
+        "Tunnel opening"
+      ]
+    },
+    "explanation": {
+      "fr": "1802 : projet de Mathieu-Favier. 1986 : traité de Cantorbéry. 1er décembre 1990 : jonction. 6 mai 1994 : inauguration.",
+      "en": "1802: Mathieu-Favier’s project. 1986: Treaty of Canterbury. 1 December 1990: breakthrough. 6 May 1994: opening."
+    }
+  },
+  {
+    "id": "tunnel-11",
+    "category": "tunnel",
+    "difficulty": "hard",
+    "type": "mcq",
+    "question": {
+      "fr": "Quels ouvriers se sont serré la main lors de la jonction de 1990 ?",
+      "en": "Which workers shook hands at the 1990 breakthrough?"
+    },
+    "options": {
+      "fr": [
+        "Graham Fagg et Philippe Cozette",
+        "Louis Blériot et Matthew Webb",
+        "Isambard Brunel et Gustave Eiffel",
+        "John Major et François Mitterrand"
+      ],
+      "en": [
+        "Graham Fagg and Philippe Cozette",
+        "Louis Blériot and Matthew Webb",
+        "Isambard Brunel and Gustave Eiffel",
+        "John Major and François Mitterrand"
+      ]
+    },
+    "answer": 0,
+    "explanation": {
+      "fr": "Le 1er décembre 1990, l’Anglais Graham Fagg et le Français Philippe Cozette se rejoignent sous la mer.",
+      "en": "On 1 December 1990, Englishman Graham Fagg and Frenchman Philippe Cozette met under the sea."
+    }
+  },
+  {
+    "id": "tunnel-12",
+    "category": "tunnel",
+    "difficulty": "medium",
+    "type": "tf",
+    "question": {
+      "fr": "Les contrôles aux frontières se font au milieu du tunnel.",
+      "en": "Border checks take place in the middle of the tunnel."
+    },
+    "answer": false,
+    "explanation": {
+      "fr": "Faux : les contrôles français et britanniques se font au terminal de départ, avant d’embarquer.",
+      "en": "False: French and British checks take place at the departure terminal, before boarding."
+    }
+  },
+  {
+    "id": "tunnel-13",
+    "category": "tunnel",
+    "difficulty": "easy",
+    "type": "mcq",
+    "question": {
+      "fr": "Quelle entreprise exploite le tunnel sous la Manche ?",
+      "en": "Which company operates the Channel Tunnel?"
+    },
+    "options": {
+      "fr": [
+        "La SNCF",
+        "Getlink (Eurotunnel)",
+        "British Rail",
+        "Air France"
+      ],
+      "en": [
+        "SNCF",
+        "Getlink (Eurotunnel)",
+        "British Rail",
+        "Air France"
+      ]
+    },
+    "answer": 1,
+    "explanation": {
+      "fr": "Getlink, anciennement Eurotunnel. Il fait aussi rouler les navettes LeShuttle.",
+      "en": "Getlink, formerly Eurotunnel. It also runs the LeShuttle trains."
+    }
+  },
+  {
+    "id": "tunnel-14",
+    "category": "tunnel",
+    "difficulty": "hard",
+    "type": "estimate",
+    "question": {
+      "fr": "Combien de millions de voyageurs Eurostar sont passés par le tunnel en 2025 ?",
+      "en": "How many million Eurostar passengers went through the tunnel in 2025?"
+    },
+    "estimate": {
+      "min": 0,
+      "max": 30,
+      "step": 0.5,
+      "answer": 11.8,
+      "tolerance": 1.5,
+      "unit": {
+        "fr": "millions",
+        "en": "million"
+      }
+    },
+    "explanation": {
+      "fr": "11,8 millions, un record (Getlink, résultats annuels 2025).",
+      "en": "11.8 million, a record (Getlink, 2025 annual results)."
+    }
+  },
+  {
+    "id": "tunnel-15",
+    "category": "tunnel",
+    "difficulty": "easy",
+    "type": "order",
+    "question": {
+      "fr": "Remettez les étapes d’une traversée en voiture dans l’ordre.",
+      "en": "Put the steps of a crossing by car in order."
+    },
+    "items": {
+      "fr": [
+        "Contrôles aux frontières",
+        "Montée dans la navette",
+        "Traversée sous la mer",
+        "Arrivée à Folkestone"
+      ],
+      "en": [
+        "Border checks",
+        "Driving onto the shuttle",
+        "Crossing under the sea",
+        "Arriving in Folkestone"
+      ]
+    },
+    "explanation": {
+      "fr": "On passe les contrôles au terminal, on monte dans la navette, puis 35 minutes plus tard on ressort au Royaume-Uni.",
+      "en": "You clear checks at the terminal, drive onto the shuttle, and 35 minutes later you come out in the UK."
+    }
+  },
+  {
+    "id": "tunnel-16",
+    "category": "tunnel",
+    "difficulty": "medium",
+    "type": "mcq",
+    "question": {
+      "fr": "En moyenne, à quelle profondeur sous le fond de la mer le tunnel est-il creusé ?",
+      "en": "On average, how far below the seabed is the tunnel?"
+    },
+    "options": {
+      "fr": [
+        "5 m",
+        "40 m",
+        "200 m",
+        "500 m"
+      ],
+      "en": [
+        "5 m",
+        "40 m",
+        "200 m",
+        "500 m"
+      ]
+    },
+    "answer": 1,
+    "explanation": {
+      "fr": "Environ 40 m sous le fond marin, dans une couche de craie facile à creuser.",
+      "en": "About 40 m below the seabed, in a layer of chalk that is easy to dig."
+    }
+  },
+  {
+    "id": "tunnel-17",
+    "category": "tunnel",
+    "difficulty": "hard",
+    "type": "tf",
+    "question": {
+      "fr": "Le tunnel sous la Manche a la plus longue section sous-marine du monde.",
+      "en": "The Channel Tunnel has the longest undersea section in the world."
+    },
+    "answer": true,
+    "explanation": {
+      "fr": "Vrai : environ 38 km sous la mer, aucun autre tunnel ne fait mieux.",
+      "en": "True: about 38 km under the sea, more than any other tunnel."
+    }
+  },
+  {
+    "id": "tunnel-18",
+    "category": "tunnel",
+    "difficulty": "medium",
+    "type": "mcq",
+    "question": {
+      "fr": "Combien de navettes LeShuttle partent au maximum chaque heure ?",
+      "en": "How many LeShuttle trains leave per hour at most?"
+    },
+    "options": {
+      "fr": [
+        "1",
+        "2",
+        "4",
+        "10"
+      ],
+      "en": [
+        "1",
+        "2",
+        "4",
+        "10"
+      ]
+    },
+    "answer": 2,
+    "explanation": {
+      "fr": "Jusqu’à 4 départs par heure, 24 h sur 24, toute l’année.",
+      "en": "Up to 4 departures an hour, 24 hours a day, all year round."
+    }
+  },
+  {
+    "id": "tunnel-19",
+    "category": "tunnel",
+    "difficulty": "hard",
+    "type": "estimate",
+    "question": {
+      "fr": "Combien d’ouvriers ont travaillé au plus fort du chantier ?",
+      "en": "How many workers were on site at the peak of construction?"
+    },
+    "estimate": {
+      "min": 1000,
+      "max": 40000,
+      "step": 1000,
+      "answer": 13000,
+      "tolerance": 2000,
+      "unit": {
+        "fr": "ouvriers",
+        "en": "workers"
+      }
+    },
+    "explanation": {
+      "fr": "Environ 13 000 personnes, pendant près de six ans de travaux.",
+      "en": "About 13,000 people, over almost six years of work."
+    }
+  },
+  {
+    "id": "tunnel-20",
+    "category": "tunnel",
+    "difficulty": "medium",
+    "type": "tf",
+    "question": {
+      "fr": "En arrivant au Royaume-Uni, il faut reculer sa montre d’une heure.",
+      "en": "When you arrive in the UK, you set your watch back one hour."
+    },
+    "answer": true,
+    "explanation": {
+      "fr": "Vrai : le Royaume-Uni a une heure de moins que la France.",
+      "en": "True: the UK is one hour behind France."
+    }
+  },
+  {
+    "id": "france-01",
+    "category": "france",
+    "difficulty": "easy",
+    "question": {
+      "fr": "En quelle année la prise de la Bastille a-t-elle eu lieu ?",
+      "en": "In which year did the storming of the Bastille take place?"
+    },
+    "options": {
+      "fr": [
+        "1804",
+        "1815",
+        "1789",
+        "1792"
+      ],
+      "en": [
+        "1804",
+        "1815",
+        "1789",
+        "1792"
+      ]
+    },
+    "answer": 2,
+    "explanation": {
+      "fr": "Le 14 juillet 1789, des Parisiens prennent la forteresse de la Bastille : l’événement devient le symbole de la Révolution française.",
+      "en": "On 14 July 1789, Parisians stormed the Bastille fortress, which became the symbol of the French Revolution."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "france-02",
+    "category": "france",
+    "difficulty": "easy",
+    "question": {
+      "fr": "Pour quelle occasion la tour Eiffel a-t-elle été construite ?",
+      "en": "For which event was the Eiffel Tower built?"
+    },
+    "options": {
+      "fr": [
+        "L’inauguration du métro",
+        "L’Exposition universelle de 1889",
+        "Les Jeux olympiques de 1900",
+        "Le centenaire de Napoléon"
+      ],
+      "en": [
+        "The opening of the metro",
+        "The 1889 World’s Fair",
+        "The 1900 Olympic Games",
+        "Napoleon’s centenary"
+      ]
+    },
+    "answer": 1,
+    "explanation": {
+      "fr": "La tour a été érigée pour l’Exposition universelle de 1889, qui marquait le centenaire de la Révolution.",
+      "en": "The tower was built for the 1889 World’s Fair, which marked the centenary of the Revolution."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "france-03",
+    "category": "france",
+    "difficulty": "medium",
+    "question": {
+      "fr": "Quel souverain franc est couronné empereur à Rome en l’an 800 ?",
+      "en": "Which Frankish ruler was crowned emperor in Rome in the year 800?"
+    },
+    "options": {
+      "fr": [
+        "Charlemagne",
+        "Clovis",
+        "Louis XIV",
+        "Hugues Capet"
+      ],
+      "en": [
+        "Charlemagne",
+        "Clovis",
+        "Louis XIV",
+        "Hugh Capet"
+      ]
+    },
+    "answer": 0,
+    "explanation": {
+      "fr": "Charlemagne est couronné empereur par le pape Léon III, la nuit de Noël de l’an 800.",
+      "en": "Charlemagne was crowned emperor by Pope Leo III on Christmas Day in the year 800."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "france-04",
+    "category": "france",
+    "difficulty": "medium",
+    "question": {
+      "fr": "Qui lance l’appel du 18 juin 1940 depuis Londres ?",
+      "en": "Who made the appeal of 18 June 1940 from London?"
+    },
+    "options": {
+      "fr": [
+        "Philippe Pétain",
+        "Georges Clemenceau",
+        "Jean Moulin",
+        "Charles de Gaulle"
+      ],
+      "en": [
+        "Philippe Pétain",
+        "Georges Clemenceau",
+        "Jean Moulin",
+        "Charles de Gaulle"
+      ]
+    },
+    "answer": 3,
+    "explanation": {
+      "fr": "Sur les ondes de la BBC, le général de Gaulle appelle les Français à poursuivre la lutte.",
+      "en": "On BBC radio, General de Gaulle called on the French to keep fighting."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "france-05",
+    "category": "france",
+    "difficulty": "medium",
+    "question": {
+      "fr": "Quelle ville Jeanne d’Arc délivre-t-elle en 1429 ?",
+      "en": "Which city did Joan of Arc relieve in 1429?"
+    },
+    "options": {
+      "fr": [
+        "Paris",
+        "Rouen",
+        "Orléans",
+        "Reims"
+      ],
+      "en": [
+        "Paris",
+        "Rouen",
+        "Orléans",
+        "Reims"
+      ]
+    },
+    "answer": 2,
+    "explanation": {
+      "fr": "La levée du siège d’Orléans, en mai 1429, est l’un des tournants de la guerre de Cent Ans.",
+      "en": "The lifting of the siege of Orléans in May 1429 was a turning point of the Hundred Years’ War."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "france-06",
+    "category": "france",
+    "difficulty": "easy",
+    "question": {
+      "fr": "Qui a écrit « Les Misérables » (1862) ?",
+      "en": "Who wrote “Les Misérables” (1862)?"
+    },
+    "options": {
+      "fr": [
+        "Molière",
+        "Victor Hugo",
+        "Émile Zola",
+        "Alexandre Dumas"
+      ],
+      "en": [
+        "Molière",
+        "Victor Hugo",
+        "Émile Zola",
+        "Alexandre Dumas"
+      ]
+    },
+    "answer": 1,
+    "explanation": {
+      "fr": "Victor Hugo publie ce roman en 1862 ; il a aussi écrit « Notre-Dame de Paris ».",
+      "en": "Victor Hugo published this novel in 1862; he also wrote “The Hunchback of Notre-Dame”."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "france-07",
+    "category": "france",
+    "difficulty": "easy",
+    "question": {
+      "fr": "Quelle scientifique d’origine polonaise a reçu deux prix Nobel, en physique puis en chimie ?",
+      "en": "Which Polish-born scientist won two Nobel Prizes, in physics then chemistry?"
+    },
+    "options": {
+      "fr": [
+        "Marie Curie",
+        "Rosalind Franklin",
+        "Irène Joliot-Curie",
+        "Ada Lovelace"
+      ],
+      "en": [
+        "Marie Curie",
+        "Rosalind Franklin",
+        "Irène Joliot-Curie",
+        "Ada Lovelace"
+      ]
+    },
+    "answer": 0,
+    "explanation": {
+      "fr": "Marie Curie reçoit le prix Nobel de physique en 1903 et celui de chimie en 1911.",
+      "en": "Marie Curie received the Nobel Prize in Physics in 1903 and in Chemistry in 1911."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "france-08",
+    "category": "france",
+    "difficulty": "medium",
+    "question": {
+      "fr": "Quel monument parisien, ancien palais royal, devient un musée en 1793 ?",
+      "en": "Which Parisian building, a former royal palace, became a museum in 1793?"
+    },
+    "options": {
+      "fr": [
+        "Le Panthéon",
+        "Les Invalides",
+        "Le Grand Palais",
+        "Le Louvre"
+      ],
+      "en": [
+        "The Panthéon",
+        "Les Invalides",
+        "The Grand Palais",
+        "The Louvre"
+      ]
+    },
+    "answer": 3,
+    "explanation": {
+      "fr": "Le musée du Louvre ouvre ses portes au public en 1793, en pleine Révolution.",
+      "en": "The Louvre opened to the public in 1793, during the Revolution."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "france-09",
+    "category": "france",
+    "difficulty": "easy",
+    "question": {
+      "fr": "En quelle année la Première Guerre mondiale s’achève-t-elle par l’armistice du 11 novembre ?",
+      "en": "In which year did the First World War end with the armistice of 11 November?"
+    },
+    "options": {
+      "fr": [
+        "1916",
+        "1920",
+        "1918",
+        "1914"
+      ],
+      "en": [
+        "1916",
+        "1920",
+        "1918",
+        "1914"
+      ]
+    },
+    "answer": 2,
+    "explanation": {
+      "fr": "L’armistice de Rethondes est signé le 11 novembre 1918 ; la guerre avait commencé en 1914.",
+      "en": "The armistice was signed on 11 November 1918; the war had begun in 1914."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "france-10",
+    "category": "france",
+    "difficulty": "medium",
+    "question": {
+      "fr": "Quel jour a lieu le débarquement allié en Normandie ?",
+      "en": "On which date did the Allied landings in Normandy take place?"
+    },
+    "options": {
+      "fr": [
+        "Le 1er septembre 1939",
+        "Le 6 juin 1944",
+        "Le 8 mai 1945",
+        "Le 14 juillet 1944"
+      ],
+      "en": [
+        "1 September 1939",
+        "6 June 1944",
+        "8 May 1945",
+        "14 July 1944"
+      ]
+    },
+    "answer": 1,
+    "explanation": {
+      "fr": "Le « Jour J », le 6 juin 1944, marque le début de la libération de l’Europe de l’Ouest.",
+      "en": "D-Day, 6 June 1944, began the liberation of Western Europe."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "france-11",
+    "category": "france",
+    "difficulty": "easy",
+    "question": {
+      "fr": "Qui a inventé la pasteurisation et mis au point un vaccin contre la rage ?",
+      "en": "Who developed pasteurisation and a rabies vaccine?"
+    },
+    "options": {
+      "fr": [
+        "Louis Pasteur",
+        "Claude Bernard",
+        "Antoine Lavoisier",
+        "Denis Papin"
+      ],
+      "en": [
+        "Louis Pasteur",
+        "Claude Bernard",
+        "Antoine Lavoisier",
+        "Denis Papin"
+      ]
+    },
+    "answer": 0,
+    "explanation": {
+      "fr": "Louis Pasteur (1822-1895) est l’un des fondateurs de la microbiologie.",
+      "en": "Louis Pasteur (1822-1895) was one of the founders of microbiology."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "france-12",
+    "category": "france",
+    "difficulty": "medium",
+    "question": {
+      "fr": "En quelle année les frères Lumière organisent-ils la première projection publique payante de cinéma à Paris ?",
+      "en": "In which year did the Lumière brothers hold the first paid public film screening in Paris?"
+    },
+    "options": {
+      "fr": [
+        "1875",
+        "1910",
+        "1925",
+        "1895"
+      ],
+      "en": [
+        "1875",
+        "1910",
+        "1925",
+        "1895"
+      ]
+    },
+    "answer": 3,
+    "explanation": {
+      "fr": "La séance du 28 décembre 1895, au Grand Café à Paris, est considérée comme la naissance du cinéma.",
+      "en": "The screening of 28 December 1895 at the Grand Café in Paris is regarded as the birth of cinema."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "france-13",
+    "category": "france",
+    "difficulty": "medium",
+    "question": {
+      "fr": "Quel roi de France est guillotiné en janvier 1793 ?",
+      "en": "Which French king was guillotined in January 1793?"
+    },
+    "options": {
+      "fr": [
+        "Charles X",
+        "Louis XVIII",
+        "Louis XVI",
+        "Louis XIV"
+      ],
+      "en": [
+        "Charles X",
+        "Louis XVIII",
+        "Louis XVI",
+        "Louis XIV"
+      ]
+    },
+    "answer": 2,
+    "explanation": {
+      "fr": "Louis XVI est exécuté le 21 janvier 1793, après la chute de la monarchie.",
+      "en": "Louis XVI was executed on 21 January 1793, after the fall of the monarchy."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "france-14",
+    "category": "france",
+    "difficulty": "medium",
+    "question": {
+      "fr": "Quel roi installe officiellement la cour au château de Versailles en 1682 ?",
+      "en": "Which king officially moved the court to the Palace of Versailles in 1682?"
+    },
+    "options": {
+      "fr": [
+        "Henri IV",
+        "Louis XIV",
+        "Louis XIII",
+        "Louis XV"
+      ],
+      "en": [
+        "Henri IV",
+        "Louis XIV",
+        "Louis XIII",
+        "Louis XV"
+      ]
+    },
+    "answer": 1,
+    "explanation": {
+      "fr": "Louis XIV, le « Roi-Soleil », fait de Versailles le centre du pouvoir.",
+      "en": "Louis XIV, the “Sun King”, made Versailles the centre of power."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "france-15",
+    "category": "france",
+    "difficulty": "hard",
+    "question": {
+      "fr": "En quelle année la Ve République est-elle fondée ?",
+      "en": "In which year was the Fifth Republic founded?"
+    },
+    "options": {
+      "fr": [
+        "1958",
+        "1946",
+        "1962",
+        "1969"
+      ],
+      "en": [
+        "1958",
+        "1946",
+        "1962",
+        "1969"
+      ]
+    },
+    "answer": 0,
+    "explanation": {
+      "fr": "La Constitution de la Ve République est adoptée par référendum en 1958, sous l’impulsion de Charles de Gaulle.",
+      "en": "The Fifth Republic’s constitution was adopted by referendum in 1958, driven by Charles de Gaulle."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "france-16",
+    "category": "france",
+    "difficulty": "medium",
+    "question": {
+      "fr": "Qui a inventé un système d’écriture en relief pour les personnes aveugles, mis au point en 1825 ?",
+      "en": "Who invented the raised-dot writing system for blind people, devised in 1825?"
+    },
+    "options": {
+      "fr": [
+        "Valentin Haüy",
+        "Louis Daguerre",
+        "Blaise Pascal",
+        "Louis Braille"
+      ],
+      "en": [
+        "Valentin Haüy",
+        "Louis Daguerre",
+        "Blaise Pascal",
+        "Louis Braille"
+      ]
+    },
+    "answer": 3,
+    "explanation": {
+      "fr": "Louis Braille avait 16 ans lorsqu’il a mis au point son système, encore utilisé dans le monde entier.",
+      "en": "Louis Braille was 16 when he devised his system, still used worldwide."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "france-17",
+    "category": "france",
+    "difficulty": "easy",
+    "question": {
+      "fr": "Quelle ville de la Côte d’Azur accueille chaque année un célèbre festival de cinéma ?",
+      "en": "Which Riviera city hosts a famous film festival every year?"
+    },
+    "options": {
+      "fr": [
+        "Biarritz",
+        "Lyon",
+        "Cannes",
+        "Marseille"
+      ],
+      "en": [
+        "Biarritz",
+        "Lyon",
+        "Cannes",
+        "Marseille"
+      ]
+    },
+    "answer": 2,
+    "explanation": {
+      "fr": "Le Festival de Cannes décerne la Palme d’or depuis 1955.",
+      "en": "The Cannes Film Festival has awarded the Palme d’Or since 1955."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "france-18",
+    "category": "france",
+    "difficulty": "easy",
+    "question": {
+      "fr": "Dans quelle région se trouve le Mont-Saint-Michel ?",
+      "en": "In which region is Mont-Saint-Michel located?"
+    },
+    "options": {
+      "fr": [
+        "L’Alsace",
+        "La Normandie",
+        "La Bretagne",
+        "L’Occitanie"
+      ],
+      "en": [
+        "Alsace",
+        "Normandy",
+        "Brittany",
+        "Occitania"
+      ]
+    },
+    "answer": 1,
+    "explanation": {
+      "fr": "Le Mont-Saint-Michel est situé en Normandie, dans une baie célèbre pour ses grandes marées.",
+      "en": "Mont-Saint-Michel is in Normandy, in a bay famous for its large tides."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "france-19",
+    "category": "france",
+    "difficulty": "medium",
+    "question": {
+      "fr": "Sur quelle île Napoléon Ier meurt-il en 1821 ?",
+      "en": "On which island did Napoleon I die in 1821?"
+    },
+    "options": {
+      "fr": [
+        "Sainte-Hélène",
+        "L’île d’Elbe",
+        "La Corse",
+        "Malte"
+      ],
+      "en": [
+        "Saint Helena",
+        "Elba",
+        "Corsica",
+        "Malta"
+      ]
+    },
+    "answer": 0,
+    "explanation": {
+      "fr": "Exilé par les Britanniques, Napoléon meurt à Sainte-Hélène, dans l’Atlantique Sud.",
+      "en": "Exiled by the British, Napoleon died on Saint Helena, in the South Atlantic."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "france-20",
+    "category": "france",
+    "difficulty": "medium",
+    "question": {
+      "fr": "En quelle année Napoléon Bonaparte se fait-il couronner empereur ?",
+      "en": "In which year was Napoleon Bonaparte crowned emperor?"
+    },
+    "options": {
+      "fr": [
+        "1799",
+        "1810",
+        "1815",
+        "1804"
+      ],
+      "en": [
+        "1799",
+        "1810",
+        "1815",
+        "1804"
+      ]
+    },
+    "answer": 3,
+    "explanation": {
+      "fr": "Le sacre a lieu à Notre-Dame de Paris le 2 décembre 1804.",
+      "en": "The coronation took place at Notre-Dame de Paris on 2 December 1804."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "france-21",
+    "category": "france",
+    "difficulty": "medium",
+    "type": "tf",
+    "question": {
+      "fr": "Napoléon Bonaparte est né en Corse.",
+      "en": "Napoleon Bonaparte was born in Corsica."
+    },
+    "answer": true,
+    "explanation": {
+      "fr": "Vrai : il est né à Ajaccio en 1769.",
+      "en": "True: he was born in Ajaccio in 1769."
+    }
+  },
+  {
+    "id": "france-22",
+    "category": "france",
+    "difficulty": "medium",
+    "type": "order",
+    "question": {
+      "fr": "Remettez ces événements de l’histoire de France dans l’ordre.",
+      "en": "Put these events from French history in order."
+    },
+    "items": {
+      "fr": [
+        "Charlemagne couronné empereur",
+        "Jeanne d’Arc délivre Orléans",
+        "Prise de la Bastille",
+        "Napoléon sacré empereur"
+      ],
+      "en": [
+        "Charlemagne crowned emperor",
+        "Joan of Arc frees Orléans",
+        "Storming of the Bastille",
+        "Napoleon crowned emperor"
+      ]
+    },
+    "explanation": {
+      "fr": "800, 1429, 1789 puis 1804.",
+      "en": "800, 1429, 1789, then 1804."
+    }
+  },
+  {
+    "id": "france-23",
+    "category": "france",
+    "difficulty": "medium",
+    "type": "estimate",
+    "question": {
+      "fr": "Quelle est la hauteur de la tour Eiffel aujourd’hui, antennes comprises ?",
+      "en": "How tall is the Eiffel Tower today, including its antennas?"
+    },
+    "estimate": {
+      "min": 100,
+      "max": 600,
+      "step": 5,
+      "answer": 330,
+      "tolerance": 15,
+      "unit": {
+        "fr": "m",
+        "en": "m"
+      }
+    },
+    "explanation": {
+      "fr": "Environ 330 m avec ses antennes. Elle mesurait 312 m à son ouverture en 1889.",
+      "en": "About 330 m with its antennas. It was 312 m tall when it opened in 1889."
+    }
+  },
+  {
+    "id": "france-24",
+    "category": "france",
+    "difficulty": "easy",
+    "type": "mcq",
+    "question": {
+      "fr": "Comment s’appelle l’hymne national français ?",
+      "en": "What is the French national anthem called?"
+    },
+    "options": {
+      "fr": [
+        "La Marseillaise",
+        "Le Chant des partisans",
+        "L’Internationale",
+        "La Vie en rose"
+      ],
+      "en": [
+        "La Marseillaise",
+        "Le Chant des partisans",
+        "L’Internationale",
+        "La Vie en rose"
+      ]
+    },
+    "answer": 0,
+    "explanation": {
+      "fr": "La Marseillaise, écrite en 1792 par Rouget de Lisle.",
+      "en": "La Marseillaise, written in 1792 by Rouget de Lisle."
+    }
+  },
+  {
+    "id": "france-25",
+    "category": "france",
+    "difficulty": "hard",
+    "type": "estimate",
+    "question": {
+      "fr": "En quelle année les Françaises obtiennent-elles le droit de vote ?",
+      "en": "In which year did French women win the right to vote?"
+    },
+    "estimate": {
+      "min": 1850,
+      "max": 2000,
+      "step": 1,
+      "answer": 1944,
+      "tolerance": 3,
+      "unit": {
+        "fr": "",
+        "en": ""
+      }
+    },
+    "explanation": {
+      "fr": "Par l’ordonnance du 21 avril 1944. Elles votent pour la première fois en 1945.",
+      "en": "By the order of 21 April 1944. They voted for the first time in 1945."
+    }
+  },
+  {
+    "id": "france-26",
+    "category": "france",
+    "difficulty": "hard",
+    "type": "tf",
+    "question": {
+      "fr": "La France abolit définitivement l’esclavage en 1848.",
+      "en": "France abolished slavery for good in 1848."
+    },
+    "answer": true,
+    "explanation": {
+      "fr": "Vrai : par le décret du 27 avril 1848, porté par Victor Schœlcher.",
+      "en": "True: by the decree of 27 April 1848, championed by Victor Schœlcher."
+    }
+  },
+  {
+    "id": "france-27",
+    "category": "france",
+    "difficulty": "hard",
+    "type": "order",
+    "question": {
+      "fr": "Remettez les Républiques françaises dans l’ordre.",
+      "en": "Put the French Republics in order."
+    },
+    "items": {
+      "fr": [
+        "Première République",
+        "Deuxième République",
+        "Troisième République",
+        "Cinquième République"
+      ],
+      "en": [
+        "First Republic",
+        "Second Republic",
+        "Third Republic",
+        "Fifth Republic"
+      ]
+    },
+    "explanation": {
+      "fr": "1792, 1848, 1870 puis 1958.",
+      "en": "1792, 1848, 1870, then 1958."
+    }
+  },
+  {
+    "id": "france-28",
+    "category": "france",
+    "difficulty": "easy",
+    "type": "mcq",
+    "question": {
+      "fr": "Quel fleuve traverse Paris ?",
+      "en": "Which river flows through Paris?"
+    },
+    "options": {
+      "fr": [
+        "La Loire",
+        "Le Rhône",
+        "La Seine",
+        "La Garonne"
+      ],
+      "en": [
+        "The Loire",
+        "The Rhône",
+        "The Seine",
+        "The Garonne"
+      ]
+    },
+    "answer": 2,
+    "explanation": {
+      "fr": "La Seine traverse Paris avant de rejoindre la Manche au Havre.",
+      "en": "The Seine flows through Paris before reaching the Channel at Le Havre."
+    }
+  },
+  {
+    "id": "france-29",
+    "category": "france",
+    "difficulty": "easy",
+    "type": "tf",
+    "question": {
+      "fr": "Le drapeau français est bleu, blanc et rouge.",
+      "en": "The French flag is blue, white and red."
+    },
+    "answer": true,
+    "explanation": {
+      "fr": "Vrai : on l’appelle le drapeau tricolore.",
+      "en": "True: it is called the tricolour."
+    }
+  },
+  {
+    "id": "france-30",
+    "category": "france",
+    "difficulty": "hard",
+    "type": "mcq",
+    "question": {
+      "fr": "En quelle année les pièces et billets en euros arrivent-ils en France ?",
+      "en": "In which year did euro coins and notes arrive in France?"
+    },
+    "options": {
+      "fr": [
+        "1992",
+        "1999",
+        "2002",
+        "2008"
+      ],
+      "en": [
+        "1992",
+        "1999",
+        "2002",
+        "2008"
+      ]
+    },
+    "answer": 2,
+    "explanation": {
+      "fr": "Le 1er janvier 2002. L’euro existait déjà depuis 1999 pour les banques.",
+      "en": "On 1 January 2002. The euro had existed for banks since 1999."
+    }
+  },
+  {
+    "id": "uk-01",
+    "category": "uk",
+    "difficulty": "medium",
+    "question": {
+      "fr": "À quoi le nom « Big Ben » désigne-t-il traditionnellement ?",
+      "en": "What does the name “Big Ben” traditionally refer to?"
+    },
+    "options": {
+      "fr": [
+        "Un pont sur la Tamise",
+        "Une horloge de gare",
+        "La grande cloche de la tour du Parlement",
+        "La tour entière du Parlement"
+      ],
+      "en": [
+        "A bridge over the Thames",
+        "A railway station clock",
+        "The great bell of the Parliament clock tower",
+        "The whole Parliament tower"
+      ]
+    },
+    "answer": 2,
+    "explanation": {
+      "fr": "Big Ben est la grande cloche ; la tour qui l’abrite est aujourd’hui la tour Elizabeth.",
+      "en": "Big Ben is the great bell; the tower housing it is now called the Elizabeth Tower."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "uk-02",
+    "category": "uk",
+    "difficulty": "medium",
+    "question": {
+      "fr": "En quelle année la Grande Charte (Magna Carta) est-elle scellée par le roi Jean ?",
+      "en": "In which year was the Magna Carta sealed by King John?"
+    },
+    "options": {
+      "fr": [
+        "1485",
+        "1215",
+        "1066",
+        "1348"
+      ],
+      "en": [
+        "1485",
+        "1215",
+        "1066",
+        "1348"
+      ]
+    },
+    "answer": 1,
+    "explanation": {
+      "fr": "La Magna Carta de 1215 limite le pouvoir du roi et inspire des principes de droit durables.",
+      "en": "The 1215 Magna Carta limited the king’s power and inspired lasting legal principles."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "uk-03",
+    "category": "uk",
+    "difficulty": "easy",
+    "question": {
+      "fr": "Quel roi Tudor a rompu avec l’Église de Rome et a eu six épouses ?",
+      "en": "Which Tudor king broke with the Church of Rome and had six wives?"
+    },
+    "options": {
+      "fr": [
+        "Henri VIII",
+        "Édouard III",
+        "Richard III",
+        "Georges III"
+      ],
+      "en": [
+        "Henry VIII",
+        "Edward III",
+        "Richard III",
+        "George III"
+      ]
+    },
+    "answer": 0,
+    "explanation": {
+      "fr": "Henri VIII fonde l’Église d’Angleterre dans les années 1530.",
+      "en": "Henry VIII founded the Church of England in the 1530s."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "uk-04",
+    "category": "uk",
+    "difficulty": "medium",
+    "question": {
+      "fr": "En quelle année l’Invincible Armada espagnole est-elle vaincue sous Élisabeth Ire ?",
+      "en": "In which year was the Spanish Armada defeated under Elizabeth I?"
+    },
+    "options": {
+      "fr": [
+        "1492",
+        "1666",
+        "1707",
+        "1588"
+      ],
+      "en": [
+        "1492",
+        "1666",
+        "1707",
+        "1588"
+      ]
+    },
+    "answer": 3,
+    "explanation": {
+      "fr": "La défaite de l’Armada en 1588 renforce la puissance maritime anglaise.",
+      "en": "The Armada’s defeat in 1588 strengthened English sea power."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "uk-05",
+    "category": "uk",
+    "difficulty": "easy",
+    "question": {
+      "fr": "Quelle reine a régné de 1837 à 1901 ?",
+      "en": "Which queen reigned from 1837 to 1901?"
+    },
+    "options": {
+      "fr": [
+        "Anne",
+        "Marie Tudor",
+        "Victoria",
+        "Élisabeth Ire"
+      ],
+      "en": [
+        "Anne",
+        "Mary I",
+        "Victoria",
+        "Elizabeth I"
+      ]
+    },
+    "answer": 2,
+    "explanation": {
+      "fr": "Le règne de Victoria a donné son nom à l’époque victorienne.",
+      "en": "Victoria’s reign gave its name to the Victorian era."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "uk-06",
+    "category": "uk",
+    "difficulty": "easy",
+    "question": {
+      "fr": "Dans quel pays la révolution industrielle a-t-elle commencé au XVIIIe siècle ?",
+      "en": "In which country did the Industrial Revolution begin in the 18th century?"
+    },
+    "options": {
+      "fr": [
+        "En Italie",
+        "En Grande-Bretagne",
+        "En Allemagne",
+        "En Espagne"
+      ],
+      "en": [
+        "Italy",
+        "Great Britain",
+        "Germany",
+        "Spain"
+      ]
+    },
+    "answer": 1,
+    "explanation": {
+      "fr": "Charbon, machines à vapeur et usines textiles font de la Grande-Bretagne le berceau de l’industrialisation.",
+      "en": "Coal, steam engines and textile factories made Britain the cradle of industrialisation."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "uk-07",
+    "category": "uk",
+    "difficulty": "medium",
+    "question": {
+      "fr": "Quel ingénieur écossais a profondément amélioré la machine à vapeur au XVIIIe siècle ?",
+      "en": "Which Scottish engineer greatly improved the steam engine in the 18th century?"
+    },
+    "options": {
+      "fr": [
+        "James Watt",
+        "Isambard Brunel",
+        "Thomas Edison",
+        "Michael Faraday"
+      ],
+      "en": [
+        "James Watt",
+        "Isambard Brunel",
+        "Thomas Edison",
+        "Michael Faraday"
+      ]
+    },
+    "answer": 0,
+    "explanation": {
+      "fr": "Les améliorations de James Watt ont rendu la vapeur beaucoup plus efficace pour l’industrie.",
+      "en": "James Watt’s improvements made steam far more efficient for industry."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "uk-08",
+    "category": "uk",
+    "difficulty": "easy",
+    "question": {
+      "fr": "Quel savant anglais a formulé la loi de la gravitation universelle ?",
+      "en": "Which English scientist formulated the law of universal gravitation?"
+    },
+    "options": {
+      "fr": [
+        "Charles Darwin",
+        "Stephen Hawking",
+        "Alan Turing",
+        "Isaac Newton"
+      ],
+      "en": [
+        "Charles Darwin",
+        "Stephen Hawking",
+        "Alan Turing",
+        "Isaac Newton"
+      ]
+    },
+    "answer": 3,
+    "explanation": {
+      "fr": "Isaac Newton publie ses Principia en 1687.",
+      "en": "Isaac Newton published his Principia in 1687."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "uk-09",
+    "category": "uk",
+    "difficulty": "medium",
+    "question": {
+      "fr": "En quelle année Charles Darwin publie-t-il « L’Origine des espèces » ?",
+      "en": "In which year did Charles Darwin publish “On the Origin of Species”?"
+    },
+    "options": {
+      "fr": [
+        "1888",
+        "1914",
+        "1859",
+        "1805"
+      ],
+      "en": [
+        "1888",
+        "1914",
+        "1859",
+        "1805"
+      ]
+    },
+    "answer": 2,
+    "explanation": {
+      "fr": "L’ouvrage de 1859 expose la théorie de l’évolution par sélection naturelle.",
+      "en": "The 1859 book set out the theory of evolution by natural selection."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "uk-10",
+    "category": "uk",
+    "difficulty": "medium",
+    "question": {
+      "fr": "Quel scientifique a découvert la pénicilline en 1928 ?",
+      "en": "Which scientist discovered penicillin in 1928?"
+    },
+    "options": {
+      "fr": [
+        "Louis Pasteur",
+        "Alexander Fleming",
+        "Joseph Lister",
+        "Edward Jenner"
+      ],
+      "en": [
+        "Louis Pasteur",
+        "Alexander Fleming",
+        "Joseph Lister",
+        "Edward Jenner"
+      ]
+    },
+    "answer": 1,
+    "explanation": {
+      "fr": "Alexander Fleming, d’origine écossaise, observe l’effet antibactérien d’une moisissure.",
+      "en": "Scottish-born Alexander Fleming observed the antibacterial effect of a mould."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "uk-11",
+    "category": "uk",
+    "difficulty": "medium",
+    "question": {
+      "fr": "Quelle bataille aérienne de 1940 a opposé la RAF à la Luftwaffe ?",
+      "en": "Which 1940 air battle pitted the RAF against the Luftwaffe?"
+    },
+    "options": {
+      "fr": [
+        "La bataille d’Angleterre",
+        "La bataille des Ardennes",
+        "La bataille de Midway",
+        "La bataille de Stalingrad"
+      ],
+      "en": [
+        "The Battle of Britain",
+        "The Battle of the Bulge",
+        "The Battle of Midway",
+        "The Battle of Stalingrad"
+      ]
+    },
+    "answer": 0,
+    "explanation": {
+      "fr": "La RAF repousse l’aviation allemande pendant l’été et l’automne 1940.",
+      "en": "The RAF repelled the German air force through summer and autumn 1940."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "uk-12",
+    "category": "uk",
+    "difficulty": "easy",
+    "question": {
+      "fr": "Qui devient Premier ministre britannique en mai 1940 ?",
+      "en": "Who became British Prime Minister in May 1940?"
+    },
+    "options": {
+      "fr": [
+        "Neville Chamberlain",
+        "Clement Attlee",
+        "Margaret Thatcher",
+        "Winston Churchill"
+      ],
+      "en": [
+        "Neville Chamberlain",
+        "Clement Attlee",
+        "Margaret Thatcher",
+        "Winston Churchill"
+      ]
+    },
+    "answer": 3,
+    "explanation": {
+      "fr": "Winston Churchill dirige le gouvernement britannique pendant la plus grande partie de la guerre.",
+      "en": "Winston Churchill led the British government through most of the war."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "uk-13",
+    "category": "uk",
+    "difficulty": "medium",
+    "question": {
+      "fr": "Combien d’années a duré le règne d’Élisabeth II (1952-2022) ?",
+      "en": "How many years did Elizabeth II’s reign last (1952-2022)?"
+    },
+    "options": {
+      "fr": [
+        "63 ans",
+        "82 ans",
+        "70 ans",
+        "50 ans"
+      ],
+      "en": [
+        "63 years",
+        "82 years",
+        "70 years",
+        "50 years"
+      ]
+    },
+    "answer": 2,
+    "explanation": {
+      "fr": "Élisabeth II a régné soixante-dix ans, le plus long règne de l’histoire britannique.",
+      "en": "Elizabeth II reigned for seventy years, the longest reign in British history."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "uk-14",
+    "category": "uk",
+    "difficulty": "medium",
+    "question": {
+      "fr": "En quelle année Charles III a-t-il été couronné ?",
+      "en": "In which year was Charles III crowned?"
+    },
+    "options": {
+      "fr": [
+        "2025",
+        "2023",
+        "2019",
+        "2022"
+      ],
+      "en": [
+        "2025",
+        "2023",
+        "2019",
+        "2022"
+      ]
+    },
+    "answer": 1,
+    "explanation": {
+      "fr": "Le couronnement a eu lieu à l’abbaye de Westminster le 6 mai 2023.",
+      "en": "The coronation took place at Westminster Abbey on 6 May 2023."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "uk-15",
+    "category": "uk",
+    "difficulty": "hard",
+    "question": {
+      "fr": "Dans quelle région d’Angleterre se trouve le site préhistorique de Stonehenge ?",
+      "en": "In which English county is the prehistoric site of Stonehenge?"
+    },
+    "options": {
+      "fr": [
+        "Le Wiltshire",
+        "Les Cornouailles",
+        "Le Kent",
+        "Le Yorkshire"
+      ],
+      "en": [
+        "Wiltshire",
+        "Cornwall",
+        "Kent",
+        "Yorkshire"
+      ]
+    },
+    "answer": 0,
+    "explanation": {
+      "fr": "Stonehenge, dans le Wiltshire, a été érigé il y a plus de 4 000 ans.",
+      "en": "Stonehenge, in Wiltshire, was erected over 4,000 years ago."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "uk-16",
+    "category": "uk",
+    "difficulty": "easy",
+    "question": {
+      "fr": "Quel grand incendie a détruit une grande partie de Londres en 1666 ?",
+      "en": "Which great fire destroyed much of London in 1666?"
+    },
+    "options": {
+      "fr": [
+        "Le Blitz",
+        "L’incendie de Crystal Palace",
+        "L’incendie de la Tour",
+        "Le Grand Incendie de Londres"
+      ],
+      "en": [
+        "The Blitz",
+        "The Crystal Palace fire",
+        "The Tower fire",
+        "The Great Fire of London"
+      ]
+    },
+    "answer": 3,
+    "explanation": {
+      "fr": "Parti d’une boulangerie de Pudding Lane, l’incendie dura quatre jours.",
+      "en": "Starting in a bakery on Pudding Lane, the fire burned for four days."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "uk-17",
+    "category": "uk",
+    "difficulty": "easy",
+    "question": {
+      "fr": "Quel dramaturge est associé au théâtre du Globe, à Londres ?",
+      "en": "Which playwright is associated with the Globe Theatre in London?"
+    },
+    "options": {
+      "fr": [
+        "Oscar Wilde",
+        "Jane Austen",
+        "William Shakespeare",
+        "Charles Dickens"
+      ],
+      "en": [
+        "Oscar Wilde",
+        "Jane Austen",
+        "William Shakespeare",
+        "Charles Dickens"
+      ]
+    },
+    "answer": 2,
+    "explanation": {
+      "fr": "Shakespeare (1564-1616) écrit pour la troupe qui jouait au Globe.",
+      "en": "Shakespeare (1564-1616) wrote for the company that played at the Globe."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "uk-18",
+    "category": "uk",
+    "difficulty": "easy",
+    "question": {
+      "fr": "Quel détective de fiction habite au 221B Baker Street ?",
+      "en": "Which fictional detective lives at 221B Baker Street?"
+    },
+    "options": {
+      "fr": [
+        "James Bond",
+        "Sherlock Holmes",
+        "Hercule Poirot",
+        "Arsène Lupin"
+      ],
+      "en": [
+        "James Bond",
+        "Sherlock Holmes",
+        "Hercule Poirot",
+        "Arsène Lupin"
+      ]
+    },
+    "answer": 1,
+    "explanation": {
+      "fr": "Sherlock Holmes est le personnage créé par Arthur Conan Doyle.",
+      "en": "Sherlock Holmes was created by Arthur Conan Doyle."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "uk-19",
+    "category": "uk",
+    "difficulty": "medium",
+    "question": {
+      "fr": "Qui a inventé le World Wide Web en 1989 ?",
+      "en": "Who invented the World Wide Web in 1989?"
+    },
+    "options": {
+      "fr": [
+        "Tim Berners-Lee",
+        "Bill Gates",
+        "Alan Turing",
+        "Steve Jobs"
+      ],
+      "en": [
+        "Tim Berners-Lee",
+        "Bill Gates",
+        "Alan Turing",
+        "Steve Jobs"
+      ]
+    },
+    "answer": 0,
+    "explanation": {
+      "fr": "Le Britannique Tim Berners-Lee imagine le Web alors qu’il travaille au CERN.",
+      "en": "Briton Tim Berners-Lee conceived the Web while working at CERN."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "uk-20",
+    "category": "uk",
+    "difficulty": "easy",
+    "question": {
+      "fr": "Quelle ville est la capitale de l’Écosse ?",
+      "en": "Which city is the capital of Scotland?"
+    },
+    "options": {
+      "fr": [
+        "Glasgow",
+        "Aberdeen",
+        "Cardiff",
+        "Édimbourg"
+      ],
+      "en": [
+        "Glasgow",
+        "Aberdeen",
+        "Cardiff",
+        "Edinburgh"
+      ]
+    },
+    "answer": 3,
+    "explanation": {
+      "fr": "Édimbourg est la capitale de l’Écosse depuis des siècles.",
+      "en": "Edinburgh has been Scotland’s capital for centuries."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "uk-21",
+    "category": "uk",
+    "difficulty": "easy",
+    "type": "tf",
+    "question": {
+      "fr": "Au Royaume-Uni, on roule à gauche.",
+      "en": "In the UK, people drive on the left."
+    },
+    "answer": true,
+    "explanation": {
+      "fr": "Vrai : pensez-y en sortant de la navette à Folkestone !",
+      "en": "True: remember it when you drive off the shuttle in Folkestone!"
+    }
+  },
+  {
+    "id": "uk-22",
+    "category": "uk",
+    "difficulty": "medium",
+    "type": "order",
+    "question": {
+      "fr": "Remettez ces événements de l’histoire britannique dans l’ordre.",
+      "en": "Put these events from British history in order."
+    },
+    "items": {
+      "fr": [
+        "Bataille d’Hastings",
+        "Magna Carta",
+        "Victoria devient reine",
+        "Couronnement d’Élisabeth II"
+      ],
+      "en": [
+        "Battle of Hastings",
+        "Magna Carta",
+        "Victoria becomes queen",
+        "Coronation of Elizabeth II"
+      ]
+    },
+    "explanation": {
+      "fr": "1066, 1215, 1837 puis 1953.",
+      "en": "1066, 1215, 1837, then 1953."
+    }
+  },
+  {
+    "id": "uk-23",
+    "category": "uk",
+    "difficulty": "medium",
+    "type": "mcq",
+    "question": {
+      "fr": "Lequel de ces pays ne fait pas partie du Royaume-Uni ?",
+      "en": "Which of these is not part of the United Kingdom?"
+    },
+    "options": {
+      "fr": [
+        "L’Écosse",
+        "Le pays de Galles",
+        "L’Irlande du Nord",
+        "La république d’Irlande"
+      ],
+      "en": [
+        "Scotland",
+        "Wales",
+        "Northern Ireland",
+        "The Republic of Ireland"
+      ]
+    },
+    "answer": 3,
+    "explanation": {
+      "fr": "Le Royaume-Uni réunit l’Angleterre, l’Écosse, le pays de Galles et l’Irlande du Nord. La république d’Irlande est indépendante.",
+      "en": "The UK brings together England, Scotland, Wales and Northern Ireland. The Republic of Ireland is independent."
+    }
+  },
+  {
+    "id": "uk-24",
+    "category": "uk",
+    "difficulty": "hard",
+    "type": "tf",
+    "question": {
+      "fr": "William Shakespeare est né à Stratford-upon-Avon.",
+      "en": "William Shakespeare was born in Stratford-upon-Avon."
+    },
+    "answer": true,
+    "explanation": {
+      "fr": "Vrai : il y est né en 1564 et y est mort en 1616.",
+      "en": "True: he was born there in 1564 and died there in 1616."
+    }
+  },
+  {
+    "id": "uk-25",
+    "category": "uk",
+    "difficulty": "medium",
+    "type": "mcq",
+    "question": {
+      "fr": "Combien de fois Londres a-t-elle accueilli les Jeux olympiques d’été ?",
+      "en": "How many times has London hosted the Summer Olympics?"
+    },
+    "options": {
+      "fr": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "en": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    "answer": 2,
+    "explanation": {
+      "fr": "Trois fois : en 1908, 1948 et 2012. C’est un record pour une ville.",
+      "en": "Three times: in 1908, 1948 and 2012, a record for a city."
+    }
+  },
+  {
+    "id": "uk-26",
+    "category": "uk",
+    "difficulty": "easy",
+    "type": "mcq",
+    "question": {
+      "fr": "Quelle est la monnaie du Royaume-Uni ?",
+      "en": "What is the currency of the United Kingdom?"
+    },
+    "options": {
+      "fr": [
+        "L’euro",
+        "Le dollar",
+        "La livre sterling",
+        "Le franc"
+      ],
+      "en": [
+        "The euro",
+        "The dollar",
+        "The pound sterling",
+        "The franc"
+      ]
+    },
+    "answer": 2,
+    "explanation": {
+      "fr": "La livre sterling (£). Pensez à changer un peu d’argent ou à payer par carte.",
+      "en": "The pound sterling (£). Remember to change some money or pay by card."
+    }
+  },
+  {
+    "id": "uk-27",
+    "category": "uk",
+    "difficulty": "easy",
+    "type": "tf",
+    "question": {
+      "fr": "La Tamise traverse Londres.",
+      "en": "The Thames flows through London."
+    },
+    "answer": true,
+    "explanation": {
+      "fr": "Vrai : elle passe devant le Parlement et sous le Tower Bridge.",
+      "en": "True: it flows past Parliament and under Tower Bridge."
+    }
+  },
+  {
+    "id": "uk-28",
+    "category": "uk",
+    "difficulty": "medium",
+    "type": "estimate",
+    "question": {
+      "fr": "En quelle année les Beatles sortent-ils leur premier single, « Love Me Do » ?",
+      "en": "In which year did the Beatles release their first single, “Love Me Do”?"
+    },
+    "estimate": {
+      "min": 1940,
+      "max": 2000,
+      "step": 1,
+      "answer": 1962,
+      "tolerance": 3,
+      "unit": {
+        "fr": "",
+        "en": ""
+      }
+    },
+    "explanation": {
+      "fr": "En 1962, à Liverpool. Le groupe devient ensuite mondialement célèbre.",
+      "en": "In 1962, in Liverpool. The band then became famous worldwide."
+    }
+  },
+  {
+    "id": "uk-29",
+    "category": "uk",
+    "difficulty": "easy",
+    "type": "mcq",
+    "question": {
+      "fr": "Comment s’appelle la résidence londonienne du monarque britannique ?",
+      "en": "What is the name of the British monarch’s London residence?"
+    },
+    "options": {
+      "fr": [
+        "Buckingham Palace",
+        "Windsor Castle",
+        "Westminster Abbey",
+        "Tower of London"
+      ],
+      "en": [
+        "Buckingham Palace",
+        "Windsor Castle",
+        "Westminster Abbey",
+        "Tower of London"
+      ]
+    },
+    "answer": 0,
+    "explanation": {
+      "fr": "Buckingham Palace. On y voit la relève de la garde.",
+      "en": "Buckingham Palace, where you can watch the Changing of the Guard."
+    }
+  },
+  {
+    "id": "uk-30",
+    "category": "uk",
+    "difficulty": "hard",
+    "type": "order",
+    "question": {
+      "fr": "Remettez ces souverains britanniques dans l’ordre de leur règne.",
+      "en": "Put these British monarchs in the order they reigned."
+    },
+    "items": {
+      "fr": [
+        "Henri VIII",
+        "Élisabeth Ire",
+        "Victoria",
+        "Charles III"
+      ],
+      "en": [
+        "Henry VIII",
+        "Elizabeth I",
+        "Victoria",
+        "Charles III"
+      ]
+    },
+    "explanation": {
+      "fr": "Henri VIII dès 1509, Élisabeth Ire dès 1558, Victoria dès 1837, Charles III dès 2022.",
+      "en": "Henry VIII from 1509, Elizabeth I from 1558, Victoria from 1837, Charles III from 2022."
+    }
+  },
+  {
+    "id": "shared-01",
+    "category": "shared",
+    "difficulty": "medium",
+    "question": {
+      "fr": "En quelle année Guillaume le Conquérant remporte-t-il la bataille d’Hastings ?",
+      "en": "In which year did William the Conqueror win the Battle of Hastings?"
+    },
+    "options": {
+      "fr": [
+        "1154",
+        "1337",
+        "1066",
+        "1215"
+      ],
+      "en": [
+        "1154",
+        "1337",
+        "1066",
+        "1215"
+      ]
+    },
+    "answer": 2,
+    "explanation": {
+      "fr": "En 1066, le duc de Normandie devient roi d’Angleterre.",
+      "en": "In 1066 the Duke of Normandy became King of England."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "shared-02",
+    "category": "shared",
+    "difficulty": "hard",
+    "question": {
+      "fr": "Environ combien de temps a duré la guerre de Cent Ans (1337-1453) ?",
+      "en": "About how long did the Hundred Years’ War (1337-1453) actually last?"
+    },
+    "options": {
+      "fr": [
+        "150 ans",
+        "116 ans",
+        "100 ans",
+        "84 ans"
+      ],
+      "en": [
+        "150 years",
+        "116 years",
+        "100 years",
+        "84 years"
+      ]
+    },
+    "answer": 1,
+    "explanation": {
+      "fr": "Menée par intermittence, la guerre dure 116 ans.",
+      "en": "Fought on and off, the war lasted 116 years."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "shared-03",
+    "category": "shared",
+    "difficulty": "medium",
+    "question": {
+      "fr": "Dans quelle ville française Jeanne d’Arc est-elle jugée puis brûlée en 1431 ?",
+      "en": "In which French city was Joan of Arc tried and burned in 1431?"
+    },
+    "options": {
+      "fr": [
+        "Rouen",
+        "Orléans",
+        "Reims",
+        "Paris"
+      ],
+      "en": [
+        "Rouen",
+        "Orléans",
+        "Reims",
+        "Paris"
+      ]
+    },
+    "answer": 0,
+    "explanation": {
+      "fr": "Capturée par les Bourguignons, elle est livrée aux Anglais et jugée à Rouen.",
+      "en": "Captured by the Burgundians, she was handed to the English and tried at Rouen."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "shared-04",
+    "category": "shared",
+    "difficulty": "medium",
+    "question": {
+      "fr": "Quel roi d’Angleterre remporte la bataille d’Azincourt en 1415 ?",
+      "en": "Which English king won the Battle of Agincourt in 1415?"
+    },
+    "options": {
+      "fr": [
+        "Édouard Ier",
+        "Richard Cœur de Lion",
+        "Henri VIII",
+        "Henri V"
+      ],
+      "en": [
+        "Edward I",
+        "Richard the Lionheart",
+        "Henry VIII",
+        "Henry V"
+      ]
+    },
+    "answer": 3,
+    "explanation": {
+      "fr": "Henri V l’emporte face à une armée française plus nombreuse.",
+      "en": "Henry V won against a larger French army."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "shared-05",
+    "category": "shared",
+    "difficulty": "medium",
+    "question": {
+      "fr": "Quel duc britannique commande l’armée alliée à Waterloo en 1815 ?",
+      "en": "Which British duke commanded the Allied army at Waterloo in 1815?"
+    },
+    "options": {
+      "fr": [
+        "Lord Nelson",
+        "Lord Kitchener",
+        "Le duc de Wellington",
+        "Le duc de Marlborough"
+      ],
+      "en": [
+        "Lord Nelson",
+        "Lord Kitchener",
+        "The Duke of Wellington",
+        "The Duke of Marlborough"
+      ]
+    },
+    "answer": 2,
+    "explanation": {
+      "fr": "Wellington et le maréchal prussien Blücher mettent fin au règne de Napoléon.",
+      "en": "Wellington and Prussian Marshal Blücher ended Napoleon’s rule."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "shared-06",
+    "category": "shared",
+    "difficulty": "medium",
+    "question": {
+      "fr": "Quel amiral britannique meurt lors de la victoire de Trafalgar en 1805 ?",
+      "en": "Which British admiral died during the victory at Trafalgar in 1805?"
+    },
+    "options": {
+      "fr": [
+        "Walter Raleigh",
+        "Horatio Nelson",
+        "Francis Drake",
+        "James Cook"
+      ],
+      "en": [
+        "Walter Raleigh",
+        "Horatio Nelson",
+        "Francis Drake",
+        "James Cook"
+      ]
+    },
+    "answer": 1,
+    "explanation": {
+      "fr": "La victoire de Nelson écarte pour longtemps la menace d’un débarquement français.",
+      "en": "Nelson’s victory removed the threat of a French invasion for good."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "shared-07",
+    "category": "shared",
+    "difficulty": "medium",
+    "question": {
+      "fr": "En quelle année est signée l’Entente cordiale entre la France et le Royaume-Uni ?",
+      "en": "In which year was the Entente Cordiale signed between France and the United Kingdom?"
+    },
+    "options": {
+      "fr": [
+        "1904",
+        "1815",
+        "1914",
+        "1940"
+      ],
+      "en": [
+        "1904",
+        "1815",
+        "1914",
+        "1940"
+      ]
+    },
+    "answer": 0,
+    "explanation": {
+      "fr": "Les accords de 1904 règlent plusieurs différends coloniaux et rapprochent les deux pays.",
+      "en": "The 1904 agreements settled colonial disputes and brought the two countries closer."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "shared-08",
+    "category": "shared",
+    "difficulty": "easy",
+    "question": {
+      "fr": "Depuis quelle capitale de Gaulle lance-t-il son appel du 18 juin 1940 ?",
+      "en": "From which capital did de Gaulle broadcast his appeal of 18 June 1940?"
+    },
+    "options": {
+      "fr": [
+        "Alger",
+        "Washington",
+        "Bruxelles",
+        "Londres"
+      ],
+      "en": [
+        "Algiers",
+        "Washington",
+        "Brussels",
+        "London"
+      ]
+    },
+    "answer": 3,
+    "explanation": {
+      "fr": "Accueilli par le gouvernement de Churchill, il parle sur la BBC.",
+      "en": "Welcomed by Churchill’s government, he spoke on the BBC."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "shared-09",
+    "category": "shared",
+    "difficulty": "medium",
+    "question": {
+      "fr": "Quel nom de code désigne l’opération du débarquement allié en Normandie en 1944 ?",
+      "en": "What was the code name of the Allied landing operation in Normandy in 1944?"
+    },
+    "options": {
+      "fr": [
+        "Dynamo",
+        "Torch",
+        "Overlord",
+        "Barbarossa"
+      ],
+      "en": [
+        "Dynamo",
+        "Torch",
+        "Overlord",
+        "Barbarossa"
+      ]
+    },
+    "answer": 2,
+    "explanation": {
+      "fr": "« Overlord » est l’opération globale ; le 6 juin en est le Jour J.",
+      "en": "“Overlord” was the overall operation; 6 June was D-Day."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "shared-10",
+    "category": "shared",
+    "difficulty": "easy",
+    "question": {
+      "fr": "Quel port français est évacué en 1940 vers l’Angleterre lors de l’opération Dynamo ?",
+      "en": "Which French port was evacuated to England in 1940 in Operation Dynamo?"
+    },
+    "options": {
+      "fr": [
+        "Le Havre",
+        "Dunkerque",
+        "Brest",
+        "Marseille"
+      ],
+      "en": [
+        "Le Havre",
+        "Dunkirk",
+        "Brest",
+        "Marseille"
+      ]
+    },
+    "answer": 1,
+    "explanation": {
+      "fr": "Plus de 330 000 soldats alliés sont évacués de Dunkerque.",
+      "en": "Over 330,000 Allied soldiers were evacuated from Dunkirk."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "shared-15",
+    "category": "shared",
+    "difficulty": "medium",
+    "question": {
+      "fr": "Quel aviateur français traverse la Manche en avion en 1909 ?",
+      "en": "Which French aviator flew across the Channel in 1909?"
+    },
+    "options": {
+      "fr": [
+        "Louis Blériot",
+        "Henri Farman",
+        "Clément Ader",
+        "Jean Mermoz"
+      ],
+      "en": [
+        "Louis Blériot",
+        "Henri Farman",
+        "Clément Ader",
+        "Jean Mermoz"
+      ]
+    },
+    "answer": 0,
+    "explanation": {
+      "fr": "Louis Blériot relie Calais à Douvres le 25 juillet 1909.",
+      "en": "Louis Blériot flew from Calais to Dover on 25 July 1909."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "shared-17",
+    "category": "shared",
+    "difficulty": "easy",
+    "question": {
+      "fr": "De quel duché Guillaume le Conquérant était-il duc ?",
+      "en": "Of which duchy was William the Conqueror duke?"
+    },
+    "options": {
+      "fr": [
+        "L’Aquitaine",
+        "La Bourgogne",
+        "La Normandie",
+        "La Bretagne"
+      ],
+      "en": [
+        "Aquitaine",
+        "Burgundy",
+        "Normandy",
+        "Brittany"
+      ]
+    },
+    "answer": 2,
+    "explanation": {
+      "fr": "Il était duc de Normandie avant de conquérir l’Angleterre.",
+      "en": "He was Duke of Normandy before conquering England."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "shared-18",
+    "category": "shared",
+    "difficulty": "hard",
+    "question": {
+      "fr": "Quelle duchesse d’Aquitaine fut reine de France puis reine d’Angleterre ?",
+      "en": "Which Duchess of Aquitaine was queen of France and later queen of England?"
+    },
+    "options": {
+      "fr": [
+        "Catherine de Médicis",
+        "Aliénor d’Aquitaine",
+        "Anne de Bretagne",
+        "Marie Stuart"
+      ],
+      "en": [
+        "Catherine de’ Medici",
+        "Eleanor of Aquitaine",
+        "Anne of Brittany",
+        "Mary Stuart"
+      ]
+    },
+    "answer": 1,
+    "explanation": {
+      "fr": "Elle épouse Louis VII, puis Henri II Plantagenêt.",
+      "en": "She married Louis VII, then Henry II Plantagenet."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "shared-19",
+    "category": "shared",
+    "difficulty": "medium",
+    "question": {
+      "fr": "Pourquoi l’anglais compte-t-il autant de mots d’origine française ?",
+      "en": "Why does English contain so many words of French origin?"
+    },
+    "options": {
+      "fr": [
+        "À cause de la conquête normande de 1066",
+        "À cause de la guerre de 1914",
+        "À cause du tunnel",
+        "À cause de la Révolution"
+      ],
+      "en": [
+        "Because of the Norman Conquest of 1066",
+        "Because of the 1914 war",
+        "Because of the tunnel",
+        "Because of the Revolution"
+      ]
+    },
+    "answer": 0,
+    "explanation": {
+      "fr": "Après 1066, le français normand devient la langue de la cour et de l’administration.",
+      "en": "After 1066, Norman French became the language of court and administration."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "shared-20",
+    "category": "shared",
+    "difficulty": "hard",
+    "question": {
+      "fr": "Quelle alliance a réuni la France, le Royaume-Uni et la Russie avant 1914 ?",
+      "en": "Which alliance joined France, the UK and Russia before 1914?"
+    },
+    "options": {
+      "fr": [
+        "La Triple-Alliance",
+        "La Sainte-Alliance",
+        "L’OTAN",
+        "La Triple-Entente"
+      ],
+      "en": [
+        "The Triple Alliance",
+        "The Holy Alliance",
+        "NATO",
+        "The Triple Entente"
+      ]
+    },
+    "answer": 3,
+    "explanation": {
+      "fr": "La Triple-Entente s’oppose à la Triple-Alliance au début de la Première Guerre mondiale.",
+      "en": "The Triple Entente stood against the Triple Alliance at the start of the First World War."
+    },
+    "type": "mcq"
+  },
+  {
+    "id": "shared-21",
+    "category": "shared",
+    "difficulty": "easy",
+    "type": "tf",
+    "question": {
+      "fr": "Le Concorde a été construit ensemble par la France et le Royaume-Uni.",
+      "en": "Concorde was built jointly by France and the United Kingdom."
+    },
+    "answer": true,
+    "explanation": {
+      "fr": "Vrai : un avion supersonique franco-britannique, mis en service en 1976.",
+      "en": "True: a Franco-British supersonic airliner that entered service in 1976."
+    }
+  },
+  {
+    "id": "shared-22",
+    "category": "shared",
+    "difficulty": "medium",
+    "type": "order",
+    "question": {
+      "fr": "Remettez ces batailles et accords franco-anglais dans l’ordre.",
+      "en": "Put these Anglo-French battles and agreements in order."
+    },
+    "items": {
+      "fr": [
+        "Bataille d’Hastings",
+        "Bataille d’Azincourt",
+        "Bataille de Waterloo",
+        "Entente cordiale"
+      ],
+      "en": [
+        "Battle of Hastings",
+        "Battle of Agincourt",
+        "Battle of Waterloo",
+        "Entente Cordiale"
+      ]
+    },
+    "explanation": {
+      "fr": "1066, 1415, 1815 puis 1904 : de rivaux à alliés.",
+      "en": "1066, 1415, 1815, then 1904: from rivals to allies."
+    }
+  },
+  {
+    "id": "shared-23",
+    "category": "shared",
+    "difficulty": "medium",
+    "type": "tf",
+    "question": {
+      "fr": "La bataille de Waterloo s’est déroulée dans l’actuelle Belgique.",
+      "en": "The Battle of Waterloo took place in what is now Belgium."
+    },
+    "answer": true,
+    "explanation": {
+      "fr": "Vrai : près de Bruxelles, le 18 juin 1815.",
+      "en": "True: near Brussels, on 18 June 1815."
+    }
+  },
+  {
+    "id": "shared-24",
+    "category": "shared",
+    "difficulty": "easy",
+    "type": "mcq",
+    "question": {
+      "fr": "Comment les Anglais appellent-ils la Manche ?",
+      "en": "What do the English call La Manche?"
+    },
+    "options": {
+      "fr": [
+        "The North Sea",
+        "The English Channel",
+        "The Irish Sea",
+        "The Strait of Gibraltar"
+      ],
+      "en": [
+        "The North Sea",
+        "The English Channel",
+        "The Irish Sea",
+        "The Strait of Gibraltar"
+      ]
+    },
+    "answer": 1,
+    "explanation": {
+      "fr": "The English Channel. « Manche » vient de sa forme, comme une manche de vêtement.",
+      "en": "The English Channel. “Manche” means sleeve in French, after its shape."
+    }
+  },
+  {
+    "id": "shared-25",
+    "category": "shared",
+    "difficulty": "medium",
+    "type": "tf",
+    "question": {
+      "fr": "Le Concorde a fait son dernier vol commercial en 2003.",
+      "en": "Concorde made its last commercial flight in 2003."
+    },
+    "answer": true,
+    "explanation": {
+      "fr": "Vrai : il a été retiré en 2003, après 27 ans de service.",
+      "en": "True: it was retired in 2003, after 27 years of service."
+    }
+  },
+  {
+    "id": "shared-26",
+    "category": "shared",
+    "difficulty": "hard",
+    "type": "mcq",
+    "question": {
+      "fr": "Qui a été le premier à traverser la Manche à la nage, en 1875 ?",
+      "en": "Who was the first to swim across the Channel, in 1875?"
+    },
+    "options": {
+      "fr": [
+        "Matthew Webb",
+        "Louis Blériot",
+        "Gertrude Ederle",
+        "Jacques Cousteau"
+      ],
+      "en": [
+        "Matthew Webb",
+        "Louis Blériot",
+        "Gertrude Ederle",
+        "Jacques Cousteau"
+      ]
+    },
+    "answer": 0,
+    "explanation": {
+      "fr": "Le capitaine anglais Matthew Webb, en un peu moins de 22 heures.",
+      "en": "English captain Matthew Webb, in just under 22 hours."
+    }
+  },
+  {
+    "id": "shared-27",
+    "category": "shared",
+    "difficulty": "easy",
+    "type": "tf",
+    "question": {
+      "fr": "Par temps clair, on voit les falaises anglaises depuis la côte française.",
+      "en": "On a clear day, you can see the English cliffs from the French coast."
+    },
+    "answer": true,
+    "explanation": {
+      "fr": "Vrai : depuis le cap Gris-Nez, les falaises blanches de Douvres sont à environ 33 km.",
+      "en": "True: from Cap Gris-Nez, the White Cliffs of Dover are about 33 km away."
+    }
+  },
+  {
+    "id": "shared-28",
+    "category": "shared",
+    "difficulty": "hard",
+    "type": "estimate",
+    "question": {
+      "fr": "Combien d’années Calais a-t-elle été anglaise (1347-1558) ?",
+      "en": "For how many years was Calais English (1347–1558)?"
+    },
+    "estimate": {
+      "min": 50,
+      "max": 400,
+      "step": 1,
+      "answer": 211,
+      "tolerance": 10,
+      "unit": {
+        "fr": "ans",
+        "en": "years"
+      }
+    },
+    "explanation": {
+      "fr": "211 ans : Calais reste anglaise de 1347 à 1558, jusqu’à sa reprise par le duc de Guise.",
+      "en": "211 years: Calais stayed English from 1347 to 1558, until the Duke of Guise took it back."
+    }
   }
- },
- {
-  "id": "france-02",
-  "category": "france",
-  "difficulty": "easy",
-  "question": {
-   "fr": "Pour quelle occasion la tour Eiffel a-t-elle été construite ?",
-   "en": "For which event was the Eiffel Tower built?"
-  },
-  "options": {
-   "fr": [
-    "L’inauguration du métro",
-    "L’Exposition universelle de 1889",
-    "Les Jeux olympiques de 1900",
-    "Le centenaire de Napoléon"
-   ],
-   "en": [
-    "The opening of the metro",
-    "The 1889 World’s Fair",
-    "The 1900 Olympic Games",
-    "Napoleon’s centenary"
-   ]
-  },
-  "answer": 1,
-  "explanation": {
-   "fr": "La tour a été érigée pour l’Exposition universelle de 1889, qui marquait le centenaire de la Révolution.",
-   "en": "The tower was built for the 1889 World’s Fair, which marked the centenary of the Revolution."
-  }
- },
- {
-  "id": "france-03",
-  "category": "france",
-  "difficulty": "medium",
-  "question": {
-   "fr": "Quel souverain franc est couronné empereur à Rome en l’an 800 ?",
-   "en": "Which Frankish ruler was crowned emperor in Rome in the year 800?"
-  },
-  "options": {
-   "fr": [
-    "Charlemagne",
-    "Clovis",
-    "Louis XIV",
-    "Hugues Capet"
-   ],
-   "en": [
-    "Charlemagne",
-    "Clovis",
-    "Louis XIV",
-    "Hugh Capet"
-   ]
-  },
-  "answer": 0,
-  "explanation": {
-   "fr": "Charlemagne est couronné empereur par le pape Léon III, la nuit de Noël de l’an 800.",
-   "en": "Charlemagne was crowned emperor by Pope Leo III on Christmas Day in the year 800."
-  }
- },
- {
-  "id": "france-04",
-  "category": "france",
-  "difficulty": "medium",
-  "question": {
-   "fr": "Qui lance l’appel du 18 juin 1940 depuis Londres ?",
-   "en": "Who made the appeal of 18 June 1940 from London?"
-  },
-  "options": {
-   "fr": [
-    "Philippe Pétain",
-    "Georges Clemenceau",
-    "Jean Moulin",
-    "Charles de Gaulle"
-   ],
-   "en": [
-    "Philippe Pétain",
-    "Georges Clemenceau",
-    "Jean Moulin",
-    "Charles de Gaulle"
-   ]
-  },
-  "answer": 3,
-  "explanation": {
-   "fr": "Sur les ondes de la BBC, le général de Gaulle appelle les Français à poursuivre la lutte.",
-   "en": "On BBC radio, General de Gaulle called on the French to keep fighting."
-  }
- },
- {
-  "id": "france-05",
-  "category": "france",
-  "difficulty": "medium",
-  "question": {
-   "fr": "Quelle ville Jeanne d’Arc délivre-t-elle en 1429 ?",
-   "en": "Which city did Joan of Arc relieve in 1429?"
-  },
-  "options": {
-   "fr": [
-    "Paris",
-    "Rouen",
-    "Orléans",
-    "Reims"
-   ],
-   "en": [
-    "Paris",
-    "Rouen",
-    "Orléans",
-    "Reims"
-   ]
-  },
-  "answer": 2,
-  "explanation": {
-   "fr": "La levée du siège d’Orléans, en mai 1429, est l’un des tournants de la guerre de Cent Ans.",
-   "en": "The lifting of the siege of Orléans in May 1429 was a turning point of the Hundred Years’ War."
-  }
- },
- {
-  "id": "france-06",
-  "category": "france",
-  "difficulty": "easy",
-  "question": {
-   "fr": "Qui a écrit « Les Misérables » (1862) ?",
-   "en": "Who wrote “Les Misérables” (1862)?"
-  },
-  "options": {
-   "fr": [
-    "Molière",
-    "Victor Hugo",
-    "Émile Zola",
-    "Alexandre Dumas"
-   ],
-   "en": [
-    "Molière",
-    "Victor Hugo",
-    "Émile Zola",
-    "Alexandre Dumas"
-   ]
-  },
-  "answer": 1,
-  "explanation": {
-   "fr": "Victor Hugo publie ce roman en 1862 ; il a aussi écrit « Notre-Dame de Paris ».",
-   "en": "Victor Hugo published this novel in 1862; he also wrote “The Hunchback of Notre-Dame”."
-  }
- },
- {
-  "id": "france-07",
-  "category": "france",
-  "difficulty": "easy",
-  "question": {
-   "fr": "Quelle scientifique d’origine polonaise a reçu deux prix Nobel, en physique puis en chimie ?",
-   "en": "Which Polish-born scientist won two Nobel Prizes, in physics then chemistry?"
-  },
-  "options": {
-   "fr": [
-    "Marie Curie",
-    "Rosalind Franklin",
-    "Irène Joliot-Curie",
-    "Ada Lovelace"
-   ],
-   "en": [
-    "Marie Curie",
-    "Rosalind Franklin",
-    "Irène Joliot-Curie",
-    "Ada Lovelace"
-   ]
-  },
-  "answer": 0,
-  "explanation": {
-   "fr": "Marie Curie reçoit le prix Nobel de physique en 1903 et celui de chimie en 1911.",
-   "en": "Marie Curie received the Nobel Prize in Physics in 1903 and in Chemistry in 1911."
-  }
- },
- {
-  "id": "france-08",
-  "category": "france",
-  "difficulty": "medium",
-  "question": {
-   "fr": "Quel monument parisien, ancien palais royal, devient un musée en 1793 ?",
-   "en": "Which Parisian building, a former royal palace, became a museum in 1793?"
-  },
-  "options": {
-   "fr": [
-    "Le Panthéon",
-    "Les Invalides",
-    "Le Grand Palais",
-    "Le Louvre"
-   ],
-   "en": [
-    "The Panthéon",
-    "Les Invalides",
-    "The Grand Palais",
-    "The Louvre"
-   ]
-  },
-  "answer": 3,
-  "explanation": {
-   "fr": "Le musée du Louvre ouvre ses portes au public en 1793, en pleine Révolution.",
-   "en": "The Louvre opened to the public in 1793, during the Revolution."
-  }
- },
- {
-  "id": "france-09",
-  "category": "france",
-  "difficulty": "easy",
-  "question": {
-   "fr": "En quelle année la Première Guerre mondiale s’achève-t-elle par l’armistice du 11 novembre ?",
-   "en": "In which year did the First World War end with the armistice of 11 November?"
-  },
-  "options": {
-   "fr": [
-    "1916",
-    "1920",
-    "1918",
-    "1914"
-   ],
-   "en": [
-    "1916",
-    "1920",
-    "1918",
-    "1914"
-   ]
-  },
-  "answer": 2,
-  "explanation": {
-   "fr": "L’armistice de Rethondes est signé le 11 novembre 1918 ; la guerre avait commencé en 1914.",
-   "en": "The armistice was signed on 11 November 1918; the war had begun in 1914."
-  }
- },
- {
-  "id": "france-10",
-  "category": "france",
-  "difficulty": "medium",
-  "question": {
-   "fr": "Quel jour a lieu le débarquement allié en Normandie ?",
-   "en": "On which date did the Allied landings in Normandy take place?"
-  },
-  "options": {
-   "fr": [
-    "Le 1er septembre 1939",
-    "Le 6 juin 1944",
-    "Le 8 mai 1945",
-    "Le 14 juillet 1944"
-   ],
-   "en": [
-    "1 September 1939",
-    "6 June 1944",
-    "8 May 1945",
-    "14 July 1944"
-   ]
-  },
-  "answer": 1,
-  "explanation": {
-   "fr": "Le « Jour J », le 6 juin 1944, marque le début de la libération de l’Europe de l’Ouest.",
-   "en": "D-Day, 6 June 1944, began the liberation of Western Europe."
-  }
- },
- {
-  "id": "france-11",
-  "category": "france",
-  "difficulty": "easy",
-  "question": {
-   "fr": "Qui a inventé la pasteurisation et mis au point un vaccin contre la rage ?",
-   "en": "Who developed pasteurisation and a rabies vaccine?"
-  },
-  "options": {
-   "fr": [
-    "Louis Pasteur",
-    "Claude Bernard",
-    "Antoine Lavoisier",
-    "Denis Papin"
-   ],
-   "en": [
-    "Louis Pasteur",
-    "Claude Bernard",
-    "Antoine Lavoisier",
-    "Denis Papin"
-   ]
-  },
-  "answer": 0,
-  "explanation": {
-   "fr": "Louis Pasteur (1822-1895) est l’un des fondateurs de la microbiologie.",
-   "en": "Louis Pasteur (1822-1895) was one of the founders of microbiology."
-  }
- },
- {
-  "id": "france-12",
-  "category": "france",
-  "difficulty": "medium",
-  "question": {
-   "fr": "En quelle année les frères Lumière organisent-ils la première projection publique payante de cinéma à Paris ?",
-   "en": "In which year did the Lumière brothers hold the first paid public film screening in Paris?"
-  },
-  "options": {
-   "fr": [
-    "1875",
-    "1910",
-    "1925",
-    "1895"
-   ],
-   "en": [
-    "1875",
-    "1910",
-    "1925",
-    "1895"
-   ]
-  },
-  "answer": 3,
-  "explanation": {
-   "fr": "La séance du 28 décembre 1895, au Grand Café à Paris, est considérée comme la naissance du cinéma.",
-   "en": "The screening of 28 December 1895 at the Grand Café in Paris is regarded as the birth of cinema."
-  }
- },
- {
-  "id": "france-13",
-  "category": "france",
-  "difficulty": "medium",
-  "question": {
-   "fr": "Quel roi de France est guillotiné en janvier 1793 ?",
-   "en": "Which French king was guillotined in January 1793?"
-  },
-  "options": {
-   "fr": [
-    "Charles X",
-    "Louis XVIII",
-    "Louis XVI",
-    "Louis XIV"
-   ],
-   "en": [
-    "Charles X",
-    "Louis XVIII",
-    "Louis XVI",
-    "Louis XIV"
-   ]
-  },
-  "answer": 2,
-  "explanation": {
-   "fr": "Louis XVI est exécuté le 21 janvier 1793, après la chute de la monarchie.",
-   "en": "Louis XVI was executed on 21 January 1793, after the fall of the monarchy."
-  }
- },
- {
-  "id": "france-14",
-  "category": "france",
-  "difficulty": "medium",
-  "question": {
-   "fr": "Quel roi installe officiellement la cour au château de Versailles en 1682 ?",
-   "en": "Which king officially moved the court to the Palace of Versailles in 1682?"
-  },
-  "options": {
-   "fr": [
-    "Henri IV",
-    "Louis XIV",
-    "Louis XIII",
-    "Louis XV"
-   ],
-   "en": [
-    "Henri IV",
-    "Louis XIV",
-    "Louis XIII",
-    "Louis XV"
-   ]
-  },
-  "answer": 1,
-  "explanation": {
-   "fr": "Louis XIV, le « Roi-Soleil », fait de Versailles le centre du pouvoir.",
-   "en": "Louis XIV, the “Sun King”, made Versailles the centre of power."
-  }
- },
- {
-  "id": "france-15",
-  "category": "france",
-  "difficulty": "hard",
-  "question": {
-   "fr": "En quelle année la Ve République est-elle fondée ?",
-   "en": "In which year was the Fifth Republic founded?"
-  },
-  "options": {
-   "fr": [
-    "1958",
-    "1946",
-    "1962",
-    "1969"
-   ],
-   "en": [
-    "1958",
-    "1946",
-    "1962",
-    "1969"
-   ]
-  },
-  "answer": 0,
-  "explanation": {
-   "fr": "La Constitution de la Ve République est adoptée par référendum en 1958, sous l’impulsion de Charles de Gaulle.",
-   "en": "The Fifth Republic’s constitution was adopted by referendum in 1958, driven by Charles de Gaulle."
-  }
- },
- {
-  "id": "france-16",
-  "category": "france",
-  "difficulty": "medium",
-  "question": {
-   "fr": "Qui a inventé un système d’écriture en relief pour les personnes aveugles, mis au point en 1825 ?",
-   "en": "Who invented the raised-dot writing system for blind people, devised in 1825?"
-  },
-  "options": {
-   "fr": [
-    "Valentin Haüy",
-    "Louis Daguerre",
-    "Blaise Pascal",
-    "Louis Braille"
-   ],
-   "en": [
-    "Valentin Haüy",
-    "Louis Daguerre",
-    "Blaise Pascal",
-    "Louis Braille"
-   ]
-  },
-  "answer": 3,
-  "explanation": {
-   "fr": "Louis Braille avait 16 ans lorsqu’il a mis au point son système, encore utilisé dans le monde entier.",
-   "en": "Louis Braille was 16 when he devised his system, still used worldwide."
-  }
- },
- {
-  "id": "france-17",
-  "category": "france",
-  "difficulty": "easy",
-  "question": {
-   "fr": "Quelle ville de la Côte d’Azur accueille chaque année un célèbre festival de cinéma ?",
-   "en": "Which Riviera city hosts a famous film festival every year?"
-  },
-  "options": {
-   "fr": [
-    "Biarritz",
-    "Lyon",
-    "Cannes",
-    "Marseille"
-   ],
-   "en": [
-    "Biarritz",
-    "Lyon",
-    "Cannes",
-    "Marseille"
-   ]
-  },
-  "answer": 2,
-  "explanation": {
-   "fr": "Le Festival de Cannes décerne la Palme d’or depuis 1955.",
-   "en": "The Cannes Film Festival has awarded the Palme d’Or since 1955."
-  }
- },
- {
-  "id": "france-18",
-  "category": "france",
-  "difficulty": "easy",
-  "question": {
-   "fr": "Dans quelle région se trouve le Mont-Saint-Michel ?",
-   "en": "In which region is Mont-Saint-Michel located?"
-  },
-  "options": {
-   "fr": [
-    "L’Alsace",
-    "La Normandie",
-    "La Bretagne",
-    "L’Occitanie"
-   ],
-   "en": [
-    "Alsace",
-    "Normandy",
-    "Brittany",
-    "Occitania"
-   ]
-  },
-  "answer": 1,
-  "explanation": {
-   "fr": "Le Mont-Saint-Michel est situé en Normandie, dans une baie célèbre pour ses grandes marées.",
-   "en": "Mont-Saint-Michel is in Normandy, in a bay famous for its large tides."
-  }
- },
- {
-  "id": "france-19",
-  "category": "france",
-  "difficulty": "medium",
-  "question": {
-   "fr": "Sur quelle île Napoléon Ier meurt-il en 1821 ?",
-   "en": "On which island did Napoleon I die in 1821?"
-  },
-  "options": {
-   "fr": [
-    "Sainte-Hélène",
-    "L’île d’Elbe",
-    "La Corse",
-    "Malte"
-   ],
-   "en": [
-    "Saint Helena",
-    "Elba",
-    "Corsica",
-    "Malta"
-   ]
-  },
-  "answer": 0,
-  "explanation": {
-   "fr": "Exilé par les Britanniques, Napoléon meurt à Sainte-Hélène, dans l’Atlantique Sud.",
-   "en": "Exiled by the British, Napoleon died on Saint Helena, in the South Atlantic."
-  }
- },
- {
-  "id": "france-20",
-  "category": "france",
-  "difficulty": "medium",
-  "question": {
-   "fr": "En quelle année Napoléon Bonaparte se fait-il couronner empereur ?",
-   "en": "In which year was Napoleon Bonaparte crowned emperor?"
-  },
-  "options": {
-   "fr": [
-    "1799",
-    "1810",
-    "1815",
-    "1804"
-   ],
-   "en": [
-    "1799",
-    "1810",
-    "1815",
-    "1804"
-   ]
-  },
-  "answer": 3,
-  "explanation": {
-   "fr": "Le sacre a lieu à Notre-Dame de Paris le 2 décembre 1804.",
-   "en": "The coronation took place at Notre-Dame de Paris on 2 December 1804."
-  }
- },
- {
-  "id": "uk-01",
-  "category": "uk",
-  "difficulty": "medium",
-  "question": {
-   "fr": "À quoi le nom « Big Ben » désigne-t-il traditionnellement ?",
-   "en": "What does the name “Big Ben” traditionally refer to?"
-  },
-  "options": {
-   "fr": [
-    "Un pont sur la Tamise",
-    "Une horloge de gare",
-    "La grande cloche de la tour du Parlement",
-    "La tour entière du Parlement"
-   ],
-   "en": [
-    "A bridge over the Thames",
-    "A railway station clock",
-    "The great bell of the Parliament clock tower",
-    "The whole Parliament tower"
-   ]
-  },
-  "answer": 2,
-  "explanation": {
-   "fr": "Big Ben est la grande cloche ; la tour qui l’abrite est aujourd’hui la tour Elizabeth.",
-   "en": "Big Ben is the great bell; the tower housing it is now called the Elizabeth Tower."
-  }
- },
- {
-  "id": "uk-02",
-  "category": "uk",
-  "difficulty": "medium",
-  "question": {
-   "fr": "En quelle année la Grande Charte (Magna Carta) est-elle scellée par le roi Jean ?",
-   "en": "In which year was the Magna Carta sealed by King John?"
-  },
-  "options": {
-   "fr": [
-    "1485",
-    "1215",
-    "1066",
-    "1348"
-   ],
-   "en": [
-    "1485",
-    "1215",
-    "1066",
-    "1348"
-   ]
-  },
-  "answer": 1,
-  "explanation": {
-   "fr": "La Magna Carta de 1215 limite le pouvoir du roi et inspire des principes de droit durables.",
-   "en": "The 1215 Magna Carta limited the king’s power and inspired lasting legal principles."
-  }
- },
- {
-  "id": "uk-03",
-  "category": "uk",
-  "difficulty": "easy",
-  "question": {
-   "fr": "Quel roi Tudor a rompu avec l’Église de Rome et a eu six épouses ?",
-   "en": "Which Tudor king broke with the Church of Rome and had six wives?"
-  },
-  "options": {
-   "fr": [
-    "Henri VIII",
-    "Édouard III",
-    "Richard III",
-    "Georges III"
-   ],
-   "en": [
-    "Henry VIII",
-    "Edward III",
-    "Richard III",
-    "George III"
-   ]
-  },
-  "answer": 0,
-  "explanation": {
-   "fr": "Henri VIII fonde l’Église d’Angleterre dans les années 1530.",
-   "en": "Henry VIII founded the Church of England in the 1530s."
-  }
- },
- {
-  "id": "uk-04",
-  "category": "uk",
-  "difficulty": "medium",
-  "question": {
-   "fr": "En quelle année l’Invincible Armada espagnole est-elle vaincue sous Élisabeth Ire ?",
-   "en": "In which year was the Spanish Armada defeated under Elizabeth I?"
-  },
-  "options": {
-   "fr": [
-    "1492",
-    "1666",
-    "1707",
-    "1588"
-   ],
-   "en": [
-    "1492",
-    "1666",
-    "1707",
-    "1588"
-   ]
-  },
-  "answer": 3,
-  "explanation": {
-   "fr": "La défaite de l’Armada en 1588 renforce la puissance maritime anglaise.",
-   "en": "The Armada’s defeat in 1588 strengthened English sea power."
-  }
- },
- {
-  "id": "uk-05",
-  "category": "uk",
-  "difficulty": "easy",
-  "question": {
-   "fr": "Quelle reine a régné de 1837 à 1901 ?",
-   "en": "Which queen reigned from 1837 to 1901?"
-  },
-  "options": {
-   "fr": [
-    "Anne",
-    "Marie Tudor",
-    "Victoria",
-    "Élisabeth Ire"
-   ],
-   "en": [
-    "Anne",
-    "Mary I",
-    "Victoria",
-    "Elizabeth I"
-   ]
-  },
-  "answer": 2,
-  "explanation": {
-   "fr": "Le règne de Victoria a donné son nom à l’époque victorienne.",
-   "en": "Victoria’s reign gave its name to the Victorian era."
-  }
- },
- {
-  "id": "uk-06",
-  "category": "uk",
-  "difficulty": "easy",
-  "question": {
-   "fr": "Dans quel pays la révolution industrielle a-t-elle commencé au XVIIIe siècle ?",
-   "en": "In which country did the Industrial Revolution begin in the 18th century?"
-  },
-  "options": {
-   "fr": [
-    "En Italie",
-    "En Grande-Bretagne",
-    "En Allemagne",
-    "En Espagne"
-   ],
-   "en": [
-    "Italy",
-    "Great Britain",
-    "Germany",
-    "Spain"
-   ]
-  },
-  "answer": 1,
-  "explanation": {
-   "fr": "Charbon, machines à vapeur et usines textiles font de la Grande-Bretagne le berceau de l’industrialisation.",
-   "en": "Coal, steam engines and textile factories made Britain the cradle of industrialisation."
-  }
- },
- {
-  "id": "uk-07",
-  "category": "uk",
-  "difficulty": "medium",
-  "question": {
-   "fr": "Quel ingénieur écossais a profondément amélioré la machine à vapeur au XVIIIe siècle ?",
-   "en": "Which Scottish engineer greatly improved the steam engine in the 18th century?"
-  },
-  "options": {
-   "fr": [
-    "James Watt",
-    "Isambard Brunel",
-    "Thomas Edison",
-    "Michael Faraday"
-   ],
-   "en": [
-    "James Watt",
-    "Isambard Brunel",
-    "Thomas Edison",
-    "Michael Faraday"
-   ]
-  },
-  "answer": 0,
-  "explanation": {
-   "fr": "Les améliorations de James Watt ont rendu la vapeur beaucoup plus efficace pour l’industrie.",
-   "en": "James Watt’s improvements made steam far more efficient for industry."
-  }
- },
- {
-  "id": "uk-08",
-  "category": "uk",
-  "difficulty": "easy",
-  "question": {
-   "fr": "Quel savant anglais a formulé la loi de la gravitation universelle ?",
-   "en": "Which English scientist formulated the law of universal gravitation?"
-  },
-  "options": {
-   "fr": [
-    "Charles Darwin",
-    "Stephen Hawking",
-    "Alan Turing",
-    "Isaac Newton"
-   ],
-   "en": [
-    "Charles Darwin",
-    "Stephen Hawking",
-    "Alan Turing",
-    "Isaac Newton"
-   ]
-  },
-  "answer": 3,
-  "explanation": {
-   "fr": "Isaac Newton publie ses Principia en 1687.",
-   "en": "Isaac Newton published his Principia in 1687."
-  }
- },
- {
-  "id": "uk-09",
-  "category": "uk",
-  "difficulty": "medium",
-  "question": {
-   "fr": "En quelle année Charles Darwin publie-t-il « L’Origine des espèces » ?",
-   "en": "In which year did Charles Darwin publish “On the Origin of Species”?"
-  },
-  "options": {
-   "fr": [
-    "1888",
-    "1914",
-    "1859",
-    "1805"
-   ],
-   "en": [
-    "1888",
-    "1914",
-    "1859",
-    "1805"
-   ]
-  },
-  "answer": 2,
-  "explanation": {
-   "fr": "L’ouvrage de 1859 expose la théorie de l’évolution par sélection naturelle.",
-   "en": "The 1859 book set out the theory of evolution by natural selection."
-  }
- },
- {
-  "id": "uk-10",
-  "category": "uk",
-  "difficulty": "medium",
-  "question": {
-   "fr": "Quel scientifique a découvert la pénicilline en 1928 ?",
-   "en": "Which scientist discovered penicillin in 1928?"
-  },
-  "options": {
-   "fr": [
-    "Louis Pasteur",
-    "Alexander Fleming",
-    "Joseph Lister",
-    "Edward Jenner"
-   ],
-   "en": [
-    "Louis Pasteur",
-    "Alexander Fleming",
-    "Joseph Lister",
-    "Edward Jenner"
-   ]
-  },
-  "answer": 1,
-  "explanation": {
-   "fr": "Alexander Fleming, d’origine écossaise, observe l’effet antibactérien d’une moisissure.",
-   "en": "Scottish-born Alexander Fleming observed the antibacterial effect of a mould."
-  }
- },
- {
-  "id": "uk-11",
-  "category": "uk",
-  "difficulty": "medium",
-  "question": {
-   "fr": "Quelle bataille aérienne de 1940 a opposé la RAF à la Luftwaffe ?",
-   "en": "Which 1940 air battle pitted the RAF against the Luftwaffe?"
-  },
-  "options": {
-   "fr": [
-    "La bataille d’Angleterre",
-    "La bataille des Ardennes",
-    "La bataille de Midway",
-    "La bataille de Stalingrad"
-   ],
-   "en": [
-    "The Battle of Britain",
-    "The Battle of the Bulge",
-    "The Battle of Midway",
-    "The Battle of Stalingrad"
-   ]
-  },
-  "answer": 0,
-  "explanation": {
-   "fr": "La RAF repousse l’aviation allemande pendant l’été et l’automne 1940.",
-   "en": "The RAF repelled the German air force through summer and autumn 1940."
-  }
- },
- {
-  "id": "uk-12",
-  "category": "uk",
-  "difficulty": "easy",
-  "question": {
-   "fr": "Qui devient Premier ministre britannique en mai 1940 ?",
-   "en": "Who became British Prime Minister in May 1940?"
-  },
-  "options": {
-   "fr": [
-    "Neville Chamberlain",
-    "Clement Attlee",
-    "Margaret Thatcher",
-    "Winston Churchill"
-   ],
-   "en": [
-    "Neville Chamberlain",
-    "Clement Attlee",
-    "Margaret Thatcher",
-    "Winston Churchill"
-   ]
-  },
-  "answer": 3,
-  "explanation": {
-   "fr": "Winston Churchill dirige le gouvernement britannique pendant la plus grande partie de la guerre.",
-   "en": "Winston Churchill led the British government through most of the war."
-  }
- },
- {
-  "id": "uk-13",
-  "category": "uk",
-  "difficulty": "medium",
-  "question": {
-   "fr": "Combien d’années a duré le règne d’Élisabeth II (1952-2022) ?",
-   "en": "How many years did Elizabeth II’s reign last (1952-2022)?"
-  },
-  "options": {
-   "fr": [
-    "63 ans",
-    "82 ans",
-    "70 ans",
-    "50 ans"
-   ],
-   "en": [
-    "63 years",
-    "82 years",
-    "70 years",
-    "50 years"
-   ]
-  },
-  "answer": 2,
-  "explanation": {
-   "fr": "Élisabeth II a régné soixante-dix ans, le plus long règne de l’histoire britannique.",
-   "en": "Elizabeth II reigned for seventy years, the longest reign in British history."
-  }
- },
- {
-  "id": "uk-14",
-  "category": "uk",
-  "difficulty": "medium",
-  "question": {
-   "fr": "En quelle année Charles III a-t-il été couronné ?",
-   "en": "In which year was Charles III crowned?"
-  },
-  "options": {
-   "fr": [
-    "2025",
-    "2023",
-    "2019",
-    "2022"
-   ],
-   "en": [
-    "2025",
-    "2023",
-    "2019",
-    "2022"
-   ]
-  },
-  "answer": 1,
-  "explanation": {
-   "fr": "Le couronnement a eu lieu à l’abbaye de Westminster le 6 mai 2023.",
-   "en": "The coronation took place at Westminster Abbey on 6 May 2023."
-  }
- },
- {
-  "id": "uk-15",
-  "category": "uk",
-  "difficulty": "hard",
-  "question": {
-   "fr": "Dans quelle région d’Angleterre se trouve le site préhistorique de Stonehenge ?",
-   "en": "In which English county is the prehistoric site of Stonehenge?"
-  },
-  "options": {
-   "fr": [
-    "Le Wiltshire",
-    "Les Cornouailles",
-    "Le Kent",
-    "Le Yorkshire"
-   ],
-   "en": [
-    "Wiltshire",
-    "Cornwall",
-    "Kent",
-    "Yorkshire"
-   ]
-  },
-  "answer": 0,
-  "explanation": {
-   "fr": "Stonehenge, dans le Wiltshire, a été érigé il y a plus de 4 000 ans.",
-   "en": "Stonehenge, in Wiltshire, was erected over 4,000 years ago."
-  }
- },
- {
-  "id": "uk-16",
-  "category": "uk",
-  "difficulty": "easy",
-  "question": {
-   "fr": "Quel grand incendie a détruit une grande partie de Londres en 1666 ?",
-   "en": "Which great fire destroyed much of London in 1666?"
-  },
-  "options": {
-   "fr": [
-    "Le Blitz",
-    "L’incendie de Crystal Palace",
-    "L’incendie de la Tour",
-    "Le Grand Incendie de Londres"
-   ],
-   "en": [
-    "The Blitz",
-    "The Crystal Palace fire",
-    "The Tower fire",
-    "The Great Fire of London"
-   ]
-  },
-  "answer": 3,
-  "explanation": {
-   "fr": "Parti d’une boulangerie de Pudding Lane, l’incendie dura quatre jours.",
-   "en": "Starting in a bakery on Pudding Lane, the fire burned for four days."
-  }
- },
- {
-  "id": "uk-17",
-  "category": "uk",
-  "difficulty": "easy",
-  "question": {
-   "fr": "Quel dramaturge est associé au théâtre du Globe, à Londres ?",
-   "en": "Which playwright is associated with the Globe Theatre in London?"
-  },
-  "options": {
-   "fr": [
-    "Oscar Wilde",
-    "Jane Austen",
-    "William Shakespeare",
-    "Charles Dickens"
-   ],
-   "en": [
-    "Oscar Wilde",
-    "Jane Austen",
-    "William Shakespeare",
-    "Charles Dickens"
-   ]
-  },
-  "answer": 2,
-  "explanation": {
-   "fr": "Shakespeare (1564-1616) écrit pour la troupe qui jouait au Globe.",
-   "en": "Shakespeare (1564-1616) wrote for the company that played at the Globe."
-  }
- },
- {
-  "id": "uk-18",
-  "category": "uk",
-  "difficulty": "easy",
-  "question": {
-   "fr": "Quel détective de fiction habite au 221B Baker Street ?",
-   "en": "Which fictional detective lives at 221B Baker Street?"
-  },
-  "options": {
-   "fr": [
-    "James Bond",
-    "Sherlock Holmes",
-    "Hercule Poirot",
-    "Arsène Lupin"
-   ],
-   "en": [
-    "James Bond",
-    "Sherlock Holmes",
-    "Hercule Poirot",
-    "Arsène Lupin"
-   ]
-  },
-  "answer": 1,
-  "explanation": {
-   "fr": "Sherlock Holmes est le personnage créé par Arthur Conan Doyle.",
-   "en": "Sherlock Holmes was created by Arthur Conan Doyle."
-  }
- },
- {
-  "id": "uk-19",
-  "category": "uk",
-  "difficulty": "medium",
-  "question": {
-   "fr": "Qui a inventé le World Wide Web en 1989 ?",
-   "en": "Who invented the World Wide Web in 1989?"
-  },
-  "options": {
-   "fr": [
-    "Tim Berners-Lee",
-    "Bill Gates",
-    "Alan Turing",
-    "Steve Jobs"
-   ],
-   "en": [
-    "Tim Berners-Lee",
-    "Bill Gates",
-    "Alan Turing",
-    "Steve Jobs"
-   ]
-  },
-  "answer": 0,
-  "explanation": {
-   "fr": "Le Britannique Tim Berners-Lee imagine le Web alors qu’il travaille au CERN.",
-   "en": "Briton Tim Berners-Lee conceived the Web while working at CERN."
-  }
- },
- {
-  "id": "uk-20",
-  "category": "uk",
-  "difficulty": "easy",
-  "question": {
-   "fr": "Quelle ville est la capitale de l’Écosse ?",
-   "en": "Which city is the capital of Scotland?"
-  },
-  "options": {
-   "fr": [
-    "Glasgow",
-    "Aberdeen",
-    "Cardiff",
-    "Édimbourg"
-   ],
-   "en": [
-    "Glasgow",
-    "Aberdeen",
-    "Cardiff",
-    "Edinburgh"
-   ]
-  },
-  "answer": 3,
-  "explanation": {
-   "fr": "Édimbourg est la capitale de l’Écosse depuis des siècles.",
-   "en": "Edinburgh has been Scotland’s capital for centuries."
-  }
- },
- {
-  "id": "shared-01",
-  "category": "shared",
-  "difficulty": "medium",
-  "question": {
-   "fr": "En quelle année Guillaume le Conquérant remporte-t-il la bataille d’Hastings ?",
-   "en": "In which year did William the Conqueror win the Battle of Hastings?"
-  },
-  "options": {
-   "fr": [
-    "1154",
-    "1337",
-    "1066",
-    "1215"
-   ],
-   "en": [
-    "1154",
-    "1337",
-    "1066",
-    "1215"
-   ]
-  },
-  "answer": 2,
-  "explanation": {
-   "fr": "En 1066, le duc de Normandie devient roi d’Angleterre.",
-   "en": "In 1066 the Duke of Normandy became King of England."
-  }
- },
- {
-  "id": "shared-02",
-  "category": "shared",
-  "difficulty": "hard",
-  "question": {
-   "fr": "Environ combien de temps a duré la guerre de Cent Ans (1337-1453) ?",
-   "en": "About how long did the Hundred Years’ War (1337-1453) actually last?"
-  },
-  "options": {
-   "fr": [
-    "150 ans",
-    "116 ans",
-    "100 ans",
-    "84 ans"
-   ],
-   "en": [
-    "150 years",
-    "116 years",
-    "100 years",
-    "84 years"
-   ]
-  },
-  "answer": 1,
-  "explanation": {
-   "fr": "Menée par intermittence, la guerre dure 116 ans.",
-   "en": "Fought on and off, the war lasted 116 years."
-  }
- },
- {
-  "id": "shared-03",
-  "category": "shared",
-  "difficulty": "medium",
-  "question": {
-   "fr": "Dans quelle ville française Jeanne d’Arc est-elle jugée puis brûlée en 1431 ?",
-   "en": "In which French city was Joan of Arc tried and burned in 1431?"
-  },
-  "options": {
-   "fr": [
-    "Rouen",
-    "Orléans",
-    "Reims",
-    "Paris"
-   ],
-   "en": [
-    "Rouen",
-    "Orléans",
-    "Reims",
-    "Paris"
-   ]
-  },
-  "answer": 0,
-  "explanation": {
-   "fr": "Capturée par les Bourguignons, elle est livrée aux Anglais et jugée à Rouen.",
-   "en": "Captured by the Burgundians, she was handed to the English and tried at Rouen."
-  }
- },
- {
-  "id": "shared-04",
-  "category": "shared",
-  "difficulty": "medium",
-  "question": {
-   "fr": "Quel roi d’Angleterre remporte la bataille d’Azincourt en 1415 ?",
-   "en": "Which English king won the Battle of Agincourt in 1415?"
-  },
-  "options": {
-   "fr": [
-    "Édouard Ier",
-    "Richard Cœur de Lion",
-    "Henri VIII",
-    "Henri V"
-   ],
-   "en": [
-    "Edward I",
-    "Richard the Lionheart",
-    "Henry VIII",
-    "Henry V"
-   ]
-  },
-  "answer": 3,
-  "explanation": {
-   "fr": "Henri V l’emporte face à une armée française plus nombreuse.",
-   "en": "Henry V won against a larger French army."
-  }
- },
- {
-  "id": "shared-05",
-  "category": "shared",
-  "difficulty": "medium",
-  "question": {
-   "fr": "Quel duc britannique commande l’armée alliée à Waterloo en 1815 ?",
-   "en": "Which British duke commanded the Allied army at Waterloo in 1815?"
-  },
-  "options": {
-   "fr": [
-    "Lord Nelson",
-    "Lord Kitchener",
-    "Le duc de Wellington",
-    "Le duc de Marlborough"
-   ],
-   "en": [
-    "Lord Nelson",
-    "Lord Kitchener",
-    "The Duke of Wellington",
-    "The Duke of Marlborough"
-   ]
-  },
-  "answer": 2,
-  "explanation": {
-   "fr": "Wellington et le maréchal prussien Blücher mettent fin au règne de Napoléon.",
-   "en": "Wellington and Prussian Marshal Blücher ended Napoleon’s rule."
-  }
- },
- {
-  "id": "shared-06",
-  "category": "shared",
-  "difficulty": "medium",
-  "question": {
-   "fr": "Quel amiral britannique meurt lors de la victoire de Trafalgar en 1805 ?",
-   "en": "Which British admiral died during the victory at Trafalgar in 1805?"
-  },
-  "options": {
-   "fr": [
-    "Walter Raleigh",
-    "Horatio Nelson",
-    "Francis Drake",
-    "James Cook"
-   ],
-   "en": [
-    "Walter Raleigh",
-    "Horatio Nelson",
-    "Francis Drake",
-    "James Cook"
-   ]
-  },
-  "answer": 1,
-  "explanation": {
-   "fr": "La victoire de Nelson écarte pour longtemps la menace d’un débarquement français.",
-   "en": "Nelson’s victory removed the threat of a French invasion for good."
-  }
- },
- {
-  "id": "shared-07",
-  "category": "shared",
-  "difficulty": "medium",
-  "question": {
-   "fr": "En quelle année est signée l’Entente cordiale entre la France et le Royaume-Uni ?",
-   "en": "In which year was the Entente Cordiale signed between France and the United Kingdom?"
-  },
-  "options": {
-   "fr": [
-    "1904",
-    "1815",
-    "1914",
-    "1940"
-   ],
-   "en": [
-    "1904",
-    "1815",
-    "1914",
-    "1940"
-   ]
-  },
-  "answer": 0,
-  "explanation": {
-   "fr": "Les accords de 1904 règlent plusieurs différends coloniaux et rapprochent les deux pays.",
-   "en": "The 1904 agreements settled colonial disputes and brought the two countries closer."
-  }
- },
- {
-  "id": "shared-08",
-  "category": "shared",
-  "difficulty": "easy",
-  "question": {
-   "fr": "Depuis quelle capitale de Gaulle lance-t-il son appel du 18 juin 1940 ?",
-   "en": "From which capital did de Gaulle broadcast his appeal of 18 June 1940?"
-  },
-  "options": {
-   "fr": [
-    "Alger",
-    "Washington",
-    "Bruxelles",
-    "Londres"
-   ],
-   "en": [
-    "Algiers",
-    "Washington",
-    "Brussels",
-    "London"
-   ]
-  },
-  "answer": 3,
-  "explanation": {
-   "fr": "Accueilli par le gouvernement de Churchill, il parle sur la BBC.",
-   "en": "Welcomed by Churchill’s government, he spoke on the BBC."
-  }
- },
- {
-  "id": "shared-09",
-  "category": "shared",
-  "difficulty": "medium",
-  "question": {
-   "fr": "Quel nom de code désigne l’opération du débarquement allié en Normandie en 1944 ?",
-   "en": "What was the code name of the Allied landing operation in Normandy in 1944?"
-  },
-  "options": {
-   "fr": [
-    "Dynamo",
-    "Torch",
-    "Overlord",
-    "Barbarossa"
-   ],
-   "en": [
-    "Dynamo",
-    "Torch",
-    "Overlord",
-    "Barbarossa"
-   ]
-  },
-  "answer": 2,
-  "explanation": {
-   "fr": "« Overlord » est l’opération globale ; le 6 juin en est le Jour J.",
-   "en": "“Overlord” was the overall operation; 6 June was D-Day."
-  }
- },
- {
-  "id": "shared-10",
-  "category": "shared",
-  "difficulty": "easy",
-  "question": {
-   "fr": "Quel port français est évacué en 1940 vers l’Angleterre lors de l’opération Dynamo ?",
-   "en": "Which French port was evacuated to England in 1940 in Operation Dynamo?"
-  },
-  "options": {
-   "fr": [
-    "Le Havre",
-    "Dunkerque",
-    "Brest",
-    "Marseille"
-   ],
-   "en": [
-    "Le Havre",
-    "Dunkirk",
-    "Brest",
-    "Marseille"
-   ]
-  },
-  "answer": 1,
-  "explanation": {
-   "fr": "Plus de 330 000 soldats alliés sont évacués de Dunkerque.",
-   "en": "Over 330,000 Allied soldiers were evacuated from Dunkirk."
-  }
- },
- {
-  "id": "shared-11",
-  "category": "shared",
-  "difficulty": "easy",
-  "question": {
-   "fr": "En quelle année le tunnel sous la Manche est-il inauguré officiellement ?",
-   "en": "In which year was the Channel Tunnel officially opened?"
-  },
-  "options": {
-   "fr": [
-    "1994",
-    "1986",
-    "1989",
-    "2000"
-   ],
-   "en": [
-    "1994",
-    "1986",
-    "1989",
-    "2000"
-   ]
-  },
-  "answer": 0,
-  "explanation": {
-   "fr": "La reine Élisabeth II et le président François Mitterrand l’inaugurent le 6 mai 1994.",
-   "en": "Queen Elizabeth II and President François Mitterrand opened it on 6 May 1994."
-  }
- },
- {
-  "id": "shared-12",
-  "category": "shared",
-  "difficulty": "medium",
-  "question": {
-   "fr": "Quelle est la longueur approximative du tunnel sous la Manche ?",
-   "en": "What is the approximate length of the Channel Tunnel?"
-  },
-  "options": {
-   "fr": [
-    "15 km",
-    "100 km",
-    "250 km",
-    "50 km"
-   ],
-   "en": [
-    "15 km",
-    "100 km",
-    "250 km",
-    "50 km"
-   ]
-  },
-  "answer": 3,
-  "explanation": {
-   "fr": "Le tunnel mesure environ 50 km, dont près de 38 km sous la mer.",
-   "en": "The tunnel is about 50 km long, with nearly 38 km under the sea."
-  }
- },
- {
-  "id": "shared-13",
-  "category": "shared",
-  "difficulty": "hard",
-  "question": {
-   "fr": "Quel traité de 1986 autorise la construction d’une liaison fixe sous la Manche ?",
-   "en": "Which 1986 treaty authorised building a fixed link under the Channel?"
-  },
-  "options": {
-   "fr": [
-    "Le traité de Rome",
-    "Le traité de Maastricht",
-    "Le traité de Cantorbéry",
-    "Le traité de Versailles"
-   ],
-   "en": [
-    "The Treaty of Rome",
-    "The Maastricht Treaty",
-    "The Treaty of Canterbury",
-    "The Treaty of Versailles"
-   ]
-  },
-  "answer": 2,
-  "explanation": {
-   "fr": "Signé à Cantorbéry par la France et le Royaume-Uni, il lance le projet.",
-   "en": "Signed in Canterbury by France and the UK, it launched the project."
-  }
- },
- {
-  "id": "shared-14",
-  "category": "shared",
-  "difficulty": "hard",
-  "question": {
-   "fr": "Quel dirigeant français a examiné en 1802 un projet de tunnel sous la Manche ?",
-   "en": "Which French leader examined a Channel tunnel proposal in 1802?"
-  },
-  "options": {
-   "fr": [
-    "Robespierre",
-    "Napoléon Bonaparte",
-    "Louis XIV",
-    "Charles de Gaulle"
-   ],
-   "en": [
-    "Robespierre",
-    "Napoleon Bonaparte",
-    "Louis XIV",
-    "Charles de Gaulle"
-   ]
-  },
-  "answer": 1,
-  "explanation": {
-   "fr": "L’ingénieur Albert Mathieu-Favier lui soumet une idée de tunnel ; elle reste sans suite.",
-   "en": "Engineer Albert Mathieu-Favier put a tunnel idea to him; it went nowhere."
-  }
- },
- {
-  "id": "shared-15",
-  "category": "shared",
-  "difficulty": "medium",
-  "question": {
-   "fr": "Quel aviateur français traverse la Manche en avion en 1909 ?",
-   "en": "Which French aviator flew across the Channel in 1909?"
-  },
-  "options": {
-   "fr": [
-    "Louis Blériot",
-    "Henri Farman",
-    "Clément Ader",
-    "Jean Mermoz"
-   ],
-   "en": [
-    "Louis Blériot",
-    "Henri Farman",
-    "Clément Ader",
-    "Jean Mermoz"
-   ]
-  },
-  "answer": 0,
-  "explanation": {
-   "fr": "Louis Blériot relie Calais à Douvres le 25 juillet 1909.",
-   "en": "Louis Blériot flew from Calais to Dover on 25 July 1909."
-  }
- },
- {
-  "id": "shared-16",
-  "category": "shared",
-  "difficulty": "hard",
-  "question": {
-   "fr": "Quelle est approximativement la largeur du Pas de Calais, à son point le plus étroit ?",
-   "en": "Roughly how wide is the Strait of Dover at its narrowest point?"
-  },
-  "options": {
-   "fr": [
-    "12 km",
-    "80 km",
-    "150 km",
-    "34 km"
-   ],
-   "en": [
-    "12 km",
-    "80 km",
-    "150 km",
-    "34 km"
-   ]
-  },
-  "answer": 3,
-  "explanation": {
-   "fr": "Entre Douvres et le cap Gris-Nez, la distance est d’environ 34 km.",
-   "en": "Between Dover and Cap Gris-Nez the distance is about 34 km."
-  }
- },
- {
-  "id": "shared-17",
-  "category": "shared",
-  "difficulty": "easy",
-  "question": {
-   "fr": "De quel duché Guillaume le Conquérant était-il duc ?",
-   "en": "Of which duchy was William the Conqueror duke?"
-  },
-  "options": {
-   "fr": [
-    "L’Aquitaine",
-    "La Bourgogne",
-    "La Normandie",
-    "La Bretagne"
-   ],
-   "en": [
-    "Aquitaine",
-    "Burgundy",
-    "Normandy",
-    "Brittany"
-   ]
-  },
-  "answer": 2,
-  "explanation": {
-   "fr": "Il était duc de Normandie avant de conquérir l’Angleterre.",
-   "en": "He was Duke of Normandy before conquering England."
-  }
- },
- {
-  "id": "shared-18",
-  "category": "shared",
-  "difficulty": "hard",
-  "question": {
-   "fr": "Quelle duchesse d’Aquitaine fut reine de France puis reine d’Angleterre ?",
-   "en": "Which Duchess of Aquitaine was queen of France and later queen of England?"
-  },
-  "options": {
-   "fr": [
-    "Catherine de Médicis",
-    "Aliénor d’Aquitaine",
-    "Anne de Bretagne",
-    "Marie Stuart"
-   ],
-   "en": [
-    "Catherine de’ Medici",
-    "Eleanor of Aquitaine",
-    "Anne of Brittany",
-    "Mary Stuart"
-   ]
-  },
-  "answer": 1,
-  "explanation": {
-   "fr": "Elle épouse Louis VII, puis Henri II Plantagenêt.",
-   "en": "She married Louis VII, then Henry II Plantagenet."
-  }
- },
- {
-  "id": "shared-19",
-  "category": "shared",
-  "difficulty": "medium",
-  "question": {
-   "fr": "Pourquoi l’anglais compte-t-il autant de mots d’origine française ?",
-   "en": "Why does English contain so many words of French origin?"
-  },
-  "options": {
-   "fr": [
-    "À cause de la conquête normande de 1066",
-    "À cause de la guerre de 1914",
-    "À cause du tunnel",
-    "À cause de la Révolution"
-   ],
-   "en": [
-    "Because of the Norman Conquest of 1066",
-    "Because of the 1914 war",
-    "Because of the tunnel",
-    "Because of the Revolution"
-   ]
-  },
-  "answer": 0,
-  "explanation": {
-   "fr": "Après 1066, le français normand devient la langue de la cour et de l’administration.",
-   "en": "After 1066, Norman French became the language of court and administration."
-  }
- },
- {
-  "id": "shared-20",
-  "category": "shared",
-  "difficulty": "hard",
-  "question": {
-   "fr": "Quelle alliance a réuni la France, le Royaume-Uni et la Russie avant 1914 ?",
-   "en": "Which alliance joined France, the UK and Russia before 1914?"
-  },
-  "options": {
-   "fr": [
-    "La Triple-Alliance",
-    "La Sainte-Alliance",
-    "L’OTAN",
-    "La Triple-Entente"
-   ],
-   "en": [
-    "The Triple Alliance",
-    "The Holy Alliance",
-    "NATO",
-    "The Triple Entente"
-   ]
-  },
-  "answer": 3,
-  "explanation": {
-   "fr": "La Triple-Entente s’oppose à la Triple-Alliance au début de la Première Guerre mondiale.",
-   "en": "The Triple Entente stood against the Triple Alliance at the start of the First World War."
-  }
- }
 ]

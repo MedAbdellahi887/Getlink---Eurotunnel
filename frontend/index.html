@@ -3,12 +3,254 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#000000" /><!-- ds-allow-hardcode : couleur de barre système avant le chargement du CSS -->
     <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <title>Mission sous la Manche</title>
+    <script>
+      // Thème et langue appliqués avant le premier affichage : pas de flash clair/sombre au chargement.
+      (function () {
+        try {
+          var t = localStorage.getItem('msm.theme') || 'dark';
+          if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          document.documentElement.dataset.theme = t;
+          var l = localStorage.getItem('msm.lang') || (navigator.language || 'fr').slice(0, 2);
+          document.documentElement.lang = l === 'en' ? 'en' : 'fr';
+        } catch (e) { document.documentElement.dataset.theme = 'dark'; }
+      })();
+    </script>
+    <style>
+      /* Écran de démarrage : affiché instantanément (aucun JavaScript du site requis), retiré via window.msmSplash.done().
+         Motifs transitions.dev : texts reveal (marque), thinking states (statut), card resize (progression). */
+      /* ds-allow-hardcode:start */
+      #splash {
+        --sp-bg: #000; --sp-ink: #f4f5f1; --sp-muted: #8a9096; --sp-accent: #93f1f7; --sp-accent-ink: #00191b;
+        --sp-line: #1e2a30; --sp-sea: #0e4f80; --sp-beam: #fff4d6; --sp-red: #c8102e;
+        /* Jetons de mouvement transitions.dev (le CSS du site n'est pas encore chargé). */
+        --duration-stagger: 40ms; --duration-micro: 80ms; --duration-quick: 150ms; --duration-fast: 250ms;
+        --duration-slow: 400ms; --duration-very-slow: 500ms; --duration-exit: 650ms;
+        --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1); --ease-in-out: ease-in-out;
+        --distance-medium: 12px; --distance-base: 8px; --blur-small: 2px; --blur-medium: 3px;
+        --stagger-dur: var(--duration-very-slow); --stagger-distance: var(--distance-medium); --stagger-stagger: var(--duration-micro); --stagger-blur: var(--blur-medium); --stagger-ease: var(--ease-smooth-out);
+        --think-swap: var(--duration-quick); --think-gap: 50ms; --think-distance: var(--distance-base); --think-blur: var(--blur-small); --think-shimmer: 1600ms;
+        --think-base: var(--sp-muted); --think-highlight: var(--sp-ink); --think-ease: var(--ease-in-out);
+        position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; overflow: hidden;
+        background: radial-gradient(60% 50% at 50% 42%, color-mix(in srgb, var(--sp-sea) 22%, var(--sp-bg)), var(--sp-bg) 70%);
+        color: var(--sp-ink); font-family: 'Sora Variable', Sora, system-ui, -apple-system, 'Segoe UI', sans-serif;
+        transition: opacity var(--duration-exit) var(--ease-smooth-out), visibility var(--duration-exit);
+      }
+      [data-theme='light'] #splash { --sp-bg: #f4f5f1; --sp-ink: #0b0d0e; --sp-muted: #5b6168; --sp-accent: #0f8f99; --sp-accent-ink: #fff; --sp-line: #d5dad8; --sp-sea: #3d8fc4; }
+      .sp-wrap { display: grid; justify-items: center; gap: 18px; padding: 24px; text-align: center; transform-origin: 50% 40%; transition: transform var(--duration-exit) var(--ease-smooth-out), filter var(--duration-exit) var(--ease-smooth-out); }
+
+      /* Sortie « plongée dans le tunnel » : la scène grossit et se floute pendant que le fond s'efface. */
+      #splash.out { opacity: 0; visibility: hidden; pointer-events: none; }
+      #splash.out .sp-wrap { transform: scale(1.35); filter: blur(6px); }
+
+      /* --- Texts reveal (18-texts-reveal), sélecteurs préfixés pour ne pas croiser .t-stagger du site --- */
+      .sp-stagger-line {
+        display: block; opacity: 0; transform: translateY(var(--stagger-distance)); filter: blur(var(--stagger-blur));
+        transition: opacity var(--stagger-dur) var(--stagger-ease), transform var(--stagger-dur) var(--stagger-ease), filter var(--stagger-dur) var(--stagger-ease);
+        will-change: transform, opacity, filter;
+      }
+      .sp-stagger-line--2 { transition-delay: var(--stagger-stagger); }
+      .sp-stagger-line--3 { transition-delay: calc(var(--stagger-stagger) * 2); }
+      .sp-stagger-line--4 { transition-delay: calc(var(--stagger-stagger) * 3); }
+      .sp-stagger-line--5 { transition-delay: calc(var(--stagger-stagger) * 4); }
+      .sp-stagger.is-shown .sp-stagger-line { opacity: 1; transform: translateY(0); filter: blur(0); }
+      .sp-stagger.is-hiding .sp-stagger-line { opacity: 0; transform: translateY(0); filter: blur(0); transition: opacity 200ms ease, transform 0s linear, filter 0s linear; transition-delay: 0s; }
+
+      /* Marque */
+      .sp-mark { display: grid; place-items: center; width: 72px; height: 72px; color: var(--sp-accent); }
+      .sp-mark .sp-logo { width: 100%; height: 100%; }
+      .sp-logo-light { transform-box: fill-box; transform-origin: center; animation: sp-light 1.4s ease-in-out infinite; }
+      @keyframes sp-light { 50% { transform: scale(1.3); opacity: .7; } }
+      .sp-name { margin: 4px 0 0; font-size: clamp(24px, 5.4vw, 34px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; }
+      .sp-sub { margin: 0; font-family: 'Martian Mono Variable', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sp-muted); }
+      .sp-sub b { color: var(--sp-accent); font-weight: 500; }
+      .sp-status { display: grid; justify-items: center; gap: 14px; }
+
+      /* Scène : mer, poisson, bulles, tunnel et navette */
+      .sp-scene { width: min(360px, 80vw); height: auto; overflow: visible; margin: 6px 0 2px; }
+      .sp-sea { fill: none; stroke: var(--sp-sea); stroke-width: 3; stroke-linecap: round; animation: sp-wave 2.4s ease-in-out infinite; }
+      .sp-sea-2 { opacity: 0.45; animation-delay: -1.2s; }
+      .sp-water { fill: url(#sp-water); }
+      .sp-ground { fill: var(--sp-line); opacity: 0.55; }
+      .sp-tube { fill: color-mix(in srgb, var(--sp-bg) 70%, var(--sp-line)); stroke: var(--sp-line); stroke-width: 2; }
+      .sp-lamp { fill: var(--sp-accent); opacity: 0.2; animation: sp-lamp 2.2s linear infinite; }
+      .sp-lamp:nth-of-type(2) { animation-delay: 0.18s; } .sp-lamp:nth-of-type(3) { animation-delay: 0.36s; }
+      .sp-lamp:nth-of-type(4) { animation-delay: 0.54s; } .sp-lamp:nth-of-type(5) { animation-delay: 0.72s; }
+      .sp-lamp:nth-of-type(6) { animation-delay: 0.9s; }
+      .sp-train { animation: sp-ride 2.2s cubic-bezier(0.45, 0, 0.25, 1) -0.55s infinite; }
+      .sp-train .sp-car { fill: var(--sp-ink); }
+      .sp-train .sp-nose { fill: var(--sp-accent); }
+      .sp-train .sp-win { fill: var(--sp-accent); opacity: 0.55; }
+      .sp-train .sp-stripe { fill: var(--sp-red); }
+      .sp-beam { fill: url(#sp-beam); }
+      .sp-stop { stop-color: var(--sp-beam); }
+      .sp-wstop-a { stop-color: var(--sp-sea); stop-opacity: 0.32; }
+      .sp-wstop-b { stop-color: var(--sp-sea); stop-opacity: 0.04; }
+      .sp-bubble { fill: var(--sp-accent); opacity: 0; animation: sp-bubble 2.4s ease-in infinite; }
+      .sp-bubble:nth-of-type(2) { animation-delay: 0.8s; } .sp-bubble:nth-of-type(3) { animation-delay: 1.6s; }
+      .sp-fish { fill: var(--sp-accent); opacity: 0.5; animation: sp-swim 6s linear infinite; }
+
+      /* --- Thinking states (28-thinking-states) : statut qui scintille puis change --- */
+      .t-think { position: relative; display: inline-block; text-align: center; font-size: 14px; }
+      .t-think-sizer { display: block; visibility: hidden; white-space: nowrap; }
+      .t-think-text {
+        position: absolute; top: 0; left: 0; right: 0; display: block; color: var(--think-base); white-space: nowrap;
+        transform: translateY(0); filter: blur(0); opacity: 1;
+        transition: transform var(--think-swap) var(--think-ease), filter var(--think-swap) var(--think-ease), opacity var(--think-swap) var(--think-ease);
+        will-change: transform, filter, opacity;
+      }
+      .t-think-text::before {
+        content: attr(data-text); position: absolute; inset: 0; pointer-events: none;
+        background-image: linear-gradient(90deg, transparent 0%, transparent 40%, var(--think-highlight) 50%, transparent 60%, transparent 100%);
+        background-size: 400% 100%; background-repeat: no-repeat; -webkit-background-clip: text; background-clip: text;
+        color: transparent; -webkit-text-fill-color: transparent; animation: t-think-shimmer var(--think-shimmer) linear infinite;
+      }
+      @keyframes t-think-shimmer { 0% { background-position: 100% 0; } 100% { background-position: 0% 0; } }
+      .t-think-text.is-exit { transform: translateY(calc(var(--think-distance) * -1)); filter: blur(var(--think-blur)); opacity: 0; }
+      .t-think-text.is-enter-start { transition: none; transform: translateY(var(--think-distance)); filter: blur(var(--think-blur)); opacity: 0; }
+
+      /* Progression réelle (card resize : la barre suit les vraies étapes du chargement) */
+      .sp-bar { width: min(240px, 62vw); height: 3px; border-radius: 3px; background: var(--sp-line); overflow: hidden; }
+      .sp-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--sp-accent) 55%, transparent), var(--sp-accent)); transform-origin: left; transform: scaleX(var(--p, 0.08)); transition: transform var(--duration-slow) var(--ease-smooth-out); }
+
+      @keyframes sp-ride { from { transform: translateX(-130px); } to { transform: translateX(410px); } }
+      @keyframes sp-wave { 50% { transform: translateY(2px); } }
+      @keyframes sp-lamp { 0%, 100% { opacity: 0.2; } 45% { opacity: 1; } }
+      @keyframes sp-bubble { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: 0.7; } 100% { opacity: 0; transform: translateY(-34px); } }
+      @keyframes sp-swim { from { transform: translateX(300px); } to { transform: translateX(-40px); } }
+
+      @media (prefers-reduced-motion: reduce) {
+        #splash *, #splash *::before { animation: none !important; }
+        .sp-stagger-line, .t-think-text { transition: none !important; transform: none !important; filter: none !important; opacity: 1 !important; }
+        .t-think-text::before { display: none !important; }
+        .sp-train { transform: translateX(150px); }
+        #splash.out .sp-wrap { transform: none; filter: none; }
+      }
+      /* ds-allow-hardcode:end */
+    </style>
   </head>
   <body>
+    <div id="splash">
+      <div class="sp-wrap sp-stagger">
+        <span class="sp-stagger-line sp-stagger-line--1">
+          <span class="sp-mark" aria-hidden="true">
+            <svg class="sp-logo" viewBox="0 0 256 256">
+              <g transform="translate(0 -28)" fill="currentColor">
+                <path fill-rule="evenodd" d="M30.4 92q24.4-17 48.8 0t48.8 0 48.8 0 48.8 0A104 104 0 1 1 30.4 92zM90 206V168a38 38 0 0 1 76 0v38z" />
+                <circle class="sp-logo-light" cx="128" cy="180" r="14" />
+              </g>
+            </svg>
+          </span>
+        </span>
+        <p class="sp-name sp-stagger-line sp-stagger-line--2">Mission sous la Manche</p>
+        <p class="sp-sub sp-stagger-line sp-stagger-line--3"><b>FR</b> ⇄ <b>UK</b> · 50,5 km · 35 min</p>
+        <svg class="sp-scene sp-stagger-line sp-stagger-line--4" viewBox="0 0 300 130" aria-hidden="true">
+          <defs>
+            <linearGradient id="sp-beam" x1="0" x2="1"><stop class="sp-stop" offset="0" stop-opacity="0.6" /><stop class="sp-stop" offset="1" stop-opacity="0" /></linearGradient>
+            <linearGradient id="sp-water" x1="0" x2="0" y1="0" y2="1"><stop class="sp-wstop-a" offset="0" /><stop class="sp-wstop-b" offset="1" /></linearGradient>
+            <clipPath id="sp-clip"><rect x="12" y="74" width="276" height="40" rx="20" /></clipPath>
+          </defs>
+          <rect class="sp-water" x="0" y="22" width="300" height="50" />
+          <path class="sp-sea sp-sea-2" d="M0 28 Q 18.75 22 37.5 28 T 75 28 T 112.5 28 T 150 28 T 187.5 28 T 225 28 T 262.5 28 T 300 28" />
+          <path class="sp-sea" d="M0 22 Q 18.75 14 37.5 22 T 75 22 T 112.5 22 T 150 22 T 187.5 22 T 225 22 T 262.5 22 T 300 22" />
+          <path class="sp-fish" d="M0 48 q 8 -6 16 0 q -8 6 -16 0 z m 16 0 l 6 -4 v 8 z" />
+          <circle class="sp-bubble" cx="76" cy="66" r="2.5" /><circle class="sp-bubble" cx="160" cy="68" r="2" /><circle class="sp-bubble" cx="232" cy="65" r="2.5" />
+          <rect class="sp-ground" x="0" y="70" width="300" height="60" rx="6" />
+          <rect class="sp-tube" x="12" y="74" width="276" height="40" rx="20" />
+          <circle class="sp-lamp" cx="44" cy="80" r="2" /><circle class="sp-lamp" cx="88" cy="80" r="2" /><circle class="sp-lamp" cx="132" cy="80" r="2" /><circle class="sp-lamp" cx="176" cy="80" r="2" /><circle class="sp-lamp" cx="220" cy="80" r="2" /><circle class="sp-lamp" cx="264" cy="80" r="2" />
+          <g clip-path="url(#sp-clip)">
+            <g class="sp-train">
+              <polygon class="sp-beam" points="112,96 176,82 176,110" />
+              <rect class="sp-car" x="0" y="87" width="32" height="17" rx="4" /><rect class="sp-car" x="35" y="87" width="32" height="17" rx="4" /><rect class="sp-car" x="70" y="87" width="32" height="17" rx="4" />
+              <rect class="sp-nose" x="102" y="87" width="13" height="17" rx="6.5" />
+              <rect class="sp-win" x="5" y="91" width="22" height="4" rx="2" /><rect class="sp-win" x="40" y="91" width="22" height="4" rx="2" /><rect class="sp-win" x="75" y="91" width="22" height="4" rx="2" />
+              <rect class="sp-stripe" x="0" y="99" width="102" height="1.6" />
+            </g>
+          </g>
+        </svg>
+        <span class="sp-status sp-stagger-line sp-stagger-line--5">
+          <span class="t-think" role="status" aria-live="polite">
+            <span class="t-think-sizer" aria-hidden="true">Embarquement des passagers…</span>
+            <span class="t-think-text" data-text="Remplissage de la Manche…">Remplissage de la Manche…</span>
+          </span>
+          <span class="sp-bar" aria-hidden="true"><i></i></span>
+        </span>
+      </div>
+    </div>
+    <script>
+      // Orchestration de l'écran de démarrage (adaptée des extraits transitions.dev « texts reveal » et « thinking states »).
+      // window.msmSplash.progress(p) fait avancer la barre ; window.msmSplash.done() affiche le dernier état puis sort.
+      (function () {
+        var splash = document.getElementById('splash');
+        var block = splash.querySelector('.sp-stagger');
+        var box = splash.querySelector('.t-think');
+        var bar = splash.querySelector('.sp-bar i');
+        var en = document.documentElement.lang === 'en';
+        var STATES = en
+          ? ['Filling the Channel…', 'Digging the tunnel…', 'Boarding passengers…', 'Checking tickets…']
+          : ['Remplissage de la Manche…', 'Creusement du tunnel…', 'Embarquement des passagers…', 'Contrôle des billets…'];
+        var FINAL = en ? 'Enjoy the ride!' : 'Bon voyage !';
+        box.querySelector('.t-think-sizer').textContent = en ? 'Boarding passengers…' : 'Embarquement des passagers…';
+        var live = box.querySelector('.t-think-text');
+        live.textContent = STATES[0]; live.setAttribute('data-text', STATES[0]);
+        var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var ms = function (name, fb) { var v = parseFloat(getComputedStyle(splash).getPropertyValue(name)); return isFinite(v) ? v : fb; };
+
+        // Texts reveal : l'entrée se joue dès la première image.
+        requestAnimationFrame(function () { void block.offsetHeight; block.classList.add('is-shown'); });
+
+        // Thinking states : la ligne sortante monte et se floute pendant que la suivante arrive par le bas.
+        function swapTo(text) {
+          var next = live.cloneNode(false);
+          next.textContent = text; next.setAttribute('data-text', text);
+          if (reduced) { live.replaceWith(next); live = next; return; }
+          next.classList.add('is-enter-start');
+          var out = live;
+          out.classList.add('is-exit');
+          setTimeout(function () {
+            box.appendChild(next);
+            void next.offsetHeight;
+            next.classList.remove('is-enter-start');
+          }, ms('--think-gap', 50));
+          setTimeout(function () { out.remove(); }, ms('--duration-quick', 150) + ms('--think-gap', 50));
+          live = next;
+        }
+        var i = 0, finished = false;
+        var timer = setInterval(function () { if (finished) return; i = (i + 1) % STATES.length; swapTo(STATES[i]); }, 1100);
+
+        var p = 0.08;
+        function progress(v) { p = Math.max(p, Math.min(1, v)); bar.style.setProperty('--p', p); }
+        // Avance douce pendant l'attente, sans jamais finir seule : seule la vraie fin du chargement remplit la barre.
+        var creep = setInterval(function () { if (p < 0.9) progress(p + (0.9 - p) * 0.06); }, 220);
+        progress(0.2);
+
+        window.msmSplash = {
+          progress: progress,
+          done: function () {
+            if (finished) return;
+            finished = true;
+            clearInterval(timer); clearInterval(creep);
+            progress(1);
+            swapTo(FINAL);
+            // Le dernier état reste lisible un instant ; puis les textes s'effacent (sortie découplée) et la scène plonge.
+            setTimeout(function () {
+              block.classList.add('is-hiding');
+              block.classList.remove('is-shown');
+              splash.classList.add('out');
+              var remove = function () { if (splash.parentNode) splash.remove(); };
+              splash.addEventListener('transitionend', function (e) { if (e.target === splash && e.propertyName === 'opacity') remove(); });
+              setTimeout(remove, ms('--duration-exit', 650) + 200);
+            }, reduced ? 0 : 420);
+          },
+        };
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

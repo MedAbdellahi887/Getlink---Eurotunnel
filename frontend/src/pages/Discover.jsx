@@ -30,6 +30,7 @@ function Library() {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="container page">
+      <Link to="/explore" className="back-link"><ArrowLeft size={16} aria-hidden="true" /> {t('explore.back')}</Link>
       <Reveal className="page-head">
         <span className="page-ico" aria-hidden="true"><BookOpen size={26} /></span>
         <div>

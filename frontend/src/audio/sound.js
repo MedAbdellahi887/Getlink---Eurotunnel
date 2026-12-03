@@ -193,6 +193,14 @@ export const sfx = {
       o.connect(f); o.start(t); o.stop(t + 2.1);
     });
   },
+  // Tremblement : grondement grave, craquements et petits débris qui retombent.
+  quake(strength = 1) {
+    if (!ready()) return;
+    noise({ dur: 1.6, gain: 0.3 + strength * 0.2, type: 'lowpass', freq: 120, brown: true, attack: 0.05 });
+    tone({ freq: 46, glide: 32, dur: 1.2, gain: 0.16, type: 'sine' });
+    [0.08, 0.3, 0.55, 0.8].forEach((at) => noise({ at, dur: 0.09, gain: 0.08, freq: 2600 + Math.random() * 1500, q: 4 }));
+    [0.9, 1.05, 1.25].forEach((at) => tone({ at, freq: 1900 + Math.random() * 900, dur: 0.04, gain: 0.025, type: 'triangle' }));
+  },
   splash() {
     if (!ready()) return;
     noise({ dur: 0.5, gain: 0.14, freq: 2500, to: 500, q: 0.7, wet: 0.2 });

@@ -1,26 +1,62 @@
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { BookOpen, Brain, Compass, Gamepad2, Home, TrainFront, Clapperboard } from 'lucide-react';
+import { Compass, Home, TrainFront, Clapperboard } from 'lucide-react';
 import ConnectionBadge from '../components/ConnectionBadge';
+import Logo from '../components/Logo';
 import SettingsPanel from '../components/SettingsPanel';
 import Toasts from '../components/Toasts';
 import FamilyBreak from '../components/FamilyBreak';
 import SoundDirector from '../effects/SoundDirector';
 import { useInteractionFX } from '../effects/useInteractionFX';
+import { QUAKE_EVENT, useShake } from '../effects/useShake';
+import { sfx } from '../audio/sound';
+import { useSettings } from '../contexts/SettingsContext';
 import { useJourney } from '../contexts/JourneyContext';
 
-const ICONS = { '/': Home, '/journey': TrainFront, '/explore': Compass, '/play': Gamepad2, '/quiz': Brain, '/discover': BookOpen };
+const ICONS = { '/': Home, '/journey': TrainFront, '/explore': Compass };
+/** Mini-jeux, quiz et documentaires vivent dans Explorer : le menu y reste allumé. */
+const IN_EXPLORE = ['/play', '/quiz', '/discover', '/library'];
+
+/** « Mission sous la Manche » → « Mission » appuyé + le reste plus léger (même texte, même nom accessible). */
+function wordmark(name) {
+  const [first, ...rest] = name.split(' ');
+  return rest.length ? <><b>{first}</b> {rest.join(' ')}</> : name;
+}
 
 export default function Layout({ children }) {
   const { t } = useTranslation();
   const { pathname } = useLocation();
   const { shaking, mode, status, fraction, realRemaining } = useJourney();
   useInteractionFX();
+  const { shakeOn } = useSettings();
+  useShake(shakeOn);
 
+  // Secousse : toute l'interface tremble, avec grondement et vibration (Android).
+  const [quaking, setQuaking] = useState(0);
   useEffect(() => {
-    if (!pathname.startsWith('/discover')) window.scrollTo(0, 0);
+    let timer = 0;
+    const on = (e) => {
+      const k = e.detail?.strength ?? 1;
+      sfx.quake?.(k);
+      navigator.vibrate?.([90, 40, 140, 40, 70]);
+      if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+      setQuaking(0);
+      requestAnimationFrame(() => setQuaking(k > 0.66 ? 2 : 1));
+      clearTimeout(timer);
+      timer = setTimeout(() => setQuaking(0), 1100);
+    };
+    window.addEventListener(QUAKE_EVENT, on);
+    return () => { window.removeEventListener(QUAKE_EVENT, on); clearTimeout(timer); };
+  }, []);
+
+  // Entre deux sections, App remonte en haut à la fin de la sortie ; ici, seulement à l'intérieur d'une section.
+  const lastSection = useRef(pathname.split('/')[1]);
+  useEffect(() => {
+    const sec = pathname.split('/')[1];
+    if (sec === lastSection.current && !pathname.startsWith('/discover')) window.scrollTo(0, 0);
+    lastSection.current = sec;
   }, [pathname]);
 
   // Sur l'accueil, l'en-tête reste transparent au-dessus de la scène 3D, puis se fige au défilement.
@@ -36,21 +72,26 @@ export default function Layout({ children }) {
     ['/', t('nav.home'), true],
     ['/journey', t('nav.journey')],
     ['/explore', t('nav.explore')],
+  ];
+  const footerLinks = [
+    ...links,
     ['/play', t('nav.play')],
     ['/quiz', t('nav.quiz')],
+    ['/library', t('nav.library')],
     ['/discover', t('nav.discover')],
   ];
-  const section = `/${pathname.split('/')[1]}`;
+  const raw = `/${pathname.split('/')[1]}`;
+  const section = IN_EXPLORE.includes(raw) ? '/explore' : raw;
 
   return (
-    <div className={`app${pathname === '/' && atTop ? ' home-top' : ''}`}>
-      <div className="bg-fx" aria-hidden="true"><i /><i /><i /></div>
+    <div className={`app${pathname === '/' && atTop ? ' home-top' : ''}${quaking ? ` quake q${quaking}` : ''}`}>
+      <div className="bg-fx" aria-hidden="true" />
       <a className="skip" href="#main">{t('app.skip')}</a>
       <header className="header">
         <div className="container">
           <Link to="/" className="brand">
-            <span className="brand-mark"><TrainFront aria-hidden="true" strokeWidth={2.2} /></span>
-            <span>{t('app.name')}</span>
+            <span className="brand-mark"><Logo /></span>
+            <span className="brand-word">{wordmark(t('app.name'))}</span>
           </Link>
           <nav className="nav" aria-label="Navigation">
             {links.map(([to, label, end]) => {
@@ -92,7 +133,7 @@ export default function Layout({ children }) {
             </div>
             <nav aria-label={t('app.name')}>
               <ul className="footer-links">
-                {links.map(([to, label]) => <li key={to}><Link to={to}>{label}</Link></li>)}
+                {footerLinks.map(([to, label]) => <li key={to}><Link to={to}>{label}</Link></li>)}
               </ul>
             </nav>
           </div>
