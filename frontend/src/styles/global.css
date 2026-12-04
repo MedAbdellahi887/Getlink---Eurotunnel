@@ -1146,3 +1146,16 @@ label.range input { width: 100%; accent-color: var(--accent); }
   .time-portal-rings i:nth-child(3) { transform: scale(0.45); }
   .time-portal-rings i:nth-child(4) { transform: scale(0.22); }
 }
+
+/* Écran tactile (téléphone, tablette) : chaque bouton fait au moins 44 px, la taille d'un doigt. */
+@media (pointer: coarse) {
+  .nav a, .seg button, .xp-chip, .reader-menu-btn, .reader-size button, .brand-mark { min-height: var(--tap); }
+  .reader-size button { width: var(--tap); }
+}
+/* Petit téléphone : la barre de lecture tient sur une ligne avec des boutons de 44 px. */
+@media (max-width: 420px) {
+  .reader-bar-in { gap: var(--space-1); }
+  .reader-bar .seg button { padding-inline: var(--space-3); }
+  .reader-menu-btn { padding-inline: var(--space-2); }
+  .reader-size { gap: 0; }
+}

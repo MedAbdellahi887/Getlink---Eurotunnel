@@ -9,6 +9,7 @@ import { AriaCaption } from './AriaCaption'
 import { ExhibitPlacard } from './ExhibitPlacard'
 import { InteractionPrompt } from './InteractionPrompt'
 import { TouchJoystick } from './TouchJoystick'
+import { useCrossingClock } from '../../traversee/crossingClock'
 import { FinalSummary, PassportPanel, TransitPanel, useVisitProgress, type PanelId } from './VisitPanels'
 
 interface MuseumHUDProps {
@@ -94,6 +95,7 @@ function MotionIcon({ reduced }: { reduced: boolean }) {
  * discreet controls. Everything else is the building.
  */
 export function MuseumHUD({ arrived, reducedMotion, isTouch, onToggleMotion, onReturn }: MuseumHUDProps) {
+  const crossing = useCrossingClock()
   const zone = useZone()
   const hasMoved = useHasMoved()
   const { phase, sound, voice } = useJourney()
@@ -132,6 +134,8 @@ export function MuseumHUD({ arrived, reducedMotion, isTouch, onToggleMotion, onR
     ? 'Glissez pour regarder · Joystick pour marcher · Touchez le sol pour vous y rendre'
     : 'Glissez pour regarder · Z Q S D ou flèches pour marcher · Cliquez le sol pour vous y rendre · Entrée pour interagir'
 
+  const backToSite = crossing.active ? '/journey' : '/'
+
   return (
     <div className="museum-hud pointer-events-none absolute inset-0 z-20 text-[#e8eef6]">
       {/* Wordmark */}
@@ -142,6 +146,13 @@ export function MuseumHUD({ arrived, reducedMotion, isTouch, onToggleMotion, onR
         <p className="mt-2 font-museum-ui text-[0.56rem] tracking-[0.34em] text-[#8f9bad] uppercase sm:text-[0.62rem] sm:tracking-[0.42em]">
           MMXLVI · Année 2046
         </p>
+        {/* Retour au site Mission sous la Manche (la traversée en cours reprend sur sa page) */}
+        <a
+          href={backToSite}
+          className="museum-link pointer-events-auto mt-4 inline-flex min-h-[44px] items-center gap-2 font-museum-ui text-[0.7rem] tracking-[0.2em] uppercase"
+        >
+          <span aria-hidden="true">←</span> Mission sous la Manche
+        </a>
       </div>
 
       {/* Discreet controls */}

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { useMuseum } from '../context/useMuseum'
+import { warmup } from '../museum/preload/warmup'
 import { WebGLSafeCanvas } from '../components/three/WebGLSafeCanvas'
 import { CATEGORIES, KIND_LABEL, ROUTES, stationItem, TRAVERSEE_TEXT as TX, type RouteId } from '../data/traversee/scenes'
 import { traverseeAudio } from './audio'
@@ -43,7 +44,9 @@ function signFor(phase: Phase, route: RouteId | null, year?: string) {
  * et utilisables en texte, au clavier, au toucher et à la souris.
  */
 export function Traversee() {
-  const { reducedMotion, toggleReducedMotion } = useMuseum()
+  const { completeForwardTravel, reducedMotion, toggleReducedMotion } = useMuseum()
+  /** Le musée en ligne, affiché dans la page sous une barre de retour. */
+  const [online, setOnline] = useState(false)
   const clock = useCrossingClock()
   const store = useMemo(() => createStore(reducedMotion), []) // eslint-disable-line react-hooks/exhaustive-deps
   const [phase, setPhase] = useState<Phase>('opening')
@@ -246,11 +249,22 @@ export function Traversee() {
   }
 
   const enterMuseum = () => {
-    if (leaving) return
-    setLeaving(true)
+    if (leaving || online) return
     traverseeAudio.setEnabled(false)
-    // Le musée se poursuit sur le site publié du défi principal (la page est remplacée).
-    window.location.assign(MUSEE_URL)
+    // En ligne : le musée publié s'ouvre dans la page, sous une barre de retour toujours visible.
+    if (navigator.onLine) {
+      setOnline(true)
+      return
+    }
+    setLeaving(true)
+    // Hors ligne (dans le tunnel) : le musée embarqué, qui fonctionne sans réseau.
+    const finish = () => window.setTimeout(completeForwardTravel, reducedMotion ? 150 : 650)
+    if (warmup.isReady()) finish()
+    else warmup.whenReady().then(finish)
+  }
+  const closeOnline = () => {
+    setOnline(false)
+    if (soundRef.current) traverseeAudio.setEnabled(true)
   }
 
   const onChoiceKeys = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -326,6 +340,12 @@ export function Traversee() {
           </p>
         )}
         <div className="trv-controls" role="group" aria-label="Commandes du voyage">
+          {phase !== 'opening' && phase !== 'arrival' && phase !== 'choice' && (
+            <a className="trv-ctl trv-home" href={backHref}>
+              <ControlIcon kind="home" />
+              <span className="trv-ctl-label">Mission sous la Manche</span>
+            </a>
+          )}
           {phase !== 'arrival' && phase !== 'terminus' && phase !== 'choice' && (
             <button ref={pauseRef} type="button" className="trv-ctl" onClick={togglePause} aria-pressed={paused}>
               <ControlIcon kind={paused ? 'play' : 'pause'} />
@@ -518,12 +538,30 @@ export function Traversee() {
           </div>
         </section>
       )}
+
+      {/* Le Musée du Futur publié : affiché dans la page, la barre du haut ramène toujours au site */}
+      {online && (
+        <div className="trv-online" role="dialog" aria-modal="true" aria-label="Musée du Futur 2046">
+          <div className="trv-online-bar">
+            <a className="trv-online-back" href={backHref}>
+              <ControlIcon kind="home" />
+              <span>Retour à Mission sous la Manche</span>
+            </a>
+            <button type="button" className="trv-online-train" onClick={closeOnline} aria-label="Revenir au train">
+              <ControlIcon kind="prev" />
+              <span>Revenir au train</span>
+            </button>
+          </div>
+          <p className="trv-online-wait" aria-hidden="true">Ouverture du Musée du Futur…</p>
+          <iframe className="trv-online-frame" src={MUSEE_URL} title="Musée du Futur 2046" allow="autoplay; fullscreen; accelerometer; gyroscope; xr-spatial-tracking" allowFullScreen />
+        </div>
+      )}
     </main>
   )
 }
 
 /** Icônes de commande, dessinées en SVG (jamais d'emoji). */
-function ControlIcon({ kind }: { kind: 'play' | 'pause' | 'skip' | 'sound' | 'mute' | 'motion' | 'arrow' | 'prev' | 'next' | 'replay' | 'clock' }) {
+function ControlIcon({ kind }: { kind: 'play' | 'pause' | 'skip' | 'sound' | 'mute' | 'motion' | 'arrow' | 'prev' | 'next' | 'replay' | 'clock' | 'home' }) {
   const paths: Record<typeof kind, string> = {
     play: 'M8 5.5v13l10.5-6.5z',
     pause: 'M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z',
@@ -536,6 +574,7 @@ function ControlIcon({ kind }: { kind: 'play' | 'pause' | 'skip' | 'sound' | 'mu
     next: 'M9.5 6.5L15 12l-5.5 5.5',
     replay: 'M5 12a7 7 0 1 0 2.1-5M5 4.5v3.5h3.5',
     clock: 'M12 4.5a7.5 7.5 0 1 0 0 15a7.5 7.5 0 1 0 0-15M12 8v4.2l2.8 1.8',
+    home: 'M4 11.5L12 5l8 6.5M6.5 10v8.5h11V10M10 18.5v-4.5h4v4.5',
   }
   const filled = kind === 'play' || kind === 'pause' || kind === 'skip'
   return (
