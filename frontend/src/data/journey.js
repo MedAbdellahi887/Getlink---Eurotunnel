@@ -11,8 +11,3 @@ export const EVENTS = [
   { id: 'family-break', order: 5, atSec: 1800, demoAtSec: 64, icon: '👨‍👩‍👧' },
 ];
 
-// Étapes supplémentaires de la démonstration (accès à un quiz puis à un documentaire).
-export const DEMO_STEPS = [
-  { atSec: 71, to: '/quiz', closeFamily: true },
-  { atSec: 77, to: '/discover' },
-];

@@ -76,7 +76,7 @@ export default {
       tunnel: { name: 'Entrée dans le tunnel', msg: 'Nous entrons dans le tunnel : 38 km sous la mer nous attendent.' },
       uk: { name: 'Côté britannique', msg: 'Welcome to the United Kingdom! Pensez à reculer vos montres d’une heure.' },
       'france-return': { name: 'Retour en France', msg: 'Nous sommes de retour du côté français. Bienvenue en France !' },
-      'family-break': { name: 'Pause en famille', msg: 'C’est l’heure de la pause en famille ! Choisissez une activité.' },
+      'family-break': { name: 'Pause en famille', msg: 'C’est l’heure de la pause en famille ! Jeux, quiz et livres vous attendent dans Explorer.' },
     },
     family: { title: 'Pause en famille', quiz: 'Quiz historique', game: 'Mini-jeu', hunt: 'Chasse au trésor', bilingual: 'Défi bilingue', close: 'Fermer' },
   },

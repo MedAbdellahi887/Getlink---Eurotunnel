@@ -76,7 +76,7 @@ export default {
       tunnel: { name: 'Tunnel entry', msg: 'We are entering the tunnel: 38 km under the sea lie ahead.' },
       uk: { name: 'British side', msg: 'Welcome to the United Kingdom! Remember to set your watch back one hour.' },
       'france-return': { name: 'Back in France', msg: 'We are back on the French side. Welcome to France!' },
-      'family-break': { name: 'Family break', msg: 'Time for a family break! Pick an activity.' },
+      'family-break': { name: 'Family break', msg: 'Family break time! Games, quizzes and books are waiting in Explore.' },
     },
     family: { title: 'Family break', quiz: 'History quiz', game: 'Mini-game', hunt: 'Treasure hunt', bilingual: 'Bilingual challenge', close: 'Close' },
   },

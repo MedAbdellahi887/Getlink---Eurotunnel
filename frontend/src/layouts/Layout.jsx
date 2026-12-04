@@ -7,7 +7,6 @@ import ConnectionBadge from '../components/ConnectionBadge';
 import Logo from '../components/Logo';
 import SettingsPanel from '../components/SettingsPanel';
 import Toasts from '../components/Toasts';
-import FamilyBreak from '../components/FamilyBreak';
 import SoundDirector from '../effects/SoundDirector';
 import { useInteractionFX } from '../effects/useInteractionFX';
 import { QUAKE_EVENT, useShake } from '../effects/useShake';
@@ -141,7 +140,6 @@ export default function Layout({ children }) {
         </div>
       </footer>
       <Toasts />
-      <FamilyBreak />
       <SoundDirector />
     </div>
   );

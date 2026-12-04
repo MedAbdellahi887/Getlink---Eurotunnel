@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useSettings } from './SettingsContext';
-import { DEMO_SEC, DEMO_STEPS, EVENTS, TOTAL_SEC } from '../data/journey';
+import { DEMO_SEC, EVENTS, TOTAL_SEC } from '../data/journey';
 import { ls } from '../utils/storage';
 import { sfx } from '../audio/sound';
 
@@ -31,13 +31,11 @@ export function JourneyProvider({ children }) {
   });
   const [toasts, setToasts] = useState([]);
   const [shaking, setShaking] = useState(false);
-  const [familyOpen, setFamilyOpen] = useState(false);
 
   const stateRef = useRef(state);
   stateRef.current = state;
   const settingsRef = useRef({ autoTheme, autoLang });
   settingsRef.current = { autoTheme, autoLang };
-  const demoStepsDone = useRef(new Set());
 
   useEffect(() => {
     ls.setJson(KEY, state);
@@ -66,7 +64,6 @@ export function JourneyProvider({ children }) {
         if (aL) setLangAuto('en');
       }
       if (id === 'france-return' && aL) setLangAuto('fr');
-      if (id === 'family-break') setFamilyOpen(true);
       if (announce) {
         // Le message du contrôle britannique est affiché en anglais, comme dans la consigne.
         const lng = id === 'uk' && aL ? 'en' : id === 'france-return' && aL ? 'fr' : undefined;
@@ -113,19 +110,10 @@ export function JourneyProvider({ children }) {
       const elapsed = Math.min(dur, s.elapsed + dt);
       const due = EVENTS.filter((e) => !s.fired.includes(e.id) && timeOf(e, s.mode) <= elapsed);
       due.forEach((e) => fire(e.id));
-      if (s.mode === 'demo') {
-        DEMO_STEPS.forEach((step, i) => {
-          if (elapsed >= step.atSec && !demoStepsDone.current.has(i)) {
-            demoStepsDone.current.add(i);
-            if (step.closeFamily) setFamilyOpen(false);
-            navigate(step.to);
-          }
-        });
-      }
       setState((p) => ({ ...p, elapsed, status: elapsed >= dur ? 'finished' : p.status }));
     }, 250);
     return () => clearInterval(timer);
-  }, [state.status, fire, navigate]);
+  }, [state.status, fire]);
 
   useEffect(() => {
     if (state.status === 'finished') { pushToast(t('journey.finished'), 'done'); sfx.win(); }
@@ -134,8 +122,6 @@ export function JourneyProvider({ children }) {
 
   const start = useCallback(
     (mode = 'real') => {
-      demoStepsDone.current = new Set();
-      setFamilyOpen(false);
       setThemeOverride(null);
       setState({ ...initialState, mode, status: 'running', baseLang: i18n.language });
       if (mode === 'demo') {
@@ -150,8 +136,6 @@ export function JourneyProvider({ children }) {
   const resume = useCallback(() => setState((p) => (p.status === 'paused' ? { ...p, status: 'running' } : p)), []);
   const reset = useCallback(() => {
     const base = stateRef.current.baseLang;
-    demoStepsDone.current = new Set();
-    setFamilyOpen(false);
     setThemeOverride(null);
     if (base) setLangAuto(base);
     setState(initialState);
@@ -176,9 +160,9 @@ export function JourneyProvider({ children }) {
   const value = useMemo(
     () => ({
       ...state, fraction, virtualElapsed, virtualRemaining: TOTAL_SEC - virtualElapsed, realRemaining: dur - state.elapsed,
-      stage, zone, shaking, toasts, dismissToast, familyOpen, setFamilyOpen, start, pause, resume, reset, fire,
+      stage, zone, shaking, toasts, dismissToast, start, pause, resume, reset, fire,
     }),
-    [state, fraction, virtualElapsed, dur, stage, zone, shaking, toasts, dismissToast, familyOpen, start, pause, resume, reset, fire]
+    [state, fraction, virtualElapsed, dur, stage, zone, shaking, toasts, dismissToast, start, pause, resume, reset, fire]
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
