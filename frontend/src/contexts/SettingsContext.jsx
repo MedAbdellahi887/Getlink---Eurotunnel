@@ -8,7 +8,7 @@ export const useSettings = () => useContext(Ctx);
 
 export function SettingsProvider({ children }) {
   const { i18n } = useTranslation();
-  const [theme, setThemeState] = useState(() => ls.get('msm.theme', 'dark')); // light | dark | system
+  const [theme, setThemeState] = useState(() => ls.get('msm.theme', 'light')); // light | dark | system
   const [autoTheme, setAutoThemeState] = useState(() => ls.get('msm.autoTheme', '1') === '1');
   const [autoLang, setAutoLangState] = useState(() => ls.get('msm.autoLang', '1') === '1');
   const [soundOn, setSoundOnState] = useState(() => ls.get('msm.sound', '1') === '1');

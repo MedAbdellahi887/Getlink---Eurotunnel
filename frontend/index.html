@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#000000" /><!-- ds-allow-hardcode : couleur de barre système avant le chargement du CSS -->
+    <meta name="theme-color" content="#f4f5f1" /><!-- ds-allow-hardcode : couleur de barre système avant le chargement du CSS -->
     <link rel="manifest" href="/manifest.json" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
@@ -14,7 +14,7 @@
       // Thème et langue appliqués avant le premier affichage : pas de flash clair/sombre au chargement.
       (function () {
         try {
-          var t = localStorage.getItem('msm.theme') || 'dark';
+          var t = localStorage.getItem('msm.theme') || 'light';
           if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
           document.documentElement.dataset.theme = t;
           var l = localStorage.getItem('msm.lang') || (navigator.language || 'fr').slice(0, 2);
