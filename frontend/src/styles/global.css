@@ -189,6 +189,12 @@ img { max-width: 100%; }
 .seg button[aria-pressed='true'], .seg button[aria-checked='true'] { background: var(--accent); color: var(--accent-text); }
 .back-link { display: inline-flex; align-items: center; gap: var(--space-1); font-weight: 600; text-decoration: none; margin-bottom: var(--space-4); transition: gap var(--duration-fast) var(--ease-smooth-out); }
 .back-link:hover { gap: var(--space-2); }
+.back-link { min-height: var(--tap); }
+.scene3d-hint .hint-short { display: none; }
+@media (hover: none) {
+  .scene3d-hint .hint-long { display: none; }
+  .scene3d-hint .hint-short { display: inline; }
+}
 label.check { display: flex; gap: var(--space-3); align-items: flex-start; font-size: var(--fs-sm); margin-bottom: var(--space-3); cursor: pointer; }
 label.check input { width: var(--space-5); height: var(--space-5); accent-color: var(--accent); margin-top: var(--stroke); flex: none; }
 label.range { display: grid; gap: var(--space-1); }
@@ -437,6 +443,7 @@ label.range input { width: 100%; accent-color: var(--accent); }
 .close-word { text-align: left; }
 .close-word h2 { font-size: clamp(2.6rem, 7vw, 5.6rem); letter-spacing: var(--display-tracking-xl); line-height: 0.95; margin-bottom: var(--space-8); max-width: none; }
 .close-word p { font-size: var(--fs-lg); color: var(--muted); max-width: var(--w-lead); margin-bottom: var(--space-8); }
+.close-word .close-musee { margin-left: var(--space-3); }
 
 /* Cartes de fonctionnalités (Jouer, Quiz) */
 .feature { display: flex; flex-direction: column; gap: var(--space-2); height: 100%; text-decoration: none; color: inherit; overflow: hidden; }
@@ -676,7 +683,6 @@ label.range input { width: 100%; accent-color: var(--accent); }
 .reader-nav { max-width: 68ch; margin: var(--space-10) auto 0; display: flex; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
 @media (max-width: 760px) {
   .book-card { grid-template-columns: 1fr; gap: var(--space-5); padding: var(--space-5); }
-  .book-cover { width: min(180px, 52%); } /* ds-allow-hardcode */
   .reader-back span, .reader-title { display: none; }
   .reader-bar-in { justify-content: space-between; gap: var(--space-2); }
   .reader-size span { display: none; }
@@ -817,8 +823,15 @@ label.range input { width: 100%; accent-color: var(--accent); }
     position: fixed; z-index: 45; left: var(--space-3); right: var(--space-3); bottom: calc(var(--space-3) + env(safe-area-inset-bottom)); justify-content: space-between;
   }
   .nav a { flex: 1; justify-content: center; min-height: var(--tap); padding: var(--space-1); }
-  .app { padding-bottom: calc(var(--tap) + var(--space-8)); }
-  .toasts { bottom: calc(var(--tap) + var(--space-10)); }
+  /* Barre du bas : fond plein (le texte de la page ne passe plus dessous) et libellé sous chaque icône. */
+  .nav { background: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 0 var(--space-2) var(--space-6) rgba(0, 0, 0, 0.35); } /* ds-allow-hardcode : ombre de la barre */
+  .nav a { flex-direction: column; gap: 2px; min-height: calc(var(--tap) + var(--space-2)); font-size: 0.7rem; } /* ds-allow-hardcode */
+  .nav a span:not(.nav-pill):not(.ripple) { position: relative; width: auto; height: auto; overflow: visible; clip: auto; }
+  .app { padding-bottom: calc(var(--tap) + var(--space-12)); }
+  .scene3d-hint .hint-long { display: none; }
+  .scene3d-hint .hint-short { display: inline; }
+  .book-cover { width: min(150px, 44%); } /* ds-allow-hardcode */
+  .toasts { bottom: calc(var(--tap) + var(--space-12)); }
   .scene3d-hint { bottom: auto; top: var(--space-3); right: var(--space-3); }
   .hero-3d { min-height: 0; height: calc(100svh - var(--tap) - var(--space-8)); }
   .hero-overlay { padding-bottom: var(--space-8); }
@@ -830,6 +843,14 @@ label.range input { width: 100%; accent-color: var(--accent); }
   .act { display: flex; padding: var(--space-3) var(--space-3) var(--space-6); }
   .figures-grid { gap: var(--space-8) var(--space-5); }
   .close-word .btn { width: 100%; }
+  .close-word .close-musee { margin: var(--space-3) 0 0; }
+  /* Téléphone : une section n'occupe plus tout un écran, plus de grands vides noirs entre les blocs. */
+  .screen { min-height: 0; padding-block: var(--space-12); }
+  .act-vis { aspect-ratio: 16 / 9; padding: var(--space-4); }
+  /* La connexion se lit en toutes lettres quand elle n'est pas bonne : un point seul ne dit rien. */
+  .header .conn.offline .conn-text { position: static; width: auto; height: auto; overflow: visible; clip: auto; font-size: 0.78rem; }
+  .header .conn.offline .conn-text .muted { display: none; }
+  .header .conn.offline { padding: var(--space-2) var(--space-3); }
 }
 @media (orientation: landscape) and (max-height: 560px) {
   .hero-3d { height: auto; min-height: 100svh; }
@@ -863,9 +884,33 @@ label.range input { width: 100%; accent-color: var(--accent); }
   .hud-chips { justify-content: flex-start; }
   .zone-pill { padding: var(--space-1) var(--space-3); }
   .zone-pill strong { font-size: 1.05rem; }
+  /* La gare courante est déjà dite par la zone : sur téléphone, seule la connexion reste à côté. */
+  .hud-chips .chip:first-child { display: none; }
+  .reader-back { min-width: var(--tap); min-height: var(--tap); justify-content: center; }
   .journey-stage .scene3d-hint { top: auto; bottom: var(--space-2); left: var(--space-2); right: var(--space-2); max-width: none; justify-content: center; font-size: var(--fs-xs, 0.66rem); padding: var(--space-1) var(--space-2); } /* ds-allow-hardcode */
   /* Pied de page : liens en grille 3 colonnes, plus de mot seul sur sa ligne. */
   .footer-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--space-4); }
+  /* Téléphone : une échelle de texte plus petite partout, le logo plus discret. */
+  body { font-size: 0.94rem; } /* ds-allow-hardcode */
+  .brand-mark { width: var(--tap-sm); height: var(--tap-sm); }
+  h1, .hero-copy h1 { font-size: clamp(1.9rem, 8.4vw, 2.2rem); }
+  .hero-copy h1 { margin-bottom: var(--space-3); }
+  h2 { font-size: clamp(1.45rem, 6.4vw, 1.75rem); }
+  .lead { font-size: var(--fs-md); line-height: 1.5; }
+  .note { font-size: var(--fs-xs); }
+  .kicker, .eyebrow { font-size: 0.68rem; } /* ds-allow-hardcode */
+  .btn.big { min-height: var(--tap); padding: var(--space-2) var(--space-5); font-size: var(--fs-md); }
+  .hero-actions { margin: var(--space-5) 0 var(--space-4); }
+  .step h3 { font-size: 1.1rem; } /* ds-allow-hardcode */
+  .figure .roll { font-size: clamp(2.3rem, 11vw, 2.8rem); }
+  .figure .label { font-size: var(--fs-sm); }
+  .figures-grid.traffic .roll { font-size: clamp(1.35rem, 6.2vw, 1.6rem); }
+  .figures-grid.traffic .label { font-size: var(--fs-xs); }
+  .figures-grid { gap: var(--space-6) var(--space-4); }
+  .act h3 { font-size: 1.15rem; } /* ds-allow-hardcode */
+  .act p { font-size: var(--fs-sm); }
+  .close-word h2 { font-size: clamp(1.9rem, 9vw, 2.3rem); margin-bottom: var(--space-4); }
+  .close-word p { font-size: var(--fs-md); margin-bottom: var(--space-5); }
 }
 
 /* ---------- Mouvement réduit : tout se pose, rien ne reste caché ---------- */

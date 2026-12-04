@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SceneLoaderFrame } from '../three/SceneLoader';
 import { useInView, useMotionValueEvent, useScroll } from 'framer-motion';
-import { ArrowRight, Clapperboard, TrainFront, Wifi, WifiOff } from 'lucide-react';
+import { ArrowRight, Clapperboard, Landmark, TrainFront, Wifi, WifiOff } from 'lucide-react';
 import { useJourney } from '../contexts/JourneyContext';
 import { useConn } from '../contexts/ConnectionContext';
 
@@ -202,7 +202,7 @@ export default function Home() {
                 {['', 'a', '', 'b', 'b', '', 'a', ''].map((c, i) => <i key={i} className={c}>{c === 'a' ? 'FR' : c === 'b' ? 'UK' : ''}</i>)}
               </div>
             </Activity>
-            <Activity to="/discover" title={t('home.f3')} text={t('home.f3d')} more={t('home.activities.open')}>
+            <Activity to="/library" title={t('home.f3')} text={t('home.f3d')} more={t('home.activities.open')}>
               <div className="mini-doc">
                 <div className="cov" />
                 <div className="bar" />
@@ -218,7 +218,7 @@ export default function Home() {
           <h2 id="close-title">{t('home.ctaTitle')}</h2>
           <p>{t('home.ctaText')}</p>
           <button className="btn big" onClick={begin}><TrainFront size={20} aria-hidden="true" /> {t('home.start')}</button>
-          <p><a className="link-arrow" href="/musee/">{t('home.musee')} <ArrowRight size={16} aria-hidden="true" /></a></p>
+          <a className="btn secondary big close-musee" href="/musee/"><Landmark size={20} aria-hidden="true" /> {t('home.musee')}</a>
         </div>
       </section>
     </>

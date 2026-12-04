@@ -6,6 +6,7 @@ export default {
   scene: {
     label: 'Interactive 3D scene: a shuttle crosses the Channel Tunnel, under the sea.',
     hint: 'Drag to rotate · click the train, the ferry, the fish or the sea',
+    hintTouch: 'Tap the train, the ferry or the sea',
     loading: 'Loading the 3D scene…',
     stage: { prepare: 'Setting the scene…', models: 'Models arriving · {{n}}/{{total}}', light: 'Adjusting the light…', done: 'Here we go!' },
     facts: [
@@ -20,20 +21,20 @@ export default {
   home: {
     kicker: 'Coquelles → Folkestone · 35 min',
     title: 'The Channel crossing, played as a family',
-    lead: '50.5 km of tunnel, 38 of them under the sea. For the 35-minute shuttle ride, games, quizzes and documentaries keep the whole family busy, even with no signal.',
+    lead: '50.5 km of tunnel, 38 of them under the sea. For the 35-minute shuttle ride, games, quizzes, books and the Museum of the Future keep the whole family busy, even with no signal.',
     start: 'Start the crossing',
     explore: 'Explore activities',
     demo: 'Watch the 80 s demo',
-    offlineNote: 'Works without Internet: quizzes, games and documentaries are stored on your device.',
+    offlineNote: 'Works without Internet: quizzes, games and books are stored on your device.',
     f1: 'Crossing simulator', f1d: 'Follow the shuttle minute by minute, from Coquelles to Folkestone.',
     f2: 'Games and quizzes', f2d: 'Mini-games and France / UK history questions.',
-    f3: 'Documentaries', f3d: 'Read at your own pace, reading resumes where you stopped.',
+    f3: 'Library', f3d: 'Five great books in French and English. Reading resumes where you stopped.',
     statsTitle: 'The tunnel in numbers',
     stats: { length: 'km of tunnel', undersea: 'km under the sea', minutes: 'minutes platform to platform', speed: 'km/h, shuttle top speed' },
     trafficTitle: 'The tunnel in 2025',
     traffic: { cars: 'cars and campervans on LeShuttle', trucks: 'trucks on LeShuttle Freight', eurostar: 'Eurostar passengers, a record', departures: 'LeShuttle departures an hour, day and night' },
     sources: 'Sources: Getlink, 2025 annual results (26 February 2026) · LeShuttle traveller information.',
-    musee: 'Or board for the Museum of the Future 2046', ctaTitle: 'Ready to leave?', ctaText: 'Start the crossing: the site switches to night mode under the sea, then to English when you arrive.',
+    musee: 'Board for the Museum of the Future', ctaTitle: 'Ready to leave?', ctaText: 'Start the crossing: the site switches to night mode under the sea, then to English when you arrive.',
     chapters: {
       kicker: 'The route', title: 'Three stages, one train', step: 'Stage {{n}} of 3',
       steps: [

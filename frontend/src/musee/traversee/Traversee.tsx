@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { useMuseum } from '../context/useMuseum'
-import { useWarmup, warmup } from '../museum/preload/warmup'
 import { WebGLSafeCanvas } from '../components/three/WebGLSafeCanvas'
 import { CATEGORIES, KIND_LABEL, ROUTES, stationItem, TRAVERSEE_TEXT as TX, type RouteId } from '../data/traversee/scenes'
 import { traverseeAudio } from './audio'
 import { formatClock, formatDuration, reloadCrossing, useCrossingClock } from './crossingClock'
 import { advance, createStore, enter, goToStation, resetStore, setCategory, TIMING, type Phase } from './journey'
 import { TrainScene } from './three/TrainScene'
+
+/** Le Musée du Futur 2046 publié en ligne : « Continuer vers le musée » y mène. */
+const MUSEE_URL = 'https://nuitprincipalsupnum.netlify.app/'
 import './traversee.css'
 
 const OTHER: Record<RouteId, RouteId> = { passe: 'futur', futur: 'passe' }
@@ -41,8 +43,7 @@ function signFor(phase: Phase, route: RouteId | null, year?: string) {
  * et utilisables en texte, au clavier, au toucher et à la souris.
  */
 export function Traversee() {
-  const { completeForwardTravel, reducedMotion, toggleReducedMotion } = useMuseum()
-  const warm = useWarmup()
+  const { reducedMotion, toggleReducedMotion } = useMuseum()
   const clock = useCrossingClock()
   const store = useMemo(() => createStore(reducedMotion), []) // eslint-disable-line react-hooks/exhaustive-deps
   const [phase, setPhase] = useState<Phase>('opening')
@@ -248,9 +249,8 @@ export function Traversee() {
     if (leaving) return
     setLeaving(true)
     traverseeAudio.setEnabled(false)
-    const finish = () => window.setTimeout(completeForwardTravel, reducedMotion ? 150 : 650)
-    if (warmup.isReady()) finish()
-    else warmup.whenReady().then(finish)
+    // Le musée se poursuit sur le site publié du défi principal (la page est remplacée).
+    window.location.assign(MUSEE_URL)
   }
 
   const onChoiceKeys = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -283,7 +283,6 @@ export function Traversee() {
   const cinematic = phase === 'departure' || phase === 'crossing' || phase === 'tunnel'
   const caption = phase === 'departure' ? TX.departure : phase === 'crossing' ? TX.crossing : phase === 'tunnel' ? TX.tunnel : ''
   const sign = signFor(phase, route, currentStation?.year)
-  const museumPct = Math.round(warm.progress * 100)
   const showClock = clock.active || phase === 'terminus'
   const lowTime = clock.active && clock.remaining < 120
   // Retour vers le site : vers la traversée si elle est en cours
@@ -488,8 +487,8 @@ export function Traversee() {
           <p className="trv-lead">{ROUTES[route].closingDetail}</p>
           {clock.active && <p className="trv-time-note">{TX.timeLeftArrival.replace('{t}', formatDuration(clock.remaining))}</p>}
           <div className="trv-actions">
-            <button type="button" className="trv-primary" onClick={enterMuseum} disabled={leaving} aria-busy={leaving && warm.phase !== 'ready'}>
-              {leaving && warm.phase !== 'ready' ? `${TX.museumPreparing} ${museumPct} %` : TX.enterMuseum}
+            <button type="button" className="trv-primary" onClick={enterMuseum} disabled={leaving} aria-busy={leaving}>
+              {TX.enterMuseum}
               <ControlIcon kind="arrow" />
             </button>
             <button type="button" className="trv-secondary" onClick={tryOther} disabled={leaving}>

@@ -148,7 +148,7 @@ export default function Scene3D({ mode = 'hero', framing, journey, zone, shakeKe
       </AnimatePresence>
       {live && (
         <div className={`scene3d-hint ${hover ? 'active' : ''}`} aria-hidden="true">
-          <MousePointerClick size={16} strokeWidth={2} /> {t('scene.hint')}
+          <MousePointerClick size={16} strokeWidth={2} /> <span className="hint-long">{t('scene.hint')}</span><span className="hint-short">{t('scene.hintTouch')}</span>
         </div>
       )}
       <AnimatePresence>

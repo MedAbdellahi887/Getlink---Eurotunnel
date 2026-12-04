@@ -6,6 +6,7 @@ export default {
   scene: {
     label: 'Scène 3D interactive : une navette traverse le tunnel sous la Manche, sous la mer.',
     hint: 'Glissez pour tourner · cliquez sur le train, le ferry, les poissons ou la mer',
+    hintTouch: 'Touchez le train, le ferry ou la mer',
     loading: 'Chargement de la scène 3D…',
     stage: { prepare: 'Préparation de la scène…', models: 'Arrivée des modèles · {{n}}/{{total}}', light: 'Réglage de la lumière…', done: 'C’est parti !' },
     facts: [
@@ -20,20 +21,20 @@ export default {
   home: {
     kicker: 'Coquelles → Folkestone · 35 min',
     title: 'La traversée sous la Manche, en jouant',
-    lead: '50,5 km de tunnel, dont 38 sous la mer. Pendant les 35 minutes de la navette, jeux, quiz et documentaires occupent toute la famille, même sans réseau.',
+    lead: '50,5 km de tunnel, dont 38 sous la mer. Pendant les 35 minutes de la navette, jeux, quiz, livres et Musée du Futur occupent toute la famille, même sans réseau.',
     start: 'Commencer la traversée',
     explore: 'Explorer les activités',
     demo: 'Voir la démo en 80 s',
-    offlineNote: 'Fonctionne sans Internet : quiz, jeux et documentaires sont embarqués dans votre appareil.',
+    offlineNote: 'Fonctionne sans Internet : quiz, jeux et livres sont embarqués dans votre appareil.',
     f1: 'Simulateur de traversée', f1d: 'Suivez la navette minute par minute, de Coquelles à Folkestone.',
     f2: 'Jeux et quiz', f2d: 'Mini-jeux et questions d’histoire France / Royaume-Uni.',
-    f3: 'Documentaires', f3d: 'Lisez à votre rythme, la lecture reprend où vous vous êtes arrêté.',
+    f3: 'Bibliothèque', f3d: 'Cinq grands livres en français et en anglais. La lecture reprend où vous vous êtes arrêté.',
     statsTitle: 'Le tunnel en chiffres',
     stats: { length: 'km de tunnel', undersea: 'km sous la mer', minutes: 'minutes de quai à quai', speed: 'km/h, vitesse maximale de la navette' },
     trafficTitle: 'Le tunnel en 2025',
     traffic: { cars: 'voitures et camping-cars sur LeShuttle', trucks: 'camions sur LeShuttle Freight', eurostar: 'voyageurs Eurostar, un record', departures: 'départs LeShuttle par heure, jour et nuit' },
     sources: 'Sources : Getlink, résultats annuels 2025 (26 février 2026) · LeShuttle, informations voyageurs.',
-    musee: 'Ou embarquez pour le Musée du Futur 2046', ctaTitle: 'Prêts pour le départ ?', ctaText: 'Lancez la traversée : le site passe en mode nuit sous la mer, puis en anglais à l’arrivée.',
+    musee: 'Embarquer pour le Musée du Futur', ctaTitle: 'Prêts pour le départ ?', ctaText: 'Lancez la traversée : le site passe en mode nuit sous la mer, puis en anglais à l’arrivée.',
     chapters: {
       kicker: 'Le trajet', title: 'Trois étapes, un seul train', step: 'Étape {{n}} sur 3',
       steps: [
