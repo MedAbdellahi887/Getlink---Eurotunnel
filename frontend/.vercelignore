@@ -1,0 +1,7 @@
+node_modules
+dist
+.taste-skill
+blender
+.env
+.env.*
+!.env.example
