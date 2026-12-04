@@ -1159,3 +1159,8 @@ label.range input { width: 100%; accent-color: var(--accent); }
   .reader-menu-btn { padding-inline: var(--space-2); }
   .reader-size { gap: 0; }
 }
+
+/* Mode clair : la scène 3D de l'accueil reste sombre, ses textes gardent donc les couleurs lisibles sur fond sombre. */
+:root[data-theme='light'] .hero-copy .kicker { color: #93f1f7; } /* ds-allow-hardcode : accent du mode sombre, lisible sur la scène */
+:root[data-theme='light'] .home-top .brand-word { color: var(--on-dark-muted); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45); } /* ds-allow-hardcode */
+:root[data-theme='light'] .home-top .brand-word b { color: var(--on-dark); }
